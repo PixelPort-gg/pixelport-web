@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-11-21",
+ "fetched_at": "2026-11-22",
  "source": "https://mgp-api.macgameport.workers.dev (public catalogue API)",
  "games": [
   {
@@ -198,7 +198,7 @@
    "appid": 381210,
    "slug": "dead-by-daylight",
    "name": "Dead by Daylight",
-   "tier": "verified",
+   "tier": "playable",
    "reason": null,
    "popularity": 35630223
   },
@@ -3590,7 +3590,7 @@
    "appid": 1044720,
    "slug": "farthest-frontier",
    "name": "Farthest Frontier",
-   "tier": "playable",
+   "tier": "verified",
    "reason": null,
    "popularity": 1516780
   },
@@ -5678,7 +5678,7 @@
    "appid": 225020,
    "slug": "tomb-raider-the-angel-of-darkness",
    "name": "Tomb Raider: The Angel of Darkness",
-   "tier": "untested",
+   "tier": "playable",
    "reason": null,
    "popularity": 350978
   },
@@ -7774,7 +7774,7 @@
    "appid": 3669570,
    "slug": "alchemy-factory",
    "name": "Alchemy Factory",
-   "tier": "playable",
+   "tier": "verified",
    "reason": null,
    "popularity": 0
   },
