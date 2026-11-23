@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-11-22",
+ "fetched_at": "2026-11-23",
  "source": "https://mgp-api.macgameport.workers.dev (public catalogue API)",
  "games": [
   {
@@ -1182,7 +1182,7 @@
    "appid": 1782210,
    "slug": "crab-game",
    "name": "Crab Game",
-   "tier": "untested",
+   "tier": "playable",
    "reason": null,
    "popularity": 7639538
   },
@@ -1190,7 +1190,7 @@
    "appid": 2881650,
    "slug": "content-warning",
    "name": "Content Warning",
-   "tier": "untested",
+   "tier": "verified",
    "reason": null,
    "popularity": 7637483
   },
@@ -2926,7 +2926,7 @@
    "appid": 2231450,
    "slug": "pizza-tower",
    "name": "Pizza Tower",
-   "tier": "untested",
+   "tier": "verified",
    "reason": null,
    "popularity": 1565599
   },
@@ -3030,7 +3030,7 @@
    "appid": 603850,
    "slug": "age-of-history-ii",
    "name": "Age of History II",
-   "tier": "playable",
+   "tier": "verified",
    "reason": null,
    "popularity": 1541684
   },
@@ -4502,7 +4502,7 @@
    "appid": 586140,
    "slug": "blazblue-centralfiction",
    "name": "BlazBlue Centralfiction",
-   "tier": "verified",
+   "tier": "untested",
    "reason": null,
    "popularity": 760363
   },
@@ -4646,7 +4646,7 @@
    "appid": 1003590,
    "slug": "tetris-effect-connected",
    "name": "Tetris Effect: Connected",
-   "tier": "playable",
+   "tier": "verified",
    "reason": null,
    "popularity": 757528
   },
@@ -5694,7 +5694,7 @@
    "appid": 2616460,
    "slug": "dungeon-keeper-2",
    "name": "Dungeon Keeper 2",
-   "tier": "untested",
+   "tier": "playable",
    "reason": null,
    "popularity": 350941
   },
