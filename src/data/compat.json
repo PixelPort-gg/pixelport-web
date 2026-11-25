@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-11-24",
+ "fetched_at": "2026-11-25",
  "source": "https://mgp-api.macgameport.workers.dev (public catalogue API)",
  "games": [
   {
@@ -206,7 +206,7 @@
    "appid": 346110,
    "slug": "ark-survival-evolved",
    "name": "ARK: Survival Evolved",
-   "tier": "untested",
+   "tier": "playable",
    "reason": null,
    "popularity": 35612177
   },
@@ -470,7 +470,7 @@
    "appid": 814380,
    "slug": "sekiro-shadows-die-twice",
    "name": "Sekiro: Shadows Die Twice",
-   "tier": "verified",
+   "tier": "untested",
    "reason": null,
    "popularity": 15307041
   },
@@ -1110,7 +1110,7 @@
    "appid": 319630,
    "slug": "life-is-strange-episode-1",
    "name": "Life is Strange - Episode 1",
-   "tier": "untested",
+   "tier": "playable",
    "reason": null,
    "popularity": 7662769
   },
@@ -1214,7 +1214,7 @@
    "appid": 1868140,
    "slug": "dave-the-diver",
    "name": "Dave the Diver",
-   "tier": "untested",
+   "tier": "playable",
    "reason": null,
    "popularity": 7625422
   },
@@ -5665,6 +5665,14 @@
    "tier": "untested",
    "reason": null,
    "popularity": 351090
+  },
+  {
+   "appid": 1089710,
+   "slug": "fruit-postal-service",
+   "name": "Fruit Postal Service",
+   "tier": "untested",
+   "reason": null,
+   "popularity": 351014
   },
   {
    "appid": 225020,
