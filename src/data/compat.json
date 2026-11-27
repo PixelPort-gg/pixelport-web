@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-11-26",
+ "fetched_at": "2026-11-27",
  "source": "https://mgp-api.macgameport.workers.dev (public catalogue API)",
  "games": [
   {
@@ -470,7 +470,7 @@
    "appid": 814380,
    "slug": "sekiro-shadows-die-twice",
    "name": "Sekiro: Shadows Die Twice",
-   "tier": "verified",
+   "tier": "untested",
    "reason": null,
    "popularity": 15307041
   },
@@ -489,22 +489,6 @@
    "tier": "unsupported",
    "reason": "EAC not opted into Wine/Proton by Hi-Rez (actively kicks players); native Mac port was dropped.",
    "popularity": 15294373
-  },
-  {
-   "appid": 49520,
-   "slug": "borderlands-2",
-   "name": "Borderlands 2",
-   "tier": "verified",
-   "reason": null,
-   "popularity": 15272900
-  },
-  {
-   "appid": 255710,
-   "slug": "cities-skylines",
-   "name": "Cities: Skylines",
-   "tier": "verified",
-   "reason": null,
-   "popularity": 15256362
   },
   {
    "appid": 107410,
@@ -529,14 +513,6 @@
    "tier": "verified",
    "reason": null,
    "popularity": 15239721
-  },
-  {
-   "appid": 261550,
-   "slug": "mount-blade-ii-bannerlord",
-   "name": "Mount & Blade II: Bannerlord",
-   "tier": "playable",
-   "reason": null,
-   "popularity": 15232360
   },
   {
    "appid": 1203220,
@@ -689,14 +665,6 @@
    "tier": "playable",
    "reason": null,
    "popularity": 15094368
-  },
-  {
-   "appid": 219990,
-   "slug": "grim-dawn",
-   "name": "Grim Dawn",
-   "tier": "verified",
-   "reason": null,
-   "popularity": 15093489
   },
   {
    "appid": 755790,
@@ -859,14 +827,6 @@
    "popularity": 7805168
   },
   {
-   "appid": 264710,
-   "slug": "subnautica",
-   "name": "Subnautica",
-   "tier": "verified",
-   "reason": null,
-   "popularity": 7804449
-  },
-  {
    "appid": 72850,
    "slug": "the-elder-scrolls-v-skyrim",
    "name": "The Elder Scrolls V: Skyrim",
@@ -953,14 +913,6 @@
    "tier": "playable",
    "reason": null,
    "popularity": 7723635
-  },
-  {
-   "appid": 22380,
-   "slug": "fallout-new-vegas",
-   "name": "Fallout: New Vegas",
-   "tier": "playable",
-   "reason": null,
-   "popularity": 7718763
   },
   {
    "appid": 1144200,
@@ -1235,14 +1187,6 @@
    "popularity": 7620458
   },
   {
-   "appid": 236850,
-   "slug": "europa-universalis-iv",
-   "name": "Europa Universalis IV",
-   "tier": "verified",
-   "reason": null,
-   "popularity": 7616432
-  },
-  {
    "appid": 594570,
    "slug": "total-war-warhammer-ii",
    "name": "Total War: WARHAMMER II",
@@ -1313,14 +1257,6 @@
    "tier": "playable",
    "reason": null,
    "popularity": 7601543
-  },
-  {
-   "appid": 221380,
-   "slug": "age-of-empires-ii-hd-edition",
-   "name": "Age of Empires II: HD Edition",
-   "tier": "verified",
-   "reason": null,
-   "popularity": 7597083
   },
   {
    "appid": 1446780,
@@ -1755,14 +1691,6 @@
    "popularity": 3662047
   },
   {
-   "appid": 281990,
-   "slug": "stellaris",
-   "name": "Stellaris",
-   "tier": "verified",
-   "reason": null,
-   "popularity": 3659527
-  },
-  {
    "appid": 813780,
    "slug": "age-of-empires-ii-definitive-edition",
    "name": "Age of Empires II: Definitive Edition",
@@ -1889,14 +1817,6 @@
    "tier": "playable",
    "reason": null,
    "popularity": 3621562
-  },
-  {
-   "appid": 220200,
-   "slug": "kerbal-space-program",
-   "name": "Kerbal Space Program",
-   "tier": "playable",
-   "reason": null,
-   "popularity": 3621084
   },
   {
    "appid": 570940,
@@ -2059,14 +1979,6 @@
    "popularity": 3595053
   },
   {
-   "appid": 233860,
-   "slug": "kenshi",
-   "name": "Kenshi",
-   "tier": "verified",
-   "reason": null,
-   "popularity": 3593712
-  },
-  {
    "appid": 976310,
    "slug": "mortal-kombat-11",
    "name": "Mortal Kombat 11",
@@ -2145,14 +2057,6 @@
    "tier": "playable",
    "reason": null,
    "popularity": 3583095
-  },
-  {
-   "appid": 205100,
-   "slug": "dishonored",
-   "name": "Dishonored",
-   "tier": "playable",
-   "reason": null,
-   "popularity": 3580427
   },
   {
    "appid": 703080,
@@ -2379,14 +2283,6 @@
    "popularity": 3562224
   },
   {
-   "appid": 17390,
-   "slug": "spore",
-   "name": "Spore",
-   "tier": "verified",
-   "reason": null,
-   "popularity": 3561124
-  },
-  {
    "appid": 1145350,
    "slug": "hades-ii",
    "name": "Hades II",
@@ -2401,14 +2297,6 @@
    "tier": "playable",
    "reason": null,
    "popularity": 3559105
-  },
-  {
-   "appid": 201270,
-   "slug": "total-war-shogun-2",
-   "name": "Total War: SHOGUN 2",
-   "tier": "unsupported",
-   "reason": "Not a standalone game (dlc) - belongs to its base game.",
-   "popularity": 3558839
   },
   {
    "appid": 289650,
@@ -2579,14 +2467,6 @@
    "popularity": 3541582
   },
   {
-   "appid": 200710,
-   "slug": "torchlight-ii",
-   "name": "Torchlight II",
-   "tier": "playable",
-   "reason": null,
-   "popularity": 3541131
-  },
-  {
    "appid": 22370,
    "slug": "fallout-3",
    "name": "Fallout 3",
@@ -2651,14 +2531,6 @@
    "popularity": 3537172
   },
   {
-   "appid": 42700,
-   "slug": "call-of-duty-black-ops",
-   "name": "Call of Duty: Black Ops",
-   "tier": "playable",
-   "reason": null,
-   "popularity": 3536530
-  },
-  {
    "appid": 601510,
    "slug": "yu-gi-oh-duel-links",
    "name": "Yu-Gi-Oh! Duel Links",
@@ -2689,14 +2561,6 @@
    "tier": "untested",
    "reason": null,
    "popularity": 3533577
-  },
-  {
-   "appid": 266840,
-   "slug": "age-of-mythology-extended-edition",
-   "name": "Age of Mythology: Extended Edition",
-   "tier": "playable",
-   "reason": null,
-   "popularity": 3532895
   },
   {
    "appid": 475150,
@@ -2809,14 +2673,6 @@
    "tier": "verified",
    "reason": null,
    "popularity": 3517812
-  },
-  {
-   "appid": 212500,
-   "slug": "the-lord-of-the-rings-online",
-   "name": "The Lord of the Rings Online™",
-   "tier": "verified",
-   "reason": null,
-   "popularity": 3517099
   },
   {
    "appid": 6860,
@@ -3246,7 +3102,7 @@
    "appid": 668580,
    "slug": "atomic-heart",
    "name": "Atomic Heart",
-   "tier": "playable",
+   "tier": "verified",
    "reason": null,
    "popularity": 1531167
   },
@@ -3313,14 +3169,6 @@
    "tier": "playable",
    "reason": null,
    "popularity": 1526141
-  },
-  {
-   "appid": 39140,
-   "slug": "final-fantasy-vii-2012",
-   "name": "Final Fantasy VII (2012)",
-   "tier": "untested",
-   "reason": null,
-   "popularity": 1525998
   },
   {
    "appid": 585420,
@@ -3417,14 +3265,6 @@
    "tier": "verified",
    "reason": null,
    "popularity": 1523000
-  },
-  {
-   "appid": 213610,
-   "slug": "sonic-adventure-2",
-   "name": "Sonic Adventure 2",
-   "tier": "verified",
-   "reason": null,
-   "popularity": 1522711
   },
   {
    "appid": 2051620,
@@ -3659,14 +3499,6 @@
    "popularity": 1515282
   },
   {
-   "appid": 239350,
-   "slug": "spelunky",
-   "name": "Spelunky",
-   "tier": "verified",
-   "reason": null,
-   "popularity": 1515005
-  },
-  {
    "appid": 1222690,
    "slug": "dragon-age-inquisition",
    "name": "Dragon Age: Inquisition",
@@ -3737,14 +3569,6 @@
    "tier": "untested",
    "reason": null,
    "popularity": 1512895
-  },
-  {
-   "appid": 214510,
-   "slug": "lego-the-lord-of-the-rings",
-   "name": "Lego The Lord of the Rings",
-   "tier": "playable",
-   "reason": null,
-   "popularity": 1512822
   },
   {
    "appid": 17480,
@@ -3835,14 +3659,6 @@
    "popularity": 1509554
   },
   {
-   "appid": 34270,
-   "slug": "sega-mega-drive-and-genesis-classics",
-   "name": "Sega Mega Drive and Genesis Classics",
-   "tier": "untested",
-   "reason": null,
-   "popularity": 1509533
-  },
-  {
    "appid": 217200,
    "slug": "worms-armageddon",
    "name": "Worms Armageddon",
@@ -3929,14 +3745,6 @@
    "tier": "playable",
    "reason": null,
    "popularity": 1506361
-  },
-  {
-   "appid": 41500,
-   "slug": "torchlight",
-   "name": "Torchlight",
-   "tier": "playable",
-   "reason": null,
-   "popularity": 1506319
   },
   {
    "appid": 2096600,
@@ -4273,14 +4081,6 @@
    "tier": "verified",
    "reason": null,
    "popularity": 765430
-  },
-  {
-   "appid": 71250,
-   "slug": "sonic-adventure-dx-2011",
-   "name": "Sonic Adventure DX (2011)",
-   "tier": "playable",
-   "reason": null,
-   "popularity": 765415
   },
   {
    "appid": 488860,
@@ -4998,7 +4798,7 @@
    "appid": 536270,
    "slug": "ancestors-the-humankind-odyssey",
    "name": "Ancestors: The Humankind Odyssey",
-   "tier": "untested",
+   "tier": "playable",
    "reason": null,
    "popularity": 358006
   },
@@ -5102,7 +4902,7 @@
    "appid": 213330,
    "slug": "lego-batman-2-dc-super-heroes",
    "name": "Lego Batman 2: DC Super Heroes",
-   "tier": "verified",
+   "tier": "untested",
    "reason": null,
    "popularity": 356957
   },
@@ -5635,14 +5435,6 @@
    "popularity": 351454
   },
   {
-   "appid": 282560,
-   "slug": "rollercoaster-tycoon-world",
-   "name": "RollerCoaster Tycoon World",
-   "tier": "untested",
-   "reason": null,
-   "popularity": 351451
-  },
-  {
    "appid": 444930,
    "slug": "zaccaria-pinball",
    "name": "Zaccaria Pinball",
@@ -5673,14 +5465,6 @@
    "tier": "untested",
    "reason": null,
    "popularity": 351014
-  },
-  {
-   "appid": 225020,
-   "slug": "tomb-raider-the-angel-of-darkness",
-   "name": "Tomb Raider: The Angel of Darkness",
-   "tier": "playable",
-   "reason": null,
-   "popularity": 350978
   },
   {
    "appid": 1722620,
@@ -6107,14 +5891,6 @@
    "popularity": 150395
   },
   {
-   "appid": 229810,
-   "slug": "a-fistful-of-gun",
-   "name": "A Fistful of Gun",
-   "tier": "verified",
-   "reason": null,
-   "popularity": 150303
-  },
-  {
    "appid": 35010,
    "slug": "batman-arkham-asylum-game-of-the-year-edition",
    "name": "Batman: Arkham Asylum Game of the Year Edition",
@@ -6166,7 +5942,7 @@
    "appid": 3314070,
    "slug": "the-sims-2-legacy-collection",
    "name": "The Sims 2 Legacy Collection",
-   "tier": "untested",
+   "tier": "verified",
    "reason": null,
    "popularity": 76891
   },
