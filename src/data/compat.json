@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-11-28",
+ "fetched_at": "2026-11-29",
  "source": "https://mgp-api.macgameport.workers.dev (public catalogue API)",
  "games": [
   {
@@ -302,7 +302,7 @@
    "appid": 2246340,
    "slug": "monster-hunter-wilds",
    "name": "Monster Hunter Wilds",
-   "tier": "untested",
+   "tier": "playable",
    "reason": null,
    "popularity": 35127273
   },
@@ -470,7 +470,7 @@
    "appid": 814380,
    "slug": "sekiro-shadows-die-twice",
    "name": "Sekiro: Shadows Die Twice",
-   "tier": "untested",
+   "tier": "verified",
    "reason": null,
    "popularity": 15307041
   },
@@ -1939,6 +1939,14 @@
    "popularity": 3614315
   },
   {
+   "appid": 1158310,
+   "slug": "crusader-kings-iii",
+   "name": "Crusader Kings III",
+   "tier": "verified",
+   "reason": null,
+   "popularity": 3614259
+  },
+  {
    "appid": 1196590,
    "slug": "resident-evil-village",
    "name": "Resident Evil Village",
@@ -2121,6 +2129,14 @@
    "tier": "untested",
    "reason": null,
    "popularity": 3589334
+  },
+  {
+   "appid": 1142710,
+   "slug": "total-war-warhammer-iii",
+   "name": "Total War: WARHAMMER III",
+   "tier": "verified",
+   "reason": null,
+   "popularity": 3587141
   },
   {
    "appid": 1366540,
@@ -2750,7 +2766,7 @@
    "appid": 50,
    "slug": "half-life-opposing-force",
    "name": "Half-Life: Opposing Force",
-   "tier": "playable",
+   "tier": "verified",
    "reason": null,
    "popularity": 3524363
   },
@@ -4326,7 +4342,7 @@
    "appid": 293760,
    "slug": "automation-the-car-company-tycoon-game",
    "name": "Automation - The Car Company Tycoon Game",
-   "tier": "playable",
+   "tier": "verified",
    "reason": null,
    "popularity": 763506
   },
@@ -4449,6 +4465,14 @@
    "tier": "verified",
    "reason": null,
    "popularity": 761564
+  },
+  {
+   "appid": 1180660,
+   "slug": "tell-me-why",
+   "name": "Tell Me Why",
+   "tier": "verified",
+   "reason": null,
+   "popularity": 761457
   },
   {
    "appid": 1782120,
@@ -5518,7 +5542,7 @@
    "appid": 1462810,
    "slug": "wrc-10-fia-world-rally-championship",
    "name": "WRC 10 FIA World Rally Championship",
-   "tier": "untested",
+   "tier": "playable",
    "reason": null,
    "popularity": 351847
   },
@@ -5737,6 +5761,14 @@
    "tier": "playable",
    "reason": null,
    "popularity": 156434
+  },
+  {
+   "appid": 1147860,
+   "slug": "ufo-50",
+   "name": "UFO 50",
+   "tier": "playable",
+   "reason": null,
+   "popularity": 155982
   },
   {
    "appid": 2495100,
@@ -6579,6 +6611,14 @@
    "popularity": 35169
   },
   {
+   "appid": 1171660,
+   "slug": "the-ambassador-fractured-timelines",
+   "name": "The Ambassador: Fractured Timelines",
+   "tier": "playable",
+   "reason": null,
+   "popularity": 35159
+  },
+  {
    "appid": 896890,
    "slug": "vr-paradise",
    "name": "VR Paradise",
@@ -6593,6 +6633,14 @@
    "tier": "untested",
    "reason": null,
    "popularity": 35108
+  },
+  {
+   "appid": 1172950,
+   "slug": "yandere-escape",
+   "name": "Yandere Escape",
+   "tier": "playable",
+   "reason": null,
+   "popularity": 35058
   },
   {
    "appid": 813480,
@@ -6713,6 +6761,14 @@
    "tier": "playable",
    "reason": null,
    "popularity": 10517
+  },
+  {
+   "appid": 1163740,
+   "slug": "card-hog",
+   "name": "Card Hog",
+   "tier": "playable",
+   "reason": null,
+   "popularity": 10501
   },
   {
    "appid": 2552440,
@@ -7175,6 +7231,14 @@
    "slug": "heartbound-demo",
    "name": "Heartbound Demo",
    "tier": "verified",
+   "reason": null,
+   "popularity": 0
+  },
+  {
+   "appid": 1173280,
+   "slug": "fap-queen-2",
+   "name": "Fap Queen 2",
+   "tier": "playable",
    "reason": null,
    "popularity": 0
   },
