@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-11-29",
+ "fetched_at": "2026-11-30",
  "source": "https://mgp-api.macgameport.workers.dev (public catalogue API)",
  "games": [
   {
@@ -870,7 +870,7 @@
    "appid": 72850,
    "slug": "the-elder-scrolls-v-skyrim",
    "name": "The Elder Scrolls V: Skyrim",
-   "tier": "playable",
+   "tier": "verified",
    "reason": null,
    "popularity": 7800915
   },
@@ -1750,7 +1750,7 @@
    "appid": 1222140,
    "slug": "detroit-become-human",
    "name": "Detroit: Become Human",
-   "tier": "playable",
+   "tier": "untested",
    "reason": null,
    "popularity": 3662047
   },
@@ -1870,7 +1870,7 @@
    "appid": 208650,
    "slug": "batman-arkham-knight",
    "name": "Batman: Arkham Knight",
-   "tier": "playable",
+   "tier": "verified",
    "reason": null,
    "popularity": 3624147
   },
@@ -3054,7 +3054,7 @@
    "appid": 920210,
    "slug": "lego-star-wars-the-skywalker-saga",
    "name": "LEGO Star Wars: The Skywalker Saga",
-   "tier": "playable",
+   "tier": "verified",
    "reason": null,
    "popularity": 1540865
   },
@@ -4790,7 +4790,7 @@
    "appid": 1243830,
    "slug": "overcooked-all-you-can-eat",
    "name": "Overcooked! All You Can Eat",
-   "tier": "playable",
+   "tier": "verified",
    "reason": null,
    "popularity": 754457
   },
@@ -7990,7 +7990,7 @@
    "appid": 2483190,
    "slug": "forza-horizon-6",
    "name": "Forza Horizon 6",
-   "tier": "untested",
+   "tier": "playable",
    "reason": null,
    "popularity": 0
   },
