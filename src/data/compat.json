@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-11-30",
+ "fetched_at": "2026-12-02",
  "source": "https://mgp-api.macgameport.workers.dev (public catalogue API)",
  "games": [
   {
@@ -198,7 +198,7 @@
    "appid": 381210,
    "slug": "dead-by-daylight",
    "name": "Dead by Daylight",
-   "tier": "playable",
+   "tier": "verified",
    "reason": null,
    "popularity": 35630223
   },
@@ -270,7 +270,7 @@
    "appid": 990080,
    "slug": "hogwarts-legacy",
    "name": "Hogwarts Legacy",
-   "tier": "verified",
+   "tier": "untested",
    "reason": null,
    "popularity": 35289966
   },
@@ -2798,7 +2798,7 @@
    "appid": 1284210,
    "slug": "guild-wars-2",
    "name": "Guild Wars 2®",
-   "tier": "playable",
+   "tier": "verified",
    "reason": null,
    "popularity": 3519151
   },
@@ -3142,7 +3142,7 @@
    "appid": 787480,
    "slug": "phoenix-wright-ace-attorney-trilogy",
    "name": "Phoenix Wright: Ace Attorney Trilogy",
-   "tier": "playable",
+   "tier": "verified",
    "reason": null,
    "popularity": 1536370
   },
@@ -4046,7 +4046,7 @@
    "appid": 427410,
    "slug": "abiotic-factor",
    "name": "Abiotic Factor",
-   "tier": "playable",
+   "tier": "verified",
    "reason": null,
    "popularity": 780157
   },
@@ -4742,7 +4742,7 @@
    "appid": 32360,
    "slug": "the-secret-of-monkey-island-special-edition",
    "name": "The Secret of Monkey Island: Special Edition",
-   "tier": "playable",
+   "tier": "verified",
    "reason": null,
    "popularity": 755529
   },
@@ -4910,7 +4910,7 @@
    "appid": 1971650,
    "slug": "octopath-traveler-ii",
    "name": "Octopath Traveler II",
-   "tier": "playable",
+   "tier": "verified",
    "reason": null,
    "popularity": 362882
   },
@@ -5366,7 +5366,7 @@
    "appid": 666150,
    "slug": "prehistoric-kingdom",
    "name": "Prehistoric Kingdom",
-   "tier": "playable",
+   "tier": "verified",
    "reason": null,
    "popularity": 353476
   },
