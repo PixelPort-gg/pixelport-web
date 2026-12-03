@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-02",
+ "fetched_at": "2026-12-03",
  "source": "https://mgp-api.macgameport.workers.dev (public catalogue API)",
  "games": [
   {
@@ -2054,7 +2054,7 @@
    "appid": 356190,
    "slug": "middle-earth-shadow-of-war",
    "name": "Middle-earth: Shadow of War",
-   "tier": "untested",
+   "tier": "playable",
    "reason": null,
    "popularity": 3595053
   },
@@ -3014,7 +3014,7 @@
    "appid": 21690,
    "slug": "resident-evil-5",
    "name": "Resident Evil 5",
-   "tier": "playable",
+   "tier": "verified",
    "reason": null,
    "popularity": 1542807
   },
@@ -6166,7 +6166,7 @@
    "appid": 3314070,
    "slug": "the-sims-2-legacy-collection",
    "name": "The Sims 2 Legacy Collection",
-   "tier": "untested",
+   "tier": "verified",
    "reason": null,
    "popularity": 76891
   },
