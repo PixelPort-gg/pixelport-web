@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-03",
+ "fetched_at": "2026-12-04",
  "source": "https://mgp-api.macgameport.workers.dev (public catalogue API)",
  "games": [
   {
@@ -270,7 +270,7 @@
    "appid": 990080,
    "slug": "hogwarts-legacy",
    "name": "Hogwarts Legacy",
-   "tier": "untested",
+   "tier": "verified",
    "reason": null,
    "popularity": 35289966
   },
@@ -1598,7 +1598,7 @@
    "appid": 333930,
    "slug": "dirty-bomb",
    "name": "Dirty Bomb",
-   "tier": "untested",
+   "tier": "playable",
    "reason": null,
    "popularity": 7546464
   },
@@ -1750,7 +1750,7 @@
    "appid": 1222140,
    "slug": "detroit-become-human",
    "name": "Detroit: Become Human",
-   "tier": "untested",
+   "tier": "verified",
    "reason": null,
    "popularity": 3662047
   },
@@ -4742,7 +4742,7 @@
    "appid": 32360,
    "slug": "the-secret-of-monkey-island-special-edition",
    "name": "The Secret of Monkey Island: Special Edition",
-   "tier": "verified",
+   "tier": "playable",
    "reason": null,
    "popularity": 755529
   },
@@ -5654,7 +5654,7 @@
    "appid": 267490,
    "slug": "batman-arkham-origins-blackgate-deluxe-edition",
    "name": "Batman: Arkham Origins Blackgate Deluxe Edition",
-   "tier": "untested",
+   "tier": "playable",
    "reason": null,
    "popularity": 351178
   },
@@ -5814,7 +5814,7 @@
    "appid": 2168680,
    "slug": "nuclear-option",
    "name": "Nuclear Option",
-   "tier": "untested",
+   "tier": "verified",
    "reason": null,
    "popularity": 153826
   },
