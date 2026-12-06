@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-05",
+ "fetched_at": "2026-12-06",
  "source": "https://mgp-api.macgameport.workers.dev (public catalogue API)",
  "games": [
   {
@@ -99,6 +99,14 @@
    "popularity": 75143481
   },
   {
+   "appid": 105600,
+   "slug": "terraria",
+   "name": "Terraria",
+   "tier": "playable",
+   "reason": null,
+   "popularity": 36373979
+  },
+  {
    "appid": 359550,
    "slug": "tom-clancys-rainbow-six-siege-x",
    "name": "Tom Clancy's Rainbow Six Siege X",
@@ -155,6 +163,14 @@
    "popularity": 35802993
   },
   {
+   "appid": 553850,
+   "slug": "helldivers-2",
+   "name": "HELLDIVERS 2",
+   "tier": "untested",
+   "reason": null,
+   "popularity": 35775883
+  },
+  {
    "appid": 1086940,
    "slug": "baldurs-gate-3",
    "name": "Baldur's Gate 3",
@@ -203,6 +219,14 @@
    "popularity": 35599805
   },
   {
+   "appid": 218620,
+   "slug": "payday-2",
+   "name": "Payday 2",
+   "tier": "verified",
+   "reason": null,
+   "popularity": 35594327
+  },
+  {
    "appid": 230410,
    "slug": "warframe",
    "name": "Warframe",
@@ -246,7 +270,7 @@
    "appid": 990080,
    "slug": "hogwarts-legacy",
    "name": "Hogwarts Legacy",
-   "tier": "untested",
+   "tier": "verified",
    "reason": null,
    "popularity": 35289966
   },
@@ -585,6 +609,14 @@
    "tier": "untested",
    "reason": null,
    "popularity": 15177352
+  },
+  {
+   "appid": 240,
+   "slug": "counter-strike-source",
+   "name": "Counter-Strike: Source",
+   "tier": "playable",
+   "reason": null,
+   "popularity": 15175426
   },
   {
    "appid": 400,
@@ -1427,6 +1459,14 @@
    "popularity": 7566753
   },
   {
+   "appid": 223710,
+   "slug": "cry-of-fear",
+   "name": "Cry of Fear",
+   "tier": "verified",
+   "reason": null,
+   "popularity": 7565852
+  },
+  {
    "appid": 365590,
    "slug": "tom-clancys-the-division",
    "name": "Tom Clancy’s The Division",
@@ -1691,6 +1731,14 @@
    "popularity": 7515951
   },
   {
+   "appid": 2630,
+   "slug": "call-of-duty-2",
+   "name": "Call of Duty 2",
+   "tier": "playable",
+   "reason": null,
+   "popularity": 7509804
+  },
+  {
    "appid": 960090,
    "slug": "bloons-td-6",
    "name": "Bloons TD 6",
@@ -1702,7 +1750,7 @@
    "appid": 1222140,
    "slug": "detroit-become-human",
    "name": "Detroit: Become Human",
-   "tier": "untested",
+   "tier": "verified",
    "reason": null,
    "popularity": 3662047
   },
@@ -1729,6 +1777,14 @@
    "tier": "playable",
    "reason": null,
    "popularity": 3650524
+  },
+  {
+   "appid": 1172380,
+   "slug": "star-wars-jedi-fallen-order",
+   "name": "Star Wars Jedi: Fallen Order",
+   "tier": "untested",
+   "reason": null,
+   "popularity": 3640485
   },
   {
    "appid": 552520,
@@ -1835,14 +1891,6 @@
    "popularity": 3624147
   },
   {
-   "appid": 524220,
-   "slug": "nier-automata",
-   "name": "NieR: Automata",
-   "tier": "verified",
-   "reason": null,
-   "popularity": 3622027
-  },
-  {
    "appid": 362890,
    "slug": "black-mesa",
    "name": "Black Mesa",
@@ -1865,14 +1913,6 @@
    "tier": "playable",
    "reason": null,
    "popularity": 3621084
-  },
-  {
-   "appid": 570940,
-   "slug": "dark-souls-remastered",
-   "name": "Dark Souls: Remastered",
-   "tier": "verified",
-   "reason": null,
-   "popularity": 3619152
   },
   {
    "appid": 361420,
@@ -3139,6 +3179,14 @@
    "popularity": 3517917
   },
   {
+   "appid": 211500,
+   "slug": "raceroom-racing-experience",
+   "name": "RaceRoom Racing Experience",
+   "tier": "verified",
+   "reason": null,
+   "popularity": 3517812
+  },
+  {
    "appid": 212500,
    "slug": "the-lord-of-the-rings-online",
    "name": "The Lord of the Rings Online™",
@@ -3321,6 +3369,14 @@
    "tier": "playable",
    "reason": null,
    "popularity": 1564473
+  },
+  {
+   "appid": 1888930,
+   "slug": "the-last-of-us-part-i",
+   "name": "The Last of Us Part I",
+   "tier": "playable",
+   "reason": null,
+   "popularity": 1563713
   },
   {
    "appid": 250820,
@@ -3507,6 +3563,14 @@
    "popularity": 1540494
   },
   {
+   "appid": 2161700,
+   "slug": "persona-3-reload",
+   "name": "Persona 3 Reload",
+   "tier": "playable",
+   "reason": null,
+   "popularity": 1540182
+  },
+  {
    "appid": 312520,
    "slug": "rain-world",
    "name": "Rain World",
@@ -3633,6 +3697,14 @@
    "tier": "untested",
    "reason": null,
    "popularity": 1533020
+  },
+  {
+   "appid": 2344520,
+   "slug": "diablo-iv",
+   "name": "Diablo IV",
+   "tier": "playable",
+   "reason": null,
+   "popularity": 1532969
   },
   {
    "appid": 1244460,
@@ -3931,6 +4003,14 @@
    "popularity": 1524500
   },
   {
+   "appid": 47780,
+   "slug": "dead-space-2",
+   "name": "Dead Space 2",
+   "tier": "playable",
+   "reason": null,
+   "popularity": 1524396
+  },
+  {
    "appid": 2280,
    "slug": "doom-i-enhanced",
    "name": "Doom I Enhanced",
@@ -4003,14 +4083,6 @@
    "popularity": 1521729
   },
   {
-   "appid": 531510,
-   "slug": "just-shapes-amp-beats",
-   "name": "Just Shapes &amp; Beats",
-   "tier": "untested",
-   "reason": null,
-   "popularity": 1521613
-  },
-  {
    "appid": 365360,
    "slug": "battle-brothers",
    "name": "Battle Brothers",
@@ -4030,7 +4102,7 @@
    "appid": 332800,
    "slug": "five-nights-at-freddys-2",
    "name": "Five Nights at Freddy's 2",
-   "tier": "playable",
+   "tier": "verified",
    "reason": null,
    "popularity": 1521272
   },
@@ -4169,6 +4241,14 @@
    "tier": "untested",
    "reason": null,
    "popularity": 1518031
+  },
+  {
+   "appid": 15100,
+   "slug": "assassins-creed",
+   "name": "Assassin's Creed",
+   "tier": "playable",
+   "reason": null,
+   "popularity": 1517822
   },
   {
    "appid": 1262560,
@@ -5134,7 +5214,7 @@
    "appid": 1401590,
    "slug": "disney-dreamlight-valley",
    "name": "Disney Dreamlight Valley",
-   "tier": "playable",
+   "tier": "verified",
    "reason": null,
    "popularity": 769111
   },
@@ -5233,14 +5313,6 @@
    "tier": "untested",
    "reason": null,
    "popularity": 766447
-  },
-  {
-   "appid": 521890,
-   "slug": "hello-neighbor",
-   "name": "Hello Neighbor",
-   "tier": "verified",
-   "reason": null,
-   "popularity": 766402
   },
   {
    "appid": 641320,
@@ -5507,14 +5579,6 @@
    "popularity": 761995
   },
   {
-   "appid": 528230,
-   "slug": "synthetik-legion-rising",
-   "name": "SYNTHETIK: Legion Rising",
-   "tier": "playable",
-   "reason": null,
-   "popularity": 761971
-  },
-  {
    "appid": 24740,
    "slug": "burnout-paradise",
    "name": "Burnout Paradise",
@@ -5710,7 +5774,7 @@
    "appid": 578330,
    "slug": "lego-city-undercover",
    "name": "LEGO City Undercover",
-   "tier": "untested",
+   "tier": "playable",
    "reason": null,
    "popularity": 758783
   },
@@ -5817,14 +5881,6 @@
    "tier": "verified",
    "reason": null,
    "popularity": 757528
-  },
-  {
-   "appid": 539470,
-   "slug": "police-stories",
-   "name": "Police Stories",
-   "tier": "playable",
-   "reason": null,
-   "popularity": 757406
   },
   {
    "appid": 296470,
@@ -6723,14 +6779,6 @@
    "popularity": 354556
   },
   {
-   "appid": 490110,
-   "slug": "the-precinct",
-   "name": "The Precinct",
-   "tier": "playable",
-   "reason": null,
-   "popularity": 354444
-  },
-  {
    "appid": 2506160,
    "slug": "fears-to-fathom-ironbark-lookout",
    "name": "Fears to Fathom - Ironbark Lookout",
@@ -7033,14 +7081,6 @@
    "tier": "playable",
    "reason": null,
    "popularity": 352482
-  },
-  {
-   "appid": 560260,
-   "slug": "super-blue-boy-planet",
-   "name": "Super Blue Boy Planet",
-   "tier": "playable",
-   "reason": null,
-   "popularity": 352467
   },
   {
    "appid": 10220,
@@ -7585,14 +7625,6 @@
    "tier": "playable",
    "reason": null,
    "popularity": 152328
-  },
-  {
-   "appid": 567380,
-   "slug": "heartbound",
-   "name": "Heartbound",
-   "tier": "playable",
-   "reason": null,
-   "popularity": 152257
   },
   {
    "appid": 3183280,
@@ -8246,7 +8278,7 @@
    "appid": 1242980,
    "slug": "keywe",
    "name": "KeyWe",
-   "tier": "untested",
+   "tier": "playable",
    "reason": null,
    "popularity": 36686
   },
@@ -8334,7 +8366,7 @@
    "appid": 746710,
    "slug": "cypher",
    "name": "Cypher",
-   "tier": "untested",
+   "tier": "playable",
    "reason": null,
    "popularity": 35777
   },
@@ -9446,7 +9478,7 @@
    "appid": 2337640,
    "slug": "pinball-fx-midnight",
    "name": "Pinball FX Midnight",
-   "tier": "playable",
+   "tier": "verified",
    "reason": null,
    "popularity": 0
   },
@@ -9735,6 +9767,14 @@
    "slug": "cloverpit",
    "name": "CloverPit",
    "tier": "verified",
+   "reason": null,
+   "popularity": 0
+  },
+  {
+   "appid": 3564740,
+   "slug": "where-winds-meet",
+   "name": "Where Winds Meet",
+   "tier": "playable",
    "reason": null,
    "popularity": 0
   },
@@ -10670,7 +10710,7 @@
    "appid": 4164420,
    "slug": "my-winter-car",
    "name": "My Winter Car",
-   "tier": "playable",
+   "tier": "verified",
    "reason": null,
    "popularity": 0
   },
