@@ -1,0 +1,313 @@
+---
+import Base from '../layouts/Base.astro';
+import PageIntro from '../components/editorial/PageIntro.astro';
+import { support, liveTiers, manageUrlFor } from '../data/support.js';
+
+// Tiers appear only once they have a checkout link (see src/data/support.js).
+// With none set, the page says so plainly and stays out of search.
+const tiers = liveTiers();
+const open = tiers.length > 0;
+const canManage = manageUrlFor() !== null;
+
+const description = open
+  ? 'Chip in each month to help keep Pixel Port going. Supporting is optional and does not change what the app can do.'
+  : 'Monthly support for Pixel Port is not open yet.';
+const intro = open
+  ? 'Pixel Port is free during the beta. If it has earned a place on your Mac, you can chip in each month to help keep the work going.'
+  : 'Monthly support is not open yet. Thank you for wanting to help.';
+---
+
+<Base title="Support Pixel Port" description={description}>
+  {!open && <meta slot="head" name="robots" content="noindex" />}
+
+  <PageIntro title="Support Pixel Port" description={intro}>
+    {
+      open && (
+        <p slot="meta" class="support-meta">
+          Supporting is optional. It does not change what the app can do.
+        </p>
+      )
+    }
+  </PageIntro>
+
+  {
+    open ? (
+      <>
+        <section class="support-section" aria-labelledby="tiers-title">
+          <h2 id="tiers-title">Choose a monthly tier</h2>
+          <ul class="tier-list" style={`--tier-count: ${tiers.length}`}>
+            {tiers.map((tier) => (
+              <li class="tier">
+                <h3>{tier.name}</h3>
+                <p class="tier-price">
+                  <span class="tier-amount">${tier.monthlyUsd}</span>
+                  <span class="tier-period">a month</span>
+                </p>
+                <ul class="tier-rewards">
+                  {tier.rewards.map((reward) => (
+                    <li>{reward}</li>
+                  ))}
+                </ul>
+                <a
+                  class="tier-join"
+                  href={`/support/join/${tier.id}`}
+                  rel="nofollow"
+                  aria-label={`Join for $${tier.monthlyUsd} a month, ${tier.name} tier`}
+                >
+                  Join for ${tier.monthlyUsd} a month
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section class="support-section support-notes" aria-labelledby="notes-title">
+          <h2 id="notes-title">Before you join</h2>
+          <dl>
+            <div>
+              <dt>What supporting changes</dt>
+              <dd>
+                Nothing in the app. Pixel Port is free during the beta, and every tier is a way to
+                back the work, not a way to unlock it.
+              </dd>
+            </div>
+            <div>
+              <dt>How payment works</dt>
+              <dd>
+                Checkout is handled by {support.provider}. Pixel Port does not see or store your
+                card details.
+              </dd>
+            </div>
+            {canManage && (
+              <div>
+                <dt>Changing or cancelling</dt>
+                <dd>
+                  <a href="/support/manage" rel="nofollow">Manage your support</a> to change tier or
+                  cancel.
+                </dd>
+              </div>
+            )}
+          </dl>
+        </section>
+      </>
+    ) : (
+      <section class="support-section support-closed">
+        <p>
+          Pixel Port is free during the beta. The best way to help right now is to play, tell us
+          what works on your Mac, and say hello in the{' '}
+          <a href="https://discord.gg/2eQah8DjK6" target="_blank" rel="noopener">Discord</a>.
+        </p>
+      </section>
+    )
+  }
+
+  <style>
+    .support-meta {
+      max-width: 42rem;
+      margin: 1.15rem 0 0;
+      color: var(--color-muted);
+      font-size: 0.875rem;
+      line-height: 1.45;
+    }
+
+    .support-section {
+      width: min(68rem, calc(100% - 3rem));
+      margin-inline: auto;
+      padding-block: clamp(4rem, 8vw, 6.5rem) 0;
+    }
+
+    .support-section h2 {
+      margin: 0 0 clamp(1.75rem, 4vw, 2.75rem);
+      color: var(--color-fg);
+      font-size: clamp(1.7rem, 4vw, 2.7rem);
+      font-weight: 620;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      text-wrap: balance;
+    }
+
+    /* One row of equal columns, however many tiers are open. The cap keeps a
+       lone tier from stretching across the page. */
+    .tier-list {
+      display: grid;
+      grid-template-columns: repeat(var(--tier-count, 3), minmax(0, 1fr));
+      gap: 1.25rem;
+      max-width: calc(var(--tier-count, 3) * 23rem);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .tier {
+      display: flex;
+      flex-direction: column;
+      padding: 1.5rem;
+      border: 1px solid var(--color-line);
+      border-radius: 16px;
+      background: var(--color-surface);
+    }
+
+    .tier h3 {
+      margin: 0;
+      color: var(--color-fg);
+      font-size: 1rem;
+      font-weight: 650;
+      line-height: 1.2;
+    }
+
+    .tier-price {
+      display: flex;
+      align-items: baseline;
+      gap: 0.5rem;
+      margin: 1.1rem 0 0;
+    }
+
+    .tier-amount {
+      color: var(--color-fg);
+      font-size: clamp(2.5rem, 5vw, 3.25rem);
+      font-weight: 650;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tier-period {
+      color: var(--color-muted);
+      font-size: 0.875rem;
+      font-weight: 550;
+    }
+
+    .tier-rewards {
+      display: grid;
+      gap: 0.7rem;
+      margin: 1.5rem 0 1.75rem;
+      padding: 1.5rem 0 0;
+      border-top: 1px solid var(--color-line);
+      list-style: none;
+    }
+
+    .tier-rewards li {
+      position: relative;
+      padding-left: 1.6rem;
+      color: var(--color-fg);
+      font-size: 0.9375rem;
+      line-height: 1.45;
+    }
+
+    /* A drawn tick: amethyst marks structure here, teal is kept for the action. */
+    .tier-rewards li::before {
+      position: absolute;
+      top: 0.32em;
+      left: 0.2rem;
+      width: 0.42rem;
+      height: 0.72rem;
+      border: solid var(--color-accent);
+      border-width: 0 2px 2px 0;
+      content: '';
+      transform: rotate(45deg);
+    }
+
+    .tier-join {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 3rem;
+      margin-top: auto;
+      padding: 0.78rem 1.35rem;
+      border-radius: 999px;
+      background: var(--color-accent-2);
+      color: var(--color-ink);
+      font-size: 0.9375rem;
+      font-weight: 700;
+      text-align: center;
+      text-decoration: none;
+      transition:
+        filter 160ms ease,
+        transform 160ms ease;
+    }
+
+    .tier-join:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .tier-join:active {
+      filter: none;
+      transform: none;
+    }
+
+    .support-notes dl {
+      display: grid;
+      max-width: 46rem;
+      margin: 0;
+      border-top: 1px solid var(--color-line);
+    }
+
+    .support-notes dl > div {
+      display: grid;
+      grid-template-columns: 14rem minmax(0, 1fr);
+      gap: 2rem;
+      padding-block: 1.35rem;
+      border-bottom: 1px solid var(--color-line);
+    }
+
+    .support-notes dt {
+      color: var(--color-fg);
+      font-size: 0.9375rem;
+      font-weight: 650;
+      line-height: 1.45;
+    }
+
+    .support-notes dd,
+    .support-closed p {
+      margin: 0;
+      color: var(--color-muted);
+      font-size: 1rem;
+      line-height: 1.65;
+      text-wrap: pretty;
+    }
+
+    .support-closed p {
+      max-width: 42rem;
+    }
+
+    .support-notes a,
+    .support-closed a {
+      color: var(--color-accent-2);
+      text-decoration: underline;
+      text-underline-offset: 0.18em;
+    }
+
+    @media (max-width: 52rem) {
+      .tier-list {
+        grid-template-columns: 1fr;
+        max-width: 28rem;
+      }
+    }
+
+    @media (max-width: 40rem) {
+      .support-section {
+        width: min(100% - 2rem, 68rem);
+      }
+
+      .tier-list {
+        max-width: none;
+      }
+
+      .support-notes dl > div {
+        grid-template-columns: 1fr;
+        gap: 0.4rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .tier-join {
+        transition: none;
+      }
+
+      .tier-join:hover {
+        transform: none;
+      }
+    }
+  </style>
+</Base>

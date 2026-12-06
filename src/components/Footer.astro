@@ -1,5 +1,9 @@
 ---
+import { liveTiers } from '../data/support.js';
+
 const year = new Date().getFullYear();
+// Listed only once a tier has a checkout link; see src/data/support.js.
+const supportOpen = liveTiers().length > 0;
 
 const groups = [
   {
@@ -31,6 +35,7 @@ const groups = [
     label: 'Connect',
     links: [
       { href: 'https://discord.gg/2eQah8DjK6', label: 'Discord', external: true },
+      ...(supportOpen ? [{ href: '/support', label: 'Support Pixel Port' }] : []),
       { href: '/privacy', label: 'Privacy' },
       { href: '/terms', label: 'Terms' },
     ],
