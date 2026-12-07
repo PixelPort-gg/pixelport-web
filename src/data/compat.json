@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-06",
+ "fetched_at": "2026-12-07",
  "source": "https://mgp-api.macgameport.workers.dev (public catalogue API)",
  "games": [
   {
@@ -494,7 +494,7 @@
    "appid": 49520,
    "slug": "borderlands-2",
    "name": "Borderlands 2",
-   "tier": "verified",
+   "tier": "playable",
    "reason": null,
    "popularity": 15272900
   },
@@ -958,7 +958,7 @@
    "appid": 22380,
    "slug": "fallout-new-vegas",
    "name": "Fallout: New Vegas",
-   "tier": "playable",
+   "tier": "verified",
    "reason": null,
    "popularity": 7718763
   },
@@ -1014,7 +1014,7 @@
    "appid": 379720,
    "slug": "doom",
    "name": "DOOM",
-   "tier": "untested",
+   "tier": "playable",
    "reason": null,
    "popularity": 7698001
   },
@@ -1891,6 +1891,14 @@
    "popularity": 3624147
   },
   {
+   "appid": 524220,
+   "slug": "nier-automata",
+   "name": "NieR: Automata",
+   "tier": "verified",
+   "reason": null,
+   "popularity": 3622027
+  },
+  {
    "appid": 362890,
    "slug": "black-mesa",
    "name": "Black Mesa",
@@ -1913,6 +1921,14 @@
    "tier": "playable",
    "reason": null,
    "popularity": 3621084
+  },
+  {
+   "appid": 570940,
+   "slug": "dark-souls-remastered",
+   "name": "Dark Souls: Remastered",
+   "tier": "verified",
+   "reason": null,
+   "popularity": 3619152
   },
   {
    "appid": 361420,
@@ -2070,7 +2086,7 @@
    "appid": 335300,
    "slug": "dark-souls-ii-scholar-of-the-first-sin",
    "name": "DARK SOULS II: Scholar of the First Sin",
-   "tier": "playable",
+   "tier": "verified",
    "reason": null,
    "popularity": 3598052
   },
@@ -3398,7 +3414,7 @@
    "appid": 113200,
    "slug": "the-binding-of-isaac",
    "name": "The Binding of Isaac",
-   "tier": "playable",
+   "tier": "verified",
    "reason": null,
    "popularity": 1557299
   },
@@ -4083,6 +4099,14 @@
    "popularity": 1521729
   },
   {
+   "appid": 531510,
+   "slug": "just-shapes-amp-beats",
+   "name": "Just Shapes &amp; Beats",
+   "tier": "untested",
+   "reason": null,
+   "popularity": 1521613
+  },
+  {
    "appid": 365360,
    "slug": "battle-brothers",
    "name": "Battle Brothers",
@@ -4614,7 +4638,7 @@
    "appid": 278080,
    "slug": "dynasty-warriors-8-xtreme-legends",
    "name": "Dynasty Warriors 8: Xtreme Legends",
-   "tier": "untested",
+   "tier": "playable",
    "reason": null,
    "popularity": 1511342
   },
@@ -5315,6 +5339,14 @@
    "popularity": 766447
   },
   {
+   "appid": 521890,
+   "slug": "hello-neighbor",
+   "name": "Hello Neighbor",
+   "tier": "verified",
+   "reason": null,
+   "popularity": 766402
+  },
+  {
    "appid": 641320,
    "slug": "cooking-simulator",
    "name": "Cooking Simulator",
@@ -5577,6 +5609,14 @@
    "tier": "untested",
    "reason": null,
    "popularity": 761995
+  },
+  {
+   "appid": 528230,
+   "slug": "synthetik-legion-rising",
+   "name": "SYNTHETIK: Legion Rising",
+   "tier": "playable",
+   "reason": null,
+   "popularity": 761971
   },
   {
    "appid": 24740,
@@ -5881,6 +5921,14 @@
    "tier": "verified",
    "reason": null,
    "popularity": 757528
+  },
+  {
+   "appid": 539470,
+   "slug": "police-stories",
+   "name": "Police Stories",
+   "tier": "playable",
+   "reason": null,
+   "popularity": 757406
   },
   {
    "appid": 296470,
@@ -6779,6 +6827,14 @@
    "popularity": 354556
   },
   {
+   "appid": 490110,
+   "slug": "the-precinct",
+   "name": "The Precinct",
+   "tier": "playable",
+   "reason": null,
+   "popularity": 354444
+  },
+  {
    "appid": 2506160,
    "slug": "fears-to-fathom-ironbark-lookout",
    "name": "Fears to Fathom - Ironbark Lookout",
@@ -6814,7 +6870,7 @@
    "appid": 1546990,
    "slug": "grand-theft-auto-vice-city-the-definitive-edition",
    "name": "Grand Theft Auto: Vice City – The Definitive Edition",
-   "tier": "untested",
+   "tier": "playable",
    "reason": null,
    "popularity": 354225
   },
@@ -7081,6 +7137,14 @@
    "tier": "playable",
    "reason": null,
    "popularity": 352482
+  },
+  {
+   "appid": 560260,
+   "slug": "super-blue-boy-planet",
+   "name": "Super Blue Boy Planet",
+   "tier": "playable",
+   "reason": null,
+   "popularity": 352467
   },
   {
    "appid": 10220,
@@ -7625,6 +7689,14 @@
    "tier": "playable",
    "reason": null,
    "popularity": 152328
+  },
+  {
+   "appid": 567380,
+   "slug": "heartbound",
+   "name": "Heartbound",
+   "tier": "playable",
+   "reason": null,
+   "popularity": 152257
   },
   {
    "appid": 3183280,
@@ -8774,7 +8846,7 @@
    "appid": 1383640,
    "slug": "attack-at-dawn-north-africa",
    "name": "Attack at Dawn: North Africa",
-   "tier": "untested",
+   "tier": "playable",
    "reason": null,
    "popularity": 10071
   },
@@ -10131,14 +10203,6 @@
    "popularity": 0
   },
   {
-   "appid": 3846220,
-   "slug": "minemogul-demo",
-   "name": "MineMogul Demo",
-   "tier": "playable",
-   "reason": null,
-   "popularity": 0
-  },
-  {
    "appid": 2402680,
    "slug": "dimraeth",
    "name": "Dimraeth",
@@ -10486,7 +10550,7 @@
    "appid": 4948000,
    "slug": "moo-who",
    "name": "Moo Who?",
-   "tier": "untested",
+   "tier": "playable",
    "reason": null,
    "popularity": 0
   },
