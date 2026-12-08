@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-07",
+ "fetched_at": "2026-12-08",
  "source": "https://mgp-api.macgameport.workers.dev (public catalogue API)",
  "games": [
   {
@@ -1622,7 +1622,7 @@
    "appid": 766570,
    "slug": "russian-fishing-4",
    "name": "Russian Fishing 4",
-   "tier": "playable",
+   "tier": "verified",
    "reason": null,
    "popularity": 7539598
   },
@@ -1742,7 +1742,7 @@
    "appid": 960090,
    "slug": "bloons-td-6",
    "name": "Bloons TD 6",
-   "tier": "playable",
+   "tier": "verified",
    "reason": null,
    "popularity": 3844269
   },
@@ -2390,7 +2390,7 @@
    "appid": 815370,
    "slug": "green-hell",
    "name": "Green Hell",
-   "tier": "playable",
+   "tier": "verified",
    "reason": null,
    "popularity": 3569304
   },
@@ -2430,7 +2430,7 @@
    "appid": 728880,
    "slug": "overcooked-2",
    "name": "Overcooked! 2",
-   "tier": "playable",
+   "tier": "untested",
    "reason": null,
    "popularity": 3565992
   },
@@ -2457,14 +2457,6 @@
    "tier": "verified",
    "reason": null,
    "popularity": 3565847
-  },
-  {
-   "appid": 2670630,
-   "slug": "supermarket-simulator",
-   "name": "Supermarket Simulator",
-   "tier": "playable",
-   "reason": null,
-   "popularity": 3564104
   },
   {
    "appid": 2709570,
@@ -3185,14 +3177,6 @@
    "tier": "verified",
    "reason": null,
    "popularity": 3519151
-  },
-  {
-   "appid": 201790,
-   "slug": "orcs-must-die-2",
-   "name": "Orcs Must Die! 2",
-   "tier": "untested",
-   "reason": null,
-   "popularity": 3517917
   },
   {
    "appid": 211500,
@@ -5427,14 +5411,6 @@
    "popularity": 764520
   },
   {
-   "appid": 2651280,
-   "slug": "marvels-spider-man-2",
-   "name": "Marvel's Spider-Man 2",
-   "tier": "playable",
-   "reason": null,
-   "popularity": 764423
-  },
-  {
    "appid": 45760,
    "slug": "super-street-fighter-iv-arcade-edition",
    "name": "Super Street Fighter IV: Arcade Edition",
@@ -5694,7 +5670,7 @@
    "appid": 506610,
    "slug": "five-nights-at-freddys-sister-location",
    "name": "Five Nights at Freddy's: Sister Location",
-   "tier": "untested",
+   "tier": "playable",
    "reason": null,
    "popularity": 760566
   },
@@ -6419,14 +6395,6 @@
    "popularity": 359461
   },
   {
-   "appid": 2638370,
-   "slug": "five-nights-at-freddys-into-the-pit",
-   "name": "Five Nights at Freddy's: Into the Pit",
-   "tier": "untested",
-   "reason": null,
-   "popularity": 359367
-  },
-  {
    "appid": 3191030,
    "slug": "nubbys-number-factory",
    "name": "Nubby's Number Factory",
@@ -6774,7 +6742,7 @@
    "appid": 962400,
    "slug": "granny",
    "name": "Granny",
-   "tier": "playable",
+   "tier": "verified",
    "reason": null,
    "popularity": 355106
   },
@@ -7655,14 +7623,6 @@
    "slug": "kanjozoku-game-online-street-racing-drift",
    "name": "Kanjozoku Game レーサー Online Street Racing & Drift",
    "tier": "playable",
-   "reason": null,
-   "popularity": 152816
-  },
-  {
-   "appid": 2840770,
-   "slug": "avatar-frontiers-of-pandora",
-   "name": "Avatar: Frontiers of Pandora",
-   "tier": "untested",
    "reason": null,
    "popularity": 152816
   },
@@ -10203,6 +10163,14 @@
    "popularity": 0
   },
   {
+   "appid": 3846220,
+   "slug": "minemogul-demo",
+   "name": "MineMogul Demo",
+   "tier": "playable",
+   "reason": null,
+   "popularity": 0
+  },
+  {
    "appid": 2402680,
    "slug": "dimraeth",
    "name": "Dimraeth",
@@ -10814,7 +10782,7 @@
    "appid": 2947440,
    "slug": "silent-hill-f",
    "name": "SILENT HILL f",
-   "tier": "untested",
+   "tier": "playable",
    "reason": null,
    "popularity": 0
   },
@@ -10854,94 +10822,6 @@
    "appid": 2527520,
    "slug": "miside",
    "name": "MiSide",
-   "tier": "playable",
-   "reason": null,
-   "popularity": 0
-  },
-  {
-   "appid": 1963720,
-   "slug": "core-keeper",
-   "name": "Core Keeper",
-   "tier": "untested",
-   "reason": null,
-   "popularity": 0
-  },
-  {
-   "appid": 2327720,
-   "slug": "city-car-driving-2-0",
-   "name": "City Car Driving 2.0",
-   "tier": "playable",
-   "reason": null,
-   "popularity": 0
-  },
-  {
-   "appid": 2486820,
-   "slug": "sonic-racing-crossworlds",
-   "name": "Sonic Racing: CrossWorlds",
-   "tier": "playable",
-   "reason": null,
-   "popularity": 0
-  },
-  {
-   "appid": 2661300,
-   "slug": "grounded-2",
-   "name": "Grounded 2",
-   "tier": "untested",
-   "reason": null,
-   "popularity": 0
-  },
-  {
-   "appid": 3028330,
-   "slug": "battlefield-redsec",
-   "name": "Battlefield™ REDSEC",
-   "tier": "untested",
-   "reason": null,
-   "popularity": 0
-  },
-  {
-   "appid": 3115220,
-   "slug": "town-to-city",
-   "name": "Town to City",
-   "tier": "playable",
-   "reason": null,
-   "popularity": 0
-  },
-  {
-   "appid": 3164330,
-   "slug": "infinity-nikki",
-   "name": "Infinity Nikki",
-   "tier": "untested",
-   "reason": null,
-   "popularity": 0
-  },
-  {
-   "appid": 3404260,
-   "slug": "dead-as-disco",
-   "name": "Dead as Disco",
-   "tier": "untested",
-   "reason": null,
-   "popularity": 0
-  },
-  {
-   "appid": 3655150,
-   "slug": "nekopara-after",
-   "name": "NEKOPARA After",
-   "tier": "untested",
-   "reason": null,
-   "popularity": 0
-  },
-  {
-   "appid": 4356430,
-   "slug": "nba-2k27",
-   "name": "NBA 2K27",
-   "tier": "playable",
-   "reason": null,
-   "popularity": 0
-  },
-  {
-   "appid": 4358690,
-   "slug": "graveyard-keeper-2",
-   "name": "Graveyard Keeper 2",
    "tier": "playable",
    "reason": null,
    "popularity": 0
