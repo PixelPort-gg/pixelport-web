@@ -37,7 +37,10 @@ export const support = {
       name: 'Supporter',
       monthlyUsd: 3,
       checkoutUrl: '',
-      rewards: ['Support Pixel Port every month', 'A shout-out when you join', 'Discord community'],
+      rewards: [
+        'Supporter role and colour in the Pixel Port Discord',
+        'A shout-out when you join',
+      ],
     },
     {
       id: 'insider',
@@ -45,10 +48,11 @@ export const support = {
       monthlyUsd: 15,
       checkoutUrl: '',
       rewards: [
-        'Support Pixel Port every month',
-        'A shout-out when you join',
-        'Discord community',
-        'Access to the private Discord community',
+        'Everything in Supporter',
+        'Insider role and the private supporters channel',
+        'A behind-the-scenes update every month',
+        'A vote each month on which games we test next',
+        'Your name on pixelport.gg, if you want it',
       ],
     },
     {
@@ -57,11 +61,10 @@ export const support = {
       monthlyUsd: 45,
       checkoutUrl: '',
       rewards: [
-        'Support Pixel Port every month',
-        'A shout-out when you join',
-        'Discord community',
-        'Work-in-progress updates',
-        'Access to the private Discord community',
+        'Everything in Insider',
+        'A Founding Partner role that you keep, offered only during the beta',
+        'Your name in the app credits, if you want it',
+        'One game of your choice on each monthly ballot',
       ],
     },
   ],

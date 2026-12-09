@@ -2,12 +2,15 @@
 import Base from '../layouts/Base.astro';
 import PageIntro from '../components/editorial/PageIntro.astro';
 import { support, liveTiers, manageUrlFor } from '../data/support.js';
+import { listedSupporters } from '../data/supporters.js';
 
 // Tiers appear only once they have a checkout link (see src/data/support.js).
 // With none set, the page says so plainly and stays out of search.
 const tiers = liveTiers();
 const open = tiers.length > 0;
 const canManage = manageUrlFor() !== null;
+// Named only on request (see src/data/supporters.js); empty until someone asks.
+const supporterGroups = listedSupporters();
 
 const description = open
   ? 'Chip in each month to help keep Pixel Port going. Supporting is optional and does not change what the app can do.'
@@ -61,6 +64,25 @@ const intro = open
           </ul>
         </section>
 
+        {supporterGroups.length > 0 && (
+          <section class="support-section support-names" aria-labelledby="names-title">
+            <h2 id="names-title">Our supporters</h2>
+            <p class="support-names-intro">
+              These supporters asked to be named. Thank you to them, and to everyone who chips in.
+            </p>
+            {supporterGroups.map((group) => (
+              <div class="name-group">
+                <h3>{group.title}</h3>
+                <ul>
+                  {group.names.map((name) => (
+                    <li>{name}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </section>
+        )}
+
         <section class="support-section support-notes" aria-labelledby="notes-title">
           <h2 id="notes-title">Before you join</h2>
           <dl>
@@ -79,10 +101,31 @@ const intro = open
               </dd>
             </div>
             <div>
-              <dt>Discord perks</dt>
+              <dt>Discord roles</dt>
               <dd>
                 Checkout has an optional Discord username field. Fill it in so we can grant the
-                Discord perks in your tier.
+                role for your tier. We grant roles by hand, within two days.
+              </dd>
+            </div>
+            <div>
+              <dt>The monthly vote</dt>
+              <dd>
+                Insiders and Founding Partners vote each month on which games we test next. The
+                vote sets the order of our testing. It does not promise that a game will work.
+              </dd>
+            </div>
+            <div>
+              <dt>Your name</dt>
+              <dd>
+                We list a name only when its owner asks us to. Ask in the supporters channel, and
+                ask again at any time to have it removed.
+              </dd>
+            </div>
+            <div>
+              <dt>Founding Partner</dt>
+              <dd>
+                This tier is open only during the beta. The Founding Partner role stays with you
+                after the beta ends, and if you later cancel.
               </dd>
             </div>
             {canManage && (
@@ -242,6 +285,56 @@ const intro = open
     .tier-join:active {
       filter: none;
       transform: none;
+    }
+
+    .support-names h2 {
+      margin-bottom: 1rem;
+    }
+
+    .support-names-intro {
+      max-width: 42rem;
+      margin: 0 0 clamp(1.75rem, 4vw, 2.5rem);
+      color: var(--color-muted);
+      font-size: 1rem;
+      line-height: 1.65;
+    }
+
+    .name-group {
+      max-width: 46rem;
+      padding-block: 1.35rem;
+      border-top: 1px solid var(--color-line);
+    }
+
+    .name-group:last-child {
+      border-bottom: 1px solid var(--color-line);
+    }
+
+    .name-group h3 {
+      margin: 0 0 0.85rem;
+      color: var(--color-fg);
+      font-size: 0.9375rem;
+      font-weight: 650;
+      line-height: 1.45;
+    }
+
+    .name-group ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 0.6rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .name-group li {
+      padding: 0.3rem 0.8rem;
+      border: 1px solid var(--color-line);
+      border-radius: 999px;
+      background: var(--color-surface);
+      color: var(--color-fg);
+      font-size: 0.9375rem;
+      line-height: 1.45;
+      overflow-wrap: anywhere;
     }
 
     .support-notes dl {

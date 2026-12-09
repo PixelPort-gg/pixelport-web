@@ -10,7 +10,7 @@
 // price or name is reported, not applied.
 //
 // Founder decisions, 2026-12-06, that this encodes:
-//   - checkout offers an optional "Discord username" field, so Discord perks can be granted;
+//   - checkout offers an optional "Discord username" field, so Discord roles can be granted;
 //   - cancelling takes effect at the end of the month already paid for;
 //   - in the portal a supporter can switch tier, update their card and see invoices.
 import { support } from '../src/data/support.js';
