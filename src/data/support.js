@@ -29,14 +29,14 @@ export const support = {
   /** Named in the page copy as the company that takes the payment. */
   provider: 'Stripe',
   /** Where a supporter changes tier or cancels; empty leaves that link off the page. */
-  manageUrl: '',
+  manageUrl: 'https://billing.stripe.com/p/login/6oUdR89cW1P73uIdLQ6wE00',
   /** @type {SupportTier[]} */
   tiers: [
     {
       id: 'supporter',
       name: 'Supporter',
       monthlyUsd: 3,
-      checkoutUrl: '',
+      checkoutUrl: 'https://buy.stripe.com/eVq6oGbl43XffdqdLQ6wE02',
       rewards: [
         'Supporter role and colour in the Pixel Port Discord',
         'A shout-out when you join, if you want it',
@@ -46,7 +46,7 @@ export const support = {
       id: 'insider',
       name: 'Insider',
       monthlyUsd: 15,
-      checkoutUrl: '',
+      checkoutUrl: 'https://buy.stripe.com/eVqcN4cp8fFX0iw6jo6wE01',
       rewards: [
         'Everything in Supporter',
         'Insider role and the private supporters channel',
@@ -59,7 +59,7 @@ export const support = {
       id: 'founding-partner',
       name: 'Founding Partner',
       monthlyUsd: 45,
-      checkoutUrl: '',
+      checkoutUrl: 'https://buy.stripe.com/6oUdR89cW1P73uIdLQ6wE00',
       rewards: [
         'Everything in Insider',
         'A Founding Partner role that you keep, offered only during the beta',
