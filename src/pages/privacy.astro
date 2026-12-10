@@ -3,9 +3,9 @@
 // notice. Do not paraphrase, summarise, or add marketing copy to it.
 //
 // Source of truth : PixelPort-gg/pixelport-app, docs/privacy/PRIVACY-NOTICE.md
-// Source revision : 0854913aef4a4be59abe8f2e5e3a1dcf33418a6f
-// Notice version  : privacy-2026-10-21 (policy privacy-policy-3.0), effective 2026-10-21
-// SHA-256 digest  : 024f3e08faffc713a7c222480bfefcb5f4826a356e5abc5411da067a6663c766
+// Source revision : 79f72870190f541e3402597b5be3edfd70af187b (dated 2026-12-10 for release)
+// Notice version  : privacy-2026-12-10 (policy privacy-policy-3.0), effective 2026-12-10
+// SHA-256 digest  : 91eb739145c5313b70bc2d75e2bf1f4d569a47a000a33a7b726ca3bf3c853605
 //
 // Any change to the wording below must first be approved in the app repo and pass
 // its digest check (ci/notice-digest.sh); then re-render this page from the updated
@@ -13,15 +13,15 @@
 import Base from '../layouts/Base.astro';
 
 const description =
-  'The approved Pixel Port privacy notice, version privacy-2026-10-21, effective 2026-10-21.';
+  'The approved Pixel Port privacy notice, version privacy-2026-12-10, effective 2026-12-10.';
 ---
 
 <Base title="Privacy Notice" description={description}>
   <article class="wrap max-w-3xl py-16 sm:py-20">
     <!--
       VERBATIM COPY OF AN APPROVED DOCUMENT — DO NOT EDIT IN THIS REPO.
-      Source: PixelPort-gg/pixelport-app docs/privacy/PRIVACY-NOTICE.md at 0854913a (notice version privacy-2026-10-21)
-      SHA-256: 024f3e08faffc713a7c222480bfefcb5f4826a356e5abc5411da067a6663c766
+      Source: PixelPort-gg/pixelport-app docs/privacy/PRIVACY-NOTICE.md at 79f72870, dated 2026-12-10 for release (notice version privacy-2026-12-10)
+      SHA-256: 91eb739145c5313b70bc2d75e2bf1f4d569a47a000a33a7b726ca3bf3c853605
       Content changes must go through the app repo's approval flow (ci/notice-digest.sh)
       before they are rendered here.
     -->
@@ -37,13 +37,13 @@ const description =
       class="mt-6 grid gap-x-6 gap-y-2 border-t border-white/10 pt-6 text-sm sm:grid-cols-[max-content_1fr]"
     >
       <dt class="font-mono text-xs uppercase tracking-[0.18em] text-muted">Notice version</dt>
-      <dd><code>privacy-2026-10-21</code></dd>
+      <dd><code>privacy-2026-12-10</code></dd>
       <dt class="font-mono text-xs uppercase tracking-[0.18em] text-muted">Policy version</dt>
       <dd><code>privacy-policy-3.0</code></dd>
       <dt class="font-mono text-xs uppercase tracking-[0.18em] text-muted">Revised</dt>
-      <dd>2026-10-21</dd>
+      <dd>2026-12-10</dd>
       <dt class="font-mono text-xs uppercase tracking-[0.18em] text-muted">Effective date</dt>
-      <dd>2026-10-21</dd>
+      <dd>2026-12-10</dd>
       <dt class="font-mono text-xs uppercase tracking-[0.18em] text-muted">Contact</dt>
       <dd><a href="mailto:privacy@pixelport.gg" class="text-accent-2">privacy@pixelport.gg</a></dd>
     </dl>
@@ -279,6 +279,14 @@ const description =
         and recorded before activation.
       </p>
       <p>
+        Stripe processes payments when you choose to support Pixel Port. Checkout and billing happen on
+        Stripe's pages, where you give Stripe your name, email address, payment details and, optionally, a
+        Discord username. Pixel Port can see your name, email address, tier, payment status and Discord
+        username in Stripe, and never your full card number. The app and website send Stripe no account,
+        installation or device identifier, so a payment is not linked to a Pixel Port account or to
+        telemetry.
+      </p>
+      <p>
         Operational logs contain route templates, status/reason codes, latency buckets,
         policy/schema versions, and aggregate job health. They must not contain bodies, query
         strings, raw IP addresses, subjects, account/provider/device identifiers, contact text,
@@ -444,6 +452,18 @@ const description =
         stored choice. Change history:
       </p>
       <ul>
+        <li>
+          <code>privacy-2026-12-10</code>: adds Stripe as the payment processor for optional monthly support.
+          Checkout and billing happen on Stripe's pages, where a supporter gives Stripe a name, email
+          address, payment details and, optionally, a Discord username. The app and website send Stripe no
+          account, installation or device identifier, so a payment is not linked to a Pixel Port account or
+          to telemetry. Supporting is optional and does not change what the app can do. This is a
+          service-data and processor change that affects only people who choose to support Pixel Port, not
+          a change to the optional purposes users chose. On that basis, the Changes clause
+          leaves <code>privacy-policy-3.0</code> and the existing one-time review marker unchanged. No repeat review is
+          required, existing choices remain saved, and the August 26, October 20 and October 21 notice
+          tuples remain accepted for older clients. Opening checkout is separate from this revision.
+        </li>
         <li>
           <code>privacy-2026-10-21</code>: adds GitHub as a processor for scrubbed Support
           evidence in private pixelport-app and prism-next issues, and Anthropic and OpenAI as
