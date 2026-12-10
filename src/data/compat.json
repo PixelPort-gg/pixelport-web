@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-09",
+ "fetched_at": "2026-12-10",
  "source": "https://mgp-api.macgameport.workers.dev (public catalogue API)",
  "games": [
   {
@@ -2155,6 +2155,14 @@
    "popularity": 3593214
   },
   {
+   "appid": 2835570,
+   "slug": "buckshot-roulette",
+   "name": "Buckshot Roulette",
+   "tier": "verified",
+   "reason": null,
+   "popularity": 3591745
+  },
+  {
    "appid": 287700,
    "slug": "metal-gear-solid-v-the-phantom-pain",
    "name": "METAL GEAR SOLID V: The Phantom Pain",
@@ -2459,6 +2467,14 @@
    "popularity": 3564104
   },
   {
+   "appid": 2709570,
+   "slug": "supermarket-together",
+   "name": "Supermarket Together",
+   "tier": "verified",
+   "reason": null,
+   "popularity": 3563994
+  },
+  {
    "appid": 387290,
    "slug": "ori-and-the-blind-forest-definitive-edition",
    "name": "Ori and the Blind Forest: Definitive Edition",
@@ -2729,6 +2745,14 @@
    "tier": "playable",
    "reason": null,
    "popularity": 3548252
+  },
+  {
+   "appid": 2567870,
+   "slug": "chained-together",
+   "name": "Chained Together",
+   "tier": "playable",
+   "reason": null,
+   "popularity": 3548180
   },
   {
    "appid": 307780,
@@ -5030,7 +5054,7 @@
    "appid": 2378900,
    "slug": "the-coffin-of-andy-and-leyley",
    "name": "The Coffin of Andy and Leyley",
-   "tier": "untested",
+   "tier": "playable",
    "reason": null,
    "popularity": 779090
   },
@@ -5062,7 +5086,7 @@
    "appid": 622650,
    "slug": "bendy-and-the-ink-machine",
    "name": "Bendy and the Ink Machine",
-   "tier": "untested",
+   "tier": "playable",
    "reason": null,
    "popularity": 776052
   },
@@ -5366,7 +5390,7 @@
    "appid": 488860,
    "slug": "madness-project-nexus",
    "name": "Madness: Project Nexus",
-   "tier": "playable",
+   "tier": "verified",
    "reason": null,
    "popularity": 765360
   },
@@ -7851,6 +7875,14 @@
    "popularity": 151026
   },
   {
+   "appid": 2446600,
+   "slug": "dark-deity-2",
+   "name": "Dark Deity 2",
+   "tier": "playable",
+   "reason": null,
+   "popularity": 150997
+  },
+  {
    "appid": 1682060,
    "slug": "warriors-of-the-nile-2",
    "name": "Warriors of the Nile 2",
@@ -8003,6 +8035,14 @@
    "popularity": 76891
   },
   {
+   "appid": 2394650,
+   "slug": "crypt-custodian",
+   "name": "Crypt Custodian",
+   "tier": "playable",
+   "reason": null,
+   "popularity": 76861
+  },
+  {
    "appid": 3226530,
    "slug": "tower-dominion",
    "name": "Tower Dominion",
@@ -8091,6 +8131,14 @@
    "popularity": 75596
   },
   {
+   "appid": 2934190,
+   "slug": "ao-oni",
+   "name": "Ao Oni",
+   "tier": "playable",
+   "reason": null,
+   "popularity": 75585
+  },
+  {
    "appid": 2162680,
    "slug": "doom-sweeper",
    "name": "Doom Sweeper",
@@ -8145,6 +8193,14 @@
    "tier": "playable",
    "reason": null,
    "popularity": 75428
+  },
+  {
+   "appid": 2917350,
+   "slug": "spin-hero",
+   "name": "Spin Hero",
+   "tier": "untested",
+   "reason": null,
+   "popularity": 75421
   },
   {
    "appid": 2060870,
@@ -8331,6 +8387,14 @@
    "popularity": 36133
   },
   {
+   "appid": 2737300,
+   "slug": "parking-garage-rally-circuit",
+   "name": "Parking Garage Rally Circuit",
+   "tier": "untested",
+   "reason": null,
+   "popularity": 36060
+  },
+  {
    "appid": 2445340,
    "slug": "love-n-life-lucky-teacher",
    "name": "Love n Life: Lucky Teacher",
@@ -8345,6 +8409,14 @@
    "tier": "playable",
    "reason": null,
    "popularity": 35992
+  },
+  {
+   "appid": 2671230,
+   "slug": "bladechimera",
+   "name": "BLADECHIMERA",
+   "tier": "playable",
+   "reason": null,
+   "popularity": 35846
   },
   {
    "appid": 1924780,
@@ -8683,6 +8755,14 @@
    "popularity": 10208
   },
   {
+   "appid": 2800900,
+   "slug": "rift-riff",
+   "name": "Rift Riff",
+   "tier": "untested",
+   "reason": null,
+   "popularity": 10203
+  },
+  {
    "appid": 1916850,
    "slug": "doomed-to-hell",
    "name": "Doomed to Hell",
@@ -8793,6 +8873,14 @@
    "tier": "untested",
    "reason": null,
    "popularity": 10064
+  },
+  {
+   "appid": 2506810,
+   "slug": "pest-apocalypse",
+   "name": "Pest Apocalypse",
+   "tier": "untested",
+   "reason": null,
+   "popularity": 10063
   },
   {
    "appid": 1253270,
@@ -9199,6 +9287,86 @@
    "slug": "command-conquer-generals",
    "name": "Command & Conquer: Generals",
    "tier": "playable",
+   "reason": null,
+   "popularity": 0
+  },
+  {
+   "appid": 2533600,
+   "slug": "bloodthief",
+   "name": "Bloodthief",
+   "tier": "untested",
+   "reason": null,
+   "popularity": 0
+  },
+  {
+   "appid": 2604850,
+   "slug": "architect-of-the-union",
+   "name": "Architect of the Union",
+   "tier": "untested",
+   "reason": null,
+   "popularity": 0
+  },
+  {
+   "appid": 2654860,
+   "slug": "mizi-no",
+   "name": "Mizi NO!",
+   "tier": "playable",
+   "reason": null,
+   "popularity": 0
+  },
+  {
+   "appid": 2732960,
+   "slug": "command-conquer-generals-zero-hour",
+   "name": "Command & Conquer™ Generals Zero Hour",
+   "tier": "verified",
+   "reason": null,
+   "popularity": 0
+  },
+  {
+   "appid": 2753900,
+   "slug": "the-king-is-watching",
+   "name": "The King is Watching",
+   "tier": "verified",
+   "reason": null,
+   "popularity": 0
+  },
+  {
+   "appid": 2756920,
+   "slug": "keep-driving",
+   "name": "Keep Driving",
+   "tier": "playable",
+   "reason": null,
+   "popularity": 0
+  },
+  {
+   "appid": 2771670,
+   "slug": "psychopomp",
+   "name": "Psychopomp",
+   "tier": "playable",
+   "reason": null,
+   "popularity": 0
+  },
+  {
+   "appid": 2905170,
+   "slug": "magic-archery",
+   "name": "Magic Archery",
+   "tier": "verified",
+   "reason": null,
+   "popularity": 0
+  },
+  {
+   "appid": 2940460,
+   "slug": "kitty-kart-64",
+   "name": "Kitty Kart 64",
+   "tier": "untested",
+   "reason": null,
+   "popularity": 0
+  },
+  {
+   "appid": 2981670,
+   "slug": "the-king-is-watching-demo",
+   "name": "The King is Watching Demo",
+   "tier": "verified",
    "reason": null,
    "popularity": 0
   },
@@ -9710,7 +9878,7 @@
    "appid": 2444750,
    "slug": "shape-of-dreams",
    "name": "Shape of Dreams",
-   "tier": "verified",
+   "tier": "untested",
    "reason": null,
    "popularity": 0
   },
@@ -10848,6 +11016,14 @@
    "name": "FINAL FANTASY VII",
    "tier": "playable",
    "reason": null,
+   "popularity": 0
+  },
+  {
+   "appid": 3932890,
+   "slug": "escape-from-tarkov",
+   "name": "Escape from Tarkov",
+   "tier": "unsupported",
+   "reason": "BattlEye kernel at launch; blocks VMs/Wine.",
    "popularity": 0
   }
  ]
