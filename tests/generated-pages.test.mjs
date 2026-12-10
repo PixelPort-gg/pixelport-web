@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 
 const html = path => readFileSync(new URL(`../dist/${path}/index.html`, import.meta.url), 'utf8');
 const text = source => source.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '').replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
@@ -65,7 +65,7 @@ for (const slug of ['lethal-company', 'peak', 'sons-of-the-forest', 'valheim', '
     assert.ok(native.acceptedAnswer.text.includes('Untested'), 'Windows assessment accompanies the separate native facts');
   });
 }
-for (const slug of ['battlefield-6']) {
+for (const slug of ['wuthering-waves']) {
   test(`Untested unavailable game is not promised to run: ${slug}`, () => {
     const source = html(`games/${slug}`);
     assert.doesNotMatch(text(source), /Pixel Port runs the Windows build of|compatibility layer that runs the Windows build/);
@@ -101,4 +101,17 @@ test('catalogue hubs use current labels and snapshot counts', () => {
   assert.ok(verified.includes(`${grid.filter(g => !g.n).length.toLocaleString('en-US')} Windows games`));
   for (const label of ['Untested', 'Player-tested', 'PixelPort verified', 'Issues reported', 'Blocked']) assert.ok(verified.includes(label));
   assert.doesNotMatch(verified, /more games carry|playable, needs attention/);
+});
+
+test('hidden membership has no page, grid entry or /mac/ row, and old URLs redirect', () => {
+  const read = path => JSON.parse(readFileSync(new URL(`../${path}`, import.meta.url)));
+  const hidden = read('scripts/catalogue-assessments.json').games.filter(g => ['catalogued', 'hidden'].includes(g.tier));
+  assert.ok(hidden.some(g => g.appid === 352000 && g.unsupported_reason), 'the seed carries a hidden row with a reason');
+  const ids = new Set(hidden.map(g => g.appid));
+  assert.deepEqual(read('public/catalogue-grid.json').filter(g => ids.has(g.appid)), []);
+  assert.deepEqual(read('src/data/catalogue.json').filter(g => ids.has(g.appid)), []);
+  assert.deepEqual(read('src/data/games.resolved.json').filter(g => ids.has(g.appid)), []);
+  assert.deepEqual(read('src/data/compat.json').games.filter(g => ids.has(g.appid)), []);
+  assert.equal(existsSync(new URL('../dist/games/tw-shogun-2/index.html', import.meta.url)), false);
+  assert.match(readFileSync(new URL('../dist/_redirects', import.meta.url), 'utf8'), /^\/games\/tw-shogun-2\/ \S+ 301$/m);
 });

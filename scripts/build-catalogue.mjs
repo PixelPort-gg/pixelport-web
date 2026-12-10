@@ -5,7 +5,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
-import { assessmentFields, withCompatibility, publicBlockReason } from '../src/lib/compatibility.mjs';
+import { assessmentFields, withCompatibility, publicBlockReason, isHidden } from '../src/lib/compatibility.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, '..');
@@ -51,6 +51,7 @@ const score = (appid) => {
 const seen = new Set(curatedSlugs);
 const seenAppids = new Set(curatedAppids);
 const pages = []; // non-curated games that get a detail page
+const hidden = new Set(); // appids left out as hidden membership
 const gridExtra = [];
 
 for (const e of entries) {
@@ -61,6 +62,9 @@ for (const e of entries) {
   if (e.appid != null) seenAppids.add(e.appid);
 
   const assessment = assess(e);
+  // Hidden membership (DLC, tools, soundtracks, delisted rows) is not a public game: no grid
+  // entry and no page, whatever its assessment reads. public/_redirects covers old URLs.
+  if (isHidden(assessment)) { hidden.add(e.appid); continue; }
   const { tier, verified_by, unsupported_reason, verified_on, verified_conditions, label } = assessment;
   const fields = { tier, verified_by, unsupported_reason, verified_on, verified_conditions, label };
   const p = score(e.appid);
@@ -96,6 +100,7 @@ for (const [id, info] of Object.entries(awacy)) {
   if (seen.has(slug)) continue;
   seen.add(slug); seenAppids.add(appid);
   const row = assess({ slug, title: info.name, appid, tier: 'candidate' });
+  if (isHidden(row)) { hidden.add(appid); continue; }
   pages.push({ ...row, engine: null, d3d: null, antiCheat: (info.anticheats || []).filter(Boolean).join(' + ') || null, graphics: null });
   gridExtra.push({ ...row, pop: score(appid), p: 1, ...(enabled.has(appid) ? { e: 1 } : {}) });
 }
@@ -105,7 +110,7 @@ const resolvedCurated = curated.map((g) => {
   const out = assess({ ...g, unsupported_reason: g.unsupported_reason ?? (g.tier === 'unsupported' ? g.blocker?.status ?? null : null) });
   if (isNativeMac(g.appid) && g.nativeMacVerdict !== 'ours-is-better') out.nativeMac = true;
   return out;
-});
+}).filter((g) => !(isHidden(g) && hidden.add(g.appid)));
 writeFileSync(join(root, 'src/data/games.resolved.json'), JSON.stringify(resolvedCurated));
 
 const grid = [
@@ -136,5 +141,7 @@ console.log('owners:', Object.keys(owners).length, '| trending:', Object.keys(tr
 // Both route families consume the same assessment snapshot. A D1 row with null
 // fields clears an earlier claim or limitation rather than reviving a fallback.
 const compat = readJSON('src/data/compat.json', { games: [] });
-compat.games = compat.games.map(g => { const row = assess(g); return { ...row, reason: publicBlockReason(row.unsupported_reason) }; });
+compat.games = compat.games.map(g => { const row = assess(g); return { ...row, reason: publicBlockReason(row.unsupported_reason) }; })
+  .filter(g => !(isHidden(g) && hidden.add(g.appid)));
+console.log('hidden membership left out:', hidden.size);
 writeFileSync(join(root, 'src/data/compat.json'), JSON.stringify(compat, null, 1) + '\n');

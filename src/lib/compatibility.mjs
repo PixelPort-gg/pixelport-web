@@ -52,6 +52,11 @@ export function compatibilityLabel(row = {}) {
 }
 
 
+// Hidden membership, from the contract's HIDDEN_TIERS at b6d6833e. The API leaves these rows out of
+// its catalogue: they are not public games, whatever label their assessment would read.
+export const HIDDEN_TIERS = new Set(['catalogued', 'hidden']);
+export const isHidden = row => HIDDEN_TIERS.has(row?.tier);
+
 export const labelOrder = ['pixelport_verified', 'player_tested', 'issues_reported', 'untested', 'blocked'];
 export const compatibilityMeta = {
   pixelport_verified: { label: 'PixelPort verified', tone: 'verified', icon: '✓', description: "PixelPort's gameplay qualification checks passed on a recorded configuration." },

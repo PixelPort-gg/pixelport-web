@@ -11,7 +11,7 @@
 // Run manually with `npm run refresh:compat`, review the diff, and commit it.
 // Builds always render from the committed snapshot so they stay reproducible.
 
-import { assessmentFields, publicBlockReason } from '../src/lib/compatibility.mjs';
+import { assessmentFields, publicBlockReason, isHidden } from '../src/lib/compatibility.mjs';
 import { writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
@@ -116,6 +116,8 @@ async function main() {
     }
     const g = detail.game;
     if (!g?.name) continue;
+    // Hidden membership is not a public game, even when the unlock or blocker list names it.
+    if (isHidden(g)) continue;
 
     // STRICT WHITELIST — nothing else from the API response is persisted.
     games.push({
