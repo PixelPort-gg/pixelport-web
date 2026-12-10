@@ -58,10 +58,11 @@ test('a hidden row with a reason stays hidden membership', () => {
   assert.equal(isHidden({ tier: 'candidate', unsupported_reason: 'x' }), false);
 });
 
-test('a hidden production row adds no page and passes on its reason only', () => {
-  // Run the catalogue builder on a copy of the site's data twice: without any hidden rows, and
-  // with hidden rows that carry reasons and evidence. Resident Evil 5 (352000) has no page from the
-  // site's own data, Elden Ring (1245620) has one, Total War: SHOGUN 2 (201270) has no reason.
+test('a hidden production row changes no page and no label, only a Blocked page\'s reason', () => {
+  // Run the catalogue builder on a copy of the site's data: once without hidden rows, once with
+  // the committed hidden rows plus three more that carry reasons and evidence. Resident Evil 5
+  // (352000) and Sonic 3 & Knuckles (71162) are not Blocked by the site's data; Elden Ring
+  // (1245620) is, from its bundled-catalogue grade.
   const root = new URL('..', import.meta.url).pathname;
   const run = inject => {
     const dir = mkdtempSync(join(tmpdir(), 'pp-hidden-'));
@@ -69,28 +70,38 @@ test('a hidden production row adds no page and passes on its reason only', () =>
       for (const d of ['scripts', 'src/lib', 'src/data', 'public']) cpSync(join(root, d), join(dir, d), { recursive: true });
       const seedPath = join(dir, 'scripts/catalogue-assessments.json');
       const seed = JSON.parse(readFileSync(seedPath, 'utf8'));
-      seed.games = seed.games.filter(g => !HIDDEN_TIERS.has(g.tier));
-      if (inject) seed.games.push(
+      const extra = [
         { appid: 352000, tier: 'catalogued', verified_by: null, unsupported_reason: 'Not a standalone game (dlc) - belongs to its base game.', verified_on: null, verified_conditions: null },
+        { appid: 71162, tier: 'catalogued', verified_by: 'pixelport', unsupported_reason: 'Not a standalone game (dlc) - belongs to its base game', verified_on: '2026-12-01', verified_conditions: 'hidden evidence' },
         { appid: 1245620, tier: 'catalogued', verified_by: 'pixelport', unsupported_reason: 'Kernel EAC does not load on macOS.', verified_on: '2026-12-01', verified_conditions: 'hidden evidence' },
-        { appid: 201270, tier: 'hidden', verified_by: 'pixelport', unsupported_reason: null, verified_on: '2026-12-01', verified_conditions: 'hidden evidence' });
+      ];
+      seed.games = inject
+        ? seed.games.filter(g => !extra.some(x => x.appid === g.appid)).concat(extra)
+        : seed.games.filter(g => !HIDDEN_TIERS.has(g.tier));
       writeFileSync(seedPath, JSON.stringify(seed));
       execFileSync(process.execPath, [join(dir, 'scripts/build-catalogue.mjs')], { stdio: 'pipe' });
       const read = p => JSON.parse(readFileSync(join(dir, p), 'utf8'));
-      return { grid: read('public/catalogue-grid.json'), pages: read('src/data/catalogue.json'), curated: read('src/data/games.resolved.json'), compat: read('src/data/compat.json').games };
+      const pages = new Map();
+      for (const g of read('src/data/catalogue.json')) pages.set(`/games/${g.slug}/`, g);
+      for (const g of read('src/data/games.resolved.json')) pages.set(`/games/${g.slug}/`, g);
+      for (const g of read('src/data/compat.json').games) pages.set(`/mac/${g.slug}-${g.appid}/`, g);
+      return { pages, grid: read('public/catalogue-grid.json') };
     } finally { rmSync(dir, { recursive: true, force: true }); }
   };
   const plain = run(false), hidden = run(true);
-  const routes = b => [...b.pages.map(g => `/games/${g.slug}/`), ...b.curated.map(g => `/games/${g.slug}/`), ...b.compat.map(g => `/mac/${g.slug}-${g.appid}/`)].sort();
-  assert.deepEqual(routes(hidden), routes(plain), 'hidden rows add or remove no page');
-  assert.equal(hidden.pages.some(g => g.appid === 352000), false, 'a hidden reason creates no page');
-  const gridOf = (b, id) => b.grid.filter(g => g.appid === id);
-  assert.deepEqual(gridOf(hidden, 352000), gridOf(plain, 352000), 'a row without a page is unchanged');
-  assert.deepEqual(gridOf(hidden, 201270), gridOf(plain, 201270), 'a hidden row without a reason changes nothing');
-  const elden = hidden.pages.find(g => g.appid === 1245620);
+  assert.deepEqual([...hidden.pages.keys()].sort(), [...plain.pages.keys()].sort(), 'hidden rows add or remove no page');
+  for (const [route, page] of hidden.pages) {
+    const before = plain.pages.get(route);
+    assert.equal(page.label, before.label, `${route}: a hidden row changed the label`);
+    for (const key of ['tier', 'verified_by', 'verified_on', 'verified_conditions']) assert.equal(page[key], before[key], `${route}: ${key} changed`);
+    if (page.label !== 'blocked') assert.equal(page.unsupported_reason, before.unsupported_reason, `${route}: reason changed on a page that is not Blocked`);
+  }
+  assert.deepEqual(hidden.grid.map(g => [g.slug, g.label]), plain.grid.map(g => [g.slug, g.label]), 'grid labels changed');
+  assert.equal(hidden.pages.get('/games/sonic-3-amp-knuckles/').label, plain.pages.get('/games/sonic-3-amp-knuckles/').label);
+  assert.notEqual(hidden.pages.get('/games/sonic-3-amp-knuckles/').label, 'blocked');
+  const elden = hidden.pages.get('/games/elden-ring/');
   assert.equal(elden.label, 'blocked');
-  assert.equal(elden.unsupported_reason, 'Kernel EAC does not load on macOS.');
-  assert.equal(elden.verified_by, null, 'no provenance passes on');
-  assert.equal(elden.verified_on, null, 'no evidence passes on');
-  assert.equal(JSON.stringify(hidden).includes('hidden evidence'), false);
+  assert.equal(elden.unsupported_reason, 'Kernel EAC does not load on macOS.', 'the hidden row words the reason');
+  assert.equal(plain.pages.get('/games/elden-ring/').unsupported_reason, 'Easy Anti-Cheat (kernel)', 'the site names the cause without it');
+  assert.equal(JSON.stringify([...hidden.pages.values()]).includes('hidden evidence'), false);
 });

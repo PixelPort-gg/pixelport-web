@@ -93,8 +93,10 @@ export function assessmentSummary(row, title) {
 
 // Some historical imports put recipe metadata in the reason. Keep the raw
 // contract field for the label, but do not present machine data as a known cause.
+export const UNEXPLAINED_BLOCK = 'The recorded limitation needs a public explanation; its cause is not established here.';
+export const isMachineReason = reason => typeof reason === 'string' && /archetype|auto-imported|source PCGW|\|/i.test(reason);
 export function publicBlockReason(reason) {
   if (typeof reason !== 'string') return '';
-  if (/archetype|auto-imported|source PCGW|\|/i.test(reason)) return 'The recorded limitation needs a public explanation; its cause is not established here.';
+  if (isMachineReason(reason)) return UNEXPLAINED_BLOCK;
   return reason.trim();
 }

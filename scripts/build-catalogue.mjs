@@ -5,7 +5,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
-import { assessmentFields, withCompatibility, publicBlockReason, isHidden } from '../src/lib/compatibility.mjs';
+import { assessmentFields, withCompatibility, publicBlockReason, isHidden, isMachineReason, UNEXPLAINED_BLOCK } from '../src/lib/compatibility.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, '..');
@@ -21,19 +21,31 @@ const entries = readJSON('scripts/catalogue-base.json', []);
 const curated = readJSON('src/data/games.json', []);
 const owners = readJSON('scripts/owners.json', {}); // estimated owners (SteamSpy via D1) — "how many own it"
 const trending = readJSON('scripts/trending.json', {}); // current players (Steam most-played) — "what's hot now"
-// A row that production hides (contract HIDDEN_TIERS) creates no page and passes on no label or
-// evidence. Only its reason applies, and only to a page the site builds from its own data anyway,
-// so a page that says "No" today keeps saying so.
+// A row that production hides (contract HIDDEN_TIERS) never decides a page or a label. Whether a
+// page is Blocked comes from a visible production row with a reason, or from the site's own data
+// naming a block. A hidden row may only word the reason of a page that is Blocked anyway.
 const assessmentRows = readJSON('scripts/catalogue-assessments.json', { games: [] }).games;
 const assessments = new Map(assessmentRows.filter(g => !isHidden(g)).map(g => [g.appid, assessmentFields(g)]));
 const hiddenReasons = new Map(assessmentRows
   .filter(g => isHidden(g) && typeof g.unsupported_reason === 'string' && g.unsupported_reason.trim())
   .map(g => [g.appid, g.unsupported_reason]));
 const legacyReasons = new Map(readJSON('scripts/served-unsupported.json', { blocked: [] }).blocked.map(g => [g.appid, g.reason]));
-const assess = (g, { withHiddenReason = true } = {}) => {
-  const hiddenReason = withHiddenReason ? hiddenReasons.get(g.appid) : undefined;
-  const fallback = { ...g, unsupported_reason: g.unsupported_reason ?? hiddenReason ?? legacyReasons.get(g.appid) ?? null };
-  return withCompatibility({ ...g, ...assessmentFields(assessments.get(g.appid) ?? fallback) });
+// The site's own block: a bundled-catalogue entry graded unsupported. Its anti-cheat, worded as
+// src/lib/catalog.ts words it on the live pages, is the cause it names.
+const AC_NAMES = { eac: 'Easy Anti-Cheat', 'eac-kernel': 'Easy Anti-Cheat (kernel)', battleye: 'BattlEye', vanguard: 'Riot Vanguard', gameguard: 'GameGuard', xigncode: 'XIGNCODE3', vac: 'VAC', denuvo: 'Denuvo Anti-Cheat' };
+const baseBlocks = new Map();
+for (const e of entries) if (e.appid != null && e.tier === 'unsupported' && !baseBlocks.has(e.appid)) baseBlocks.set(e.appid, AC_NAMES[e.antiCheat] ?? null);
+const hasText = r => typeof r === 'string' && r.trim() !== '';
+const assess = g => {
+  const visible = assessments.get(g.appid);
+  const own = g.unsupported_reason ?? legacyReasons.get(g.appid) ?? null; // curated blocker, served list
+  const siteBlocked = baseBlocks.has(g.appid);
+  const siteCause = baseBlocks.get(g.appid) ?? null;
+  const row = withCompatibility({ ...g, ...assessmentFields(visible ?? { ...g, unsupported_reason: own ?? (siteBlocked ? siteCause ?? UNEXPLAINED_BLOCK : null) }) });
+  if (row.label !== 'blocked') return row;
+  // Reason text: production's (visible, then hidden), then the site's own, then the placeholder.
+  const text = [visible?.unsupported_reason, hiddenReasons.get(g.appid), own, siteCause].find(r => hasText(r) && !isMachineReason(r));
+  return { ...row, unsupported_reason: text ?? UNEXPLAINED_BLOCK };
 };
 // Duplicate URLs that public/_redirects sends to the game's main page are not built.
 const redirected = new Set(readFileSync(join(root, 'public/_redirects'), 'utf8').split('\n')
@@ -71,14 +83,12 @@ for (const e of entries) {
   seen.add(slug);
   if (e.appid != null) seenAppids.add(e.appid);
 
-  // Whether the site builds a page is decided from its own data, never from a hidden row.
-  const siteAssessment = assess(e, { withHiddenReason: false });
+  const assessment = assess(e);
   const p = score(e.appid);
   const nativeMac = isNativeMac(e.appid);
   // Pages for the popular games (real SEO value) + the distinctive tiers.
   // Preserve existing detail routes even when their old claim is withdrawn.
-  const hasPage = !redirected.has(`/games/${slug}/`) && (p > 0 || DISTINCTIVE.has(siteAssessment.label) || legacyPageAppids.has(e.appid) || legacyReasons.has(e.appid) || ['verified', 'needsAttention', 'needs-attention', 'unsupported'].includes(e.tier));
-  const assessment = hasPage ? assess(e) : siteAssessment;
+  const hasPage = !redirected.has(`/games/${slug}/`) && (p > 0 || DISTINCTIVE.has(assessment.label) || legacyPageAppids.has(e.appid) || legacyReasons.has(e.appid) || ['verified', 'needsAttention', 'needs-attention', 'unsupported'].includes(e.tier));
   const { tier, verified_by, unsupported_reason, verified_on, verified_conditions, label } = assessment;
   const fields = { tier, verified_by, unsupported_reason, verified_on, verified_conditions, label };
   gridExtra.push({ slug, title: e.title, appid: e.appid ?? null, ...fields, pop: p, p: hasPage ? 1 : 0, ...(enabled.has(e.appid) ? { e: 1 } : {}), ...(nativeMac ? { n: 1 } : {}) });
@@ -150,5 +160,7 @@ console.log('owners:', Object.keys(owners).length, '| trending:', Object.keys(tr
 // fields clears an earlier claim or limitation rather than reviving a fallback.
 const compat = readJSON('src/data/compat.json', { games: [] });
 compat.games = compat.games.filter(g => !redirected.has(`/mac/${g.slug}-${g.appid}/`))
-  .map(g => { const row = assess(g); return { ...row, reason: publicBlockReason(row.unsupported_reason) }; });
+  // The snapshot's own fields come from the API, hidden rows included: the label comes from the
+  // assessments and the site's data, as for every other page.
+  .map(g => { const row = assess({ ...g, ...assessmentFields({}) }); return { ...row, reason: publicBlockReason(row.unsupported_reason) }; });
 writeFileSync(join(root, 'src/data/compat.json'), JSON.stringify(compat, null, 1) + '\n');
