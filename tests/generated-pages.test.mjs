@@ -30,8 +30,8 @@ test('unlocked Untested is available to try without a compatible claim', () => {
   assert.doesNotMatch(text(game), /Playable grade|graded playable|Download &(?:amp;)? play Counter-Strike 2/);
   assert.match(game, /href="\/download"[^>]*>[\s\S]*?Try Counter-Strike 2 on your Mac/);
 });
-test('homepage, catalogue, stats and FAQ show five canonical labels', () => {
-  for (const route of ['', 'games', 'stats', 'docs/faq']) {
+test('homepage, catalogue, stats and how-it-works show five canonical labels', () => {
+  for (const route of ['', 'games', 'stats', 'docs/how-it-works']) {
     const source = route ? html(route) : readFileSync(new URL('../dist/index.html', import.meta.url), 'utf8');
     for (const label of ['Untested', 'Player-tested', 'PixelPort verified', 'Issues reported', 'Blocked']) assert.ok(text(source).includes(label), `${route}: ${label}`);
   }
@@ -65,7 +65,7 @@ for (const slug of ['lethal-company', 'peak', 'sons-of-the-forest', 'valheim', '
     assert.ok(native.acceptedAnswer.text.includes('Untested'), 'Windows assessment accompanies the separate native facts');
   });
 }
-for (const slug of ['battlefield-6', 'call-of-duty-modern-warfare-ii-2022']) {
+for (const slug of ['battlefield-6']) {
   test(`Untested unavailable game is not promised to run: ${slug}`, () => {
     const source = html(`games/${slug}`);
     assert.doesNotMatch(text(source), /Pixel Port runs the Windows build of|compatibility layer that runs the Windows build/);
@@ -75,6 +75,18 @@ for (const slug of ['battlefield-6', 'call-of-duty-modern-warfare-ii-2022']) {
     assert.doesNotMatch(setup.acceptedAnswer.text, /runs the Windows build/);
   });
 }
+test('a recorded block replaces the setup answers: call-of-duty-modern-warfare-ii-2022', () => {
+  const source = html('games/call-of-duty-modern-warfare-ii-2022');
+  assert.match(source, /class="game-tier-badge[^>]*>[\s\S]*?Blocked/);
+  const why = faqEntities(source).find(q => q.name.startsWith('Why is'));
+  assert.ok(why.acceptedAnswer.text.includes('RICOCHET'), 'the recorded reason is the public answer');
+  assert.equal(faqEntities(source).some(q => q.name.startsWith('Do I need Windows')), false);
+});
+test('an Untested curated game drops authored gameplay steps: among-us', () => {
+  const visible = text(html('games/among-us'));
+  assert.ok(visible.includes('Untested'));
+  assert.doesNotMatch(visible, /Online lobbies work the same as on Windows/);
+});
 test('catalogue hubs use current labels and snapshot counts', () => {
   const grid = JSON.parse(readFileSync(new URL('../public/catalogue-grid.json', import.meta.url)));
   const antiCheat = text(html('games/anti-cheat'));

@@ -1,5 +1,5 @@
 ---
-import { assessmentSummary, publicBlockReason } from '../../lib/compatibility.mjs';
+import { assessmentSummary, publicBlockReason, isTested } from '../../lib/compatibility.mjs';
 import Base from '../../layouts/Base.astro';
 import games from '../../data/games.resolved.json';
 import catalogue from '../../data/catalogue.json';
@@ -25,7 +25,8 @@ function seededPicks(game: any) {
 
 export function getStaticPaths() {
   return [
-    ...games.map((g) => ({ params: { slug: g.slug }, props: { game: { ...generate(g), ...g, steps: g.steps ?? generate(g).steps, _cat: false } } })),
+    // Authored steps describe how a tested game plays, so only a tested label keeps them.
+    ...games.map((g) => ({ params: { slug: g.slug }, props: { game: { ...generate(g), ...g, steps: (isTested(g) && g.steps) || generate(g).steps, _cat: false } } })),
     ...catalogue.map((e) => ({ params: { slug: e.slug }, props: { game: generate(e) } })),
   ];
 }
