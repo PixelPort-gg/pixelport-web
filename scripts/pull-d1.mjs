@@ -3,7 +3,6 @@ import { execFileSync } from 'node:child_process';
 import { writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
-import { HIDDEN_TIERS } from '../src/lib/compatibility.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const ACCOUNT = process.env.CLOUDFLARE_ACCOUNT_ID || 'ebafb6b37e9a9231f36a635f8378c987';
@@ -19,9 +18,7 @@ function d1(sql) {
   return (Array.isArray(j) ? j[0] : j.result?.[0]).results;
 }
 
-// Rows that production hides (contract HIDDEN_TIERS: catalogued, hidden) are left out: they add
-// nothing to the site. build-catalogue.mjs ignores any that still arrive.
-const games = d1(`SELECT appid, tier, verified_by, unsupported_reason, verified_on, verified_conditions FROM games WHERE tier NOT IN (${[...HIDDEN_TIERS].map(t => `'${t}'`).join(',')}) ORDER BY appid`);
+const games = d1('SELECT appid, tier, verified_by, unsupported_reason, verified_on, verified_conditions FROM games ORDER BY appid');
 writeFileSync(join(here, 'catalogue-assessments.json'), JSON.stringify({ source: 'D1 games', games }) + '\n');
 
 // D1's column is still named `popularity` but the values are SteamSpy owner

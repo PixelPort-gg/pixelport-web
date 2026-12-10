@@ -216,12 +216,12 @@
    "name": "Elden Ring",
    "tier": null,
    "verified_by": null,
-   "unsupported_reason": null,
+   "unsupported_reason": "Kernel EAC does not load on macOS; MP impossible. Offline heavy (DX12).",
    "verified_on": null,
    "verified_conditions": null,
-   "reason": "",
+   "reason": "Kernel EAC does not load on macOS; MP impossible. Offline heavy (DX12).",
    "popularity": 35981540,
-   "label": "untested"
+   "label": "blocked"
   },
   {
    "appid": 431960,
@@ -372,12 +372,12 @@
    "name": "Warframe",
    "tier": null,
    "verified_by": null,
-   "unsupported_reason": null,
+   "unsupported_reason": "auto-imported from Steam library (not human-verified); archetype other|d3d12|other-kernel|needs-steam-client; source PCGW: Warframe",
    "verified_on": null,
    "verified_conditions": null,
-   "reason": "",
+   "reason": "The recorded limitation needs a public explanation; its cause is not established here.",
    "popularity": 35545393,
-   "label": "untested"
+   "label": "blocked"
   },
   {
    "appid": 1085660,
@@ -469,19 +469,6 @@
    "reason": "Binary rejects ARM64 ('Arm64 is not supported') plus EAC not enabled for the Mac/Wine path; all M-series attempts unplayable.",
    "popularity": 35181623,
    "label": "blocked"
-  },
-  {
-   "appid": 901583,
-   "slug": "grand-theft-auto-iv",
-   "name": "Grand Theft Auto IV",
-   "tier": null,
-   "verified_by": null,
-   "unsupported_reason": null,
-   "verified_on": null,
-   "verified_conditions": null,
-   "reason": "",
-   "popularity": 35144570,
-   "label": "untested"
   },
   {
    "appid": 2246340,
@@ -1178,12 +1165,12 @@
    "name": "eFootball™",
    "tier": null,
    "verified_by": null,
-   "unsupported_reason": null,
+   "unsupported_reason": "Denuvo kernel-level Anti-Cheat cannot load inside Wine/CrossOver/GPTK on macOS; Windows-only, Proton also unresolved.",
    "verified_on": null,
    "verified_conditions": null,
-   "reason": "",
+   "reason": "Denuvo kernel-level Anti-Cheat cannot load inside Wine/CrossOver/GPTK on macOS; Windows-only, Proton also unresolved.",
    "popularity": 15044067,
-   "label": "untested"
+   "label": "blocked"
   },
   {
    "appid": 532210,
@@ -2322,12 +2309,12 @@
    "name": "Blender",
    "tier": null,
    "verified_by": null,
-   "unsupported_reason": null,
+   "unsupported_reason": "Not a game - Steam software (tool/application)",
    "verified_on": null,
    "verified_conditions": null,
-   "reason": "",
+   "reason": "Not a game - Steam software (tool/application)",
    "popularity": 7570186,
-   "label": "untested"
+   "label": "blocked"
   },
   {
    "appid": 863550,
@@ -2413,12 +2400,12 @@
    "name": "Black Desert",
    "tier": null,
    "verified_by": null,
-   "unsupported_reason": null,
+   "unsupported_reason": "auto-imported from Steam library (not human-verified); archetype other|d3d11|eac-kernel|needs-steam-client; source PCGW: Black Desert",
    "verified_on": null,
    "verified_conditions": null,
-   "reason": "",
+   "reason": "The recorded limitation needs a public explanation; its cause is not established here.",
    "popularity": 7564416,
-   "label": "untested"
+   "label": "blocked"
   },
   {
    "appid": 2195250,
@@ -4160,19 +4147,6 @@
    "verified_conditions": null,
    "reason": "",
    "popularity": 3559105,
-   "label": "untested"
-  },
-  {
-   "appid": 201270,
-   "slug": "total-war-shogun-2",
-   "name": "Total War: SHOGUN 2",
-   "tier": null,
-   "verified_by": null,
-   "unsupported_reason": null,
-   "verified_on": null,
-   "verified_conditions": null,
-   "reason": "",
-   "popularity": 3558839,
    "label": "untested"
   },
   {
@@ -14854,12 +14828,12 @@
    "name": "Woodrow the Old Piano",
    "tier": null,
    "verified_by": null,
-   "unsupported_reason": null,
+   "unsupported_reason": "Not a game - Steam software (tool/application)",
    "verified_on": null,
    "verified_conditions": null,
-   "reason": "",
+   "reason": "Not a game - Steam software (tool/application)",
    "popularity": 10003,
-   "label": "untested"
+   "label": "blocked"
   },
   {
    "appid": 1594560,
@@ -14940,19 +14914,6 @@
    "label": "untested"
   },
   {
-   "appid": 66000,
-   "slug": "the-bureau-xcom-declassified",
-   "name": "The Bureau: XCOM Declassified",
-   "tier": null,
-   "verified_by": null,
-   "unsupported_reason": null,
-   "verified_on": null,
-   "verified_conditions": null,
-   "reason": "",
-   "popularity": 0,
-   "label": "untested"
-  },
-  {
    "appid": 200240,
    "slug": "batman-arkham-city",
    "name": "Batman: Arkham City",
@@ -14983,19 +14944,6 @@
    "slug": "empire-earth-gold-edition",
    "name": "Empire Earth Gold Edition",
    "tier": "candidate",
-   "verified_by": null,
-   "unsupported_reason": null,
-   "verified_on": null,
-   "verified_conditions": null,
-   "reason": "",
-   "popularity": 0,
-   "label": "untested"
-  },
-  {
-   "appid": 352000,
-   "slug": "resident-evil-5",
-   "name": "Resident Evil 5",
-   "tier": null,
    "verified_by": null,
    "unsupported_reason": null,
    "verified_on": null,
@@ -15607,19 +15555,6 @@
    "slug": "police-stories-the-academy",
    "name": "Police Stories: The Academy",
    "tier": "candidate",
-   "verified_by": null,
-   "unsupported_reason": null,
-   "verified_on": null,
-   "verified_conditions": null,
-   "reason": "",
-   "popularity": 0,
-   "label": "untested"
-  },
-  {
-   "appid": 2015160,
-   "slug": "postal-brain-damaged",
-   "name": "Postal: Brain Damaged",
-   "tier": null,
    "verified_by": null,
    "unsupported_reason": null,
    "verified_on": null,
@@ -17306,19 +17241,6 @@
    "label": "blocked"
   },
   {
-   "appid": 3768390,
-   "slug": "postal-brain-damaged",
-   "name": "Postal: Brain Damaged",
-   "tier": null,
-   "verified_by": null,
-   "unsupported_reason": null,
-   "verified_on": null,
-   "verified_conditions": null,
-   "reason": "",
-   "popularity": 0,
-   "label": "untested"
-  },
-  {
    "appid": 3768760,
    "slug": "007-first-light",
    "name": "007 First Light",
@@ -17870,12 +17792,12 @@
    "name": "Escape from Tarkov",
    "tier": null,
    "verified_by": null,
-   "unsupported_reason": null,
+   "unsupported_reason": "BattlEye kernel at launch; blocks VMs/Wine.",
    "verified_on": null,
    "verified_conditions": null,
-   "reason": "",
+   "reason": "BattlEye kernel at launch; blocks VMs/Wine.",
    "popularity": 0,
-   "label": "untested"
+   "label": "blocked"
   }
  ]
 }

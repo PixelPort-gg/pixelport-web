@@ -103,10 +103,16 @@ test('catalogue hubs use current labels and snapshot counts', () => {
   assert.doesNotMatch(verified, /more games carry|playable, needs attention/);
 });
 
-test('a hidden production row leaves the built pages without its reason', () => {
+test('hidden rows: duplicates redirect, a page built anyway keeps its block', () => {
   // Resident Evil 5 (352000) is catalogued in production with "Not a standalone game (dlc)".
   assert.equal(existsSync(new URL('../dist/games/resident-evil-5-352000/index.html', import.meta.url)), false);
-  const mac = text(html('mac/resident-evil-5-352000'));
-  assert.doesNotMatch(mac, /Not a standalone game/);
-  assert.ok(existsSync(new URL('../dist/games/tw-shogun-2/index.html', import.meta.url)), 'existing pages stay');
+  assert.equal(existsSync(new URL('../dist/mac/resident-evil-5-352000/index.html', import.meta.url)), false);
+  assert.equal(existsSync(new URL('../dist/games/tw-shogun-2/index.html', import.meta.url)), false);
+  const redirects = readFileSync(new URL('../dist/_redirects', import.meta.url), 'utf8');
+  assert.match(redirects, /^\/mac\/resident-evil-5-352000\/ \/games\/resident-evil-5\/ 301$/m);
+  assert.match(redirects, /^\/games\/tw-shogun-2\/ \/games\/total-war-shogun-2\/ 301$/m);
+  assert.doesNotMatch(redirects, / \/games\/ 301$/m, 'no redirect to the catalogue');
+  const elden = html('games/elden-ring');
+  assert.match(elden, /class="game-tier-badge[^>]*>[\s\S]*?Blocked/);
+  assert.ok(text(elden).includes('Kernel EAC does not load on macOS'));
 });

@@ -21,15 +21,23 @@ const entries = readJSON('scripts/catalogue-base.json', []);
 const curated = readJSON('src/data/games.json', []);
 const owners = readJSON('scripts/owners.json', {}); // estimated owners (SteamSpy via D1) — "how many own it"
 const trending = readJSON('scripts/trending.json', {}); // current players (Steam most-played) — "what's hot now"
-// A row that production hides (contract HIDDEN_TIERS) adds nothing: no label, reason or evidence,
-// and no page. Its game keeps whatever page the site's own data gives it.
-const assessments = new Map(readJSON('scripts/catalogue-assessments.json', { games: [] }).games
-  .filter(g => !isHidden(g)).map(g => [g.appid, assessmentFields(g)]));
+// A row that production hides (contract HIDDEN_TIERS) creates no page and passes on no label or
+// evidence. Only its reason applies, and only to a page the site builds from its own data anyway,
+// so a page that says "No" today keeps saying so.
+const assessmentRows = readJSON('scripts/catalogue-assessments.json', { games: [] }).games;
+const assessments = new Map(assessmentRows.filter(g => !isHidden(g)).map(g => [g.appid, assessmentFields(g)]));
+const hiddenReasons = new Map(assessmentRows
+  .filter(g => isHidden(g) && typeof g.unsupported_reason === 'string' && g.unsupported_reason.trim())
+  .map(g => [g.appid, g.unsupported_reason]));
 const legacyReasons = new Map(readJSON('scripts/served-unsupported.json', { blocked: [] }).blocked.map(g => [g.appid, g.reason]));
-const assess = g => {
-  const fallback = { ...g, unsupported_reason: g.unsupported_reason ?? legacyReasons.get(g.appid) ?? null };
+const assess = (g, { withHiddenReason = true } = {}) => {
+  const hiddenReason = withHiddenReason ? hiddenReasons.get(g.appid) : undefined;
+  const fallback = { ...g, unsupported_reason: g.unsupported_reason ?? hiddenReason ?? legacyReasons.get(g.appid) ?? null };
   return withCompatibility({ ...g, ...assessmentFields(assessments.get(g.appid) ?? fallback) });
 };
+// Duplicate URLs that public/_redirects sends to the game's main page are not built.
+const redirected = new Set(readFileSync(join(root, 'public/_redirects'), 'utf8').split('\n')
+  .map(l => l.trim()).filter(l => l && !l.startsWith('#')).map(l => l.split(/\s+/)[0].replace(/\/?$/, '/')));
 const enabled = new Set(readJSON('scripts/enabled.json', [])); // [appid]
 // Games that ALREADY ship a macOS build. Their page sends the player to that build
 // instead of pitching us — see scripts/pull-native-mac.mjs for why and where from.
@@ -63,14 +71,16 @@ for (const e of entries) {
   seen.add(slug);
   if (e.appid != null) seenAppids.add(e.appid);
 
-  const assessment = assess(e);
-  const { tier, verified_by, unsupported_reason, verified_on, verified_conditions, label } = assessment;
-  const fields = { tier, verified_by, unsupported_reason, verified_on, verified_conditions, label };
+  // Whether the site builds a page is decided from its own data, never from a hidden row.
+  const siteAssessment = assess(e, { withHiddenReason: false });
   const p = score(e.appid);
   const nativeMac = isNativeMac(e.appid);
   // Pages for the popular games (real SEO value) + the distinctive tiers.
   // Preserve existing detail routes even when their old claim is withdrawn.
-  const hasPage = p > 0 || DISTINCTIVE.has(label) || legacyPageAppids.has(e.appid) || legacyReasons.has(e.appid) || ['verified', 'needsAttention', 'needs-attention', 'unsupported'].includes(e.tier);
+  const hasPage = !redirected.has(`/games/${slug}/`) && (p > 0 || DISTINCTIVE.has(siteAssessment.label) || legacyPageAppids.has(e.appid) || legacyReasons.has(e.appid) || ['verified', 'needsAttention', 'needs-attention', 'unsupported'].includes(e.tier));
+  const assessment = hasPage ? assess(e) : siteAssessment;
+  const { tier, verified_by, unsupported_reason, verified_on, verified_conditions, label } = assessment;
+  const fields = { tier, verified_by, unsupported_reason, verified_on, verified_conditions, label };
   gridExtra.push({ slug, title: e.title, appid: e.appid ?? null, ...fields, pop: p, p: hasPage ? 1 : 0, ...(enabled.has(e.appid) ? { e: 1 } : {}), ...(nativeMac ? { n: 1 } : {}) });
   if (hasPage) {
     pages.push({
@@ -139,5 +149,6 @@ console.log('owners:', Object.keys(owners).length, '| trending:', Object.keys(tr
 // Both route families consume the same assessment snapshot. A D1 row with null
 // fields clears an earlier claim or limitation rather than reviving a fallback.
 const compat = readJSON('src/data/compat.json', { games: [] });
-compat.games = compat.games.map(g => { const row = assess(g); return { ...row, reason: publicBlockReason(row.unsupported_reason) }; });
+compat.games = compat.games.filter(g => !redirected.has(`/mac/${g.slug}-${g.appid}/`))
+  .map(g => { const row = assess(g); return { ...row, reason: publicBlockReason(row.unsupported_reason) }; });
 writeFileSync(join(root, 'src/data/compat.json'), JSON.stringify(compat, null, 1) + '\n');

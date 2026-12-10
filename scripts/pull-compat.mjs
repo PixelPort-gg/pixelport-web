@@ -122,9 +122,9 @@ async function main() {
       appid: g.appid,
       slug: slugify(g.name),
       name: g.name,
-      // A hidden row keeps its page but contributes no label, reason or evidence.
-      ...assessmentFields(isHidden(g) ? {} : g),
-      reason: isHidden(g) ? '' : publicBlockReason(g.unsupported_reason),
+      // A hidden row keeps its page and passes on its reason only: no label, no evidence.
+      ...assessmentFields(isHidden(g) ? { unsupported_reason: g.unsupported_reason } : g),
+      reason: publicBlockReason(g.unsupported_reason),
       popularity: g.popularity ?? 0,
     });
     process.stdout.write('.');

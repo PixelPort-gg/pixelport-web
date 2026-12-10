@@ -1,0 +1,62 @@
+# Duplicate URLs of rows that production hides, sent to the game's main page. Each URL is
+# listed with and without the trailing slash. build-catalogue.mjs does not build these.
+# 47880 Battlefield: Bad Company 2
+/games/battlefield-bad-company-2-47880/ /games/battlefield-bad-company-2/ 301
+/games/battlefield-bad-company-2-47880 /games/battlefield-bad-company-2/ 301
+# 25808 Europa Universalis III
+/games/europa-universalis-iii-25808/ /games/europa-universalis-iii/ 301
+/games/europa-universalis-iii-25808 /games/europa-universalis-iii/ 301
+# 901583 Grand Theft Auto IV
+/games/grand-theft-auto-iv-901583/ /games/grand-theft-auto-iv/ 301
+/games/grand-theft-auto-iv-901583 /games/grand-theft-auto-iv/ 301
+# 42900 Hearts of Iron III
+/games/hearts-of-iron-iii-42900/ /games/hearts-of-iron-iii/ 301
+/games/hearts-of-iron-iii-42900 /games/hearts-of-iron-iii/ 301
+# 1813150 Jack Move
+/games/jack-move-1813150/ /games/jack-move/ 301
+/games/jack-move-1813150 /games/jack-move/ 301
+# 4780 Medieval II: Total War
+/games/medieval-ii-total-war-4780/ /games/medieval-ii-total-war/ 301
+/games/medieval-ii-total-war-4780 /games/medieval-ii-total-war/ 301
+# 229950 Resident Evil 6
+/games/resident-evil-6-229950/ /games/resident-evil-6/ 301
+/games/resident-evil-6-229950 /games/resident-evil-6/ 301
+# 1309 SiN Episodes: Emergence
+/games/sin-episodes-emergence-1309/ /games/sin-episodes-emergence/ 301
+/games/sin-episodes-emergence-1309 /games/sin-episodes-emergence/ 301
+# 1106850 Totally Reliable Delivery Service
+/games/totally-reliable-delivery-service-1106850/ /games/totally-reliable-delivery-service/ 301
+/games/totally-reliable-delivery-service-1106850 /games/totally-reliable-delivery-service/ 301
+# 222606 Train Simulator
+/games/train-simulator-222606/ /games/train-simulator/ 301
+/games/train-simulator-222606 /games/train-simulator/ 301
+# 222618 Train Simulator
+/games/train-simulator-222618/ /games/train-simulator/ 301
+/games/train-simulator-222618 /games/train-simulator/ 301
+# 258643 Train Simulator
+/games/train-simulator-258643/ /games/train-simulator/ 301
+/games/train-simulator-258643 /games/train-simulator/ 301
+# 201270 Total War: SHOGUN 2
+/games/tw-shogun-2/ /games/total-war-shogun-2/ 301
+/games/tw-shogun-2 /games/total-war-shogun-2/ 301
+# 1270990 West of Dead
+/games/west-of-dead-1270990/ /games/west-of-dead/ 301
+/games/west-of-dead-1270990 /games/west-of-dead/ 301
+# 901583 Grand Theft Auto IV
+/mac/grand-theft-auto-iv-901583/ /games/grand-theft-auto-iv/ 301
+/mac/grand-theft-auto-iv-901583 /games/grand-theft-auto-iv/ 301
+# 2015160 Postal: Brain Damaged
+/mac/postal-brain-damaged-2015160/ /games/postal-brain-damaged/ 301
+/mac/postal-brain-damaged-2015160 /games/postal-brain-damaged/ 301
+# 3768390 Postal: Brain Damaged
+/mac/postal-brain-damaged-3768390/ /games/postal-brain-damaged/ 301
+/mac/postal-brain-damaged-3768390 /games/postal-brain-damaged/ 301
+# 352000 Resident Evil 5
+/mac/resident-evil-5-352000/ /games/resident-evil-5/ 301
+/mac/resident-evil-5-352000 /games/resident-evil-5/ 301
+# 66000 The Bureau: XCOM Declassified
+/mac/the-bureau-xcom-declassified-66000/ /games/the-bureau-xcom-declassified/ 301
+/mac/the-bureau-xcom-declassified-66000 /games/the-bureau-xcom-declassified/ 301
+# 201270 Total War: SHOGUN 2
+/mac/total-war-shogun-2-201270/ /games/total-war-shogun-2/ 301
+/mac/total-war-shogun-2-201270 /games/total-war-shogun-2/ 301
