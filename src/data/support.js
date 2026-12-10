@@ -39,7 +39,7 @@ export const support = {
       checkoutUrl: '',
       rewards: [
         'Supporter role and colour in the Pixel Port Discord',
-        'A shout-out when you join',
+        'A shout-out when you join, if you want it',
       ],
     },
     {
