@@ -1,4 +1,4 @@
-// compatibility-labels/1. Label reader from pixelport-app b3d0c8b9.
+// compatibility-labels/1. Label reader from pixelport-app b6d6833e (unchanged since b3d0c8b9).
 // Keep in step with server/contracts/compatibility and its shared fixtures.
 const POSITIVE_TIERS = new Set(['verified', 'playable', 'beta']);
 export const PROVENANCE_HEADS = new Map([

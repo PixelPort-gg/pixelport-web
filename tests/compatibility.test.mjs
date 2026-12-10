@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { assertFixtureMatchesUpstream } from '../scripts/check-contract-fixtures.mjs';
 import { compatibilityLabel, parseProvenance, assessmentFields, withCompatibility, compatibilityMeta, labelOrder, isTested, publicBlockReason } from '../src/lib/compatibility.mjs';
 
-// Unmodified app contract at b3d0c8b9. The website reads labels, not assessment writes.
+// Unmodified app contract at b6d6833e (unchanged since b3d0c8b9). The website reads labels, not assessment writes.
 const fixtureBytes = readFileSync(new URL('./fixtures/compatibility.json', import.meta.url));
 const fixtures = JSON.parse(fixtureBytes);
 test('fixture copy matches the pinned upstream blob and rejects drift', () => {

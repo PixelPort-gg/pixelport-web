@@ -6,7 +6,7 @@ import { pathToFileURL } from 'node:url';
 
 export const fixtureSource = {
   repository: 'PixelPort-gg/pixelport-app',
-  revision: 'b3d0c8b928b031fdea779be442b4d7c4ec5e901c',
+  revision: 'b6d6833e643bfb356f763245b3df3b4d96a81ac4',
   path: 'server/contracts/compatibility/fixtures.json',
   blob: '50f0d39f34d3a2455b19aad167b959541bf4e46a',
 };
