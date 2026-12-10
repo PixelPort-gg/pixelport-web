@@ -31,7 +31,8 @@ is a single click rather than an afternoon of configuration.
 Pixel Port gets more reliable the more people use it. Every install and launch
 produces a signal about what worked and what did not. The Distributed Validation
 Network aggregates those signals across the whole community to find and fix
-failures. A launch signal alone does not earn a compatibility label.
+failures. PixelPort verified always needs PixelPort's own gameplay checks. Player-tested
+can rest on players' reports, and a game's page says when it rests on launch reports only.
 
 ## Reading compatibility information
 
