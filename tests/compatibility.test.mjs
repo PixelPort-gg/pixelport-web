@@ -104,4 +104,19 @@ test('a hidden production row changes no page and no label, only a Blocked page\
   assert.equal(elden.unsupported_reason, 'Kernel EAC does not load on macOS.', 'the hidden row words the reason');
   assert.equal(plain.pages.get('/games/elden-ring/').unsupported_reason, 'Easy Anti-Cheat (kernel)', 'the site names the cause without it');
   assert.equal(JSON.stringify([...hidden.pages.values()]).includes('hidden evidence'), false);
+
+  // The site's own block data holds as on the live site. Concord (907630) is Denied in the
+  // AreWeAntiCheatYet data and has no production row; The Finals (2073850) has a curated blocker
+  // and a visible production row without a reason.
+  const seed = JSON.parse(readFileSync(new URL('../scripts/catalogue-assessments.json', import.meta.url), 'utf8')).games;
+  assert.equal(seed.some(g => g.appid === 907630), false);
+  const concord = plain.pages.get('/games/concord/');
+  assert.equal(concord.label, 'blocked');
+  assert.equal(concord.unsupported_reason, 'Easy Anti-Cheat');
+  const finalsRow = seed.find(g => g.appid === 2073850);
+  assert.ok(finalsRow && !finalsRow.unsupported_reason, 'a visible production row without a reason');
+  const finals = plain.pages.get('/games/the-finals/');
+  assert.equal(finals.label, 'blocked');
+  assert.match(finals.unsupported_reason, /Easy Anti-Cheat/);
+  assert.equal(plain.pages.get('/mac/the-finals-2073850/').label, 'blocked', 'its /mac/ page agrees');
 });

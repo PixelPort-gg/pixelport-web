@@ -970,10 +970,10 @@
    "name": "Battlefield™ V",
    "tier": "candidate",
    "verified_by": null,
-   "unsupported_reason": "The recorded limitation needs a public explanation; its cause is not established here.",
+   "unsupported_reason": "FairFight + EA anticheat",
    "verified_on": null,
    "verified_conditions": null,
-   "reason": "The recorded limitation needs a public explanation; its cause is not established here.",
+   "reason": "FairFight + EA anticheat",
    "popularity": 15177352,
    "label": "blocked"
   },
@@ -15595,12 +15595,12 @@
    "name": "THE FINALS",
    "tier": "candidate",
    "verified_by": null,
-   "unsupported_reason": null,
+   "unsupported_reason": "Easy Anti-Cheat is not enabled for Mac on The Finals. This is up to Embark Studios.",
    "verified_on": null,
    "verified_conditions": null,
-   "reason": "",
+   "reason": "Easy Anti-Cheat is not enabled for Mac on The Finals. This is up to Embark Studios.",
    "popularity": 0,
-   "label": "untested"
+   "label": "blocked"
   },
   {
    "appid": 2139460,

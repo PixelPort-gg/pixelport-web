@@ -30,21 +30,34 @@ const hiddenReasons = new Map(assessmentRows
   .filter(g => isHidden(g) && typeof g.unsupported_reason === 'string' && g.unsupported_reason.trim())
   .map(g => [g.appid, g.unsupported_reason]));
 const legacyReasons = new Map(readJSON('scripts/served-unsupported.json', { blocked: [] }).blocked.map(g => [g.appid, g.reason]));
-// The site's own block: a bundled-catalogue entry graded unsupported. Its anti-cheat, worded as
-// src/lib/catalog.ts words it on the live pages, is the cause it names.
+// The site's own block data, as the live site uses it: a curated blocker, served-unsupported.json,
+// a game that AreWeAntiCheatYet lists as Broken or Denied, and a bundled-catalogue entry graded
+// unsupported. Each names its cause as the live pages word it; null means no named cause.
 const AC_NAMES = { eac: 'Easy Anti-Cheat', 'eac-kernel': 'Easy Anti-Cheat (kernel)', battleye: 'BattlEye', vanguard: 'Riot Vanguard', gameguard: 'GameGuard', xigncode: 'XIGNCODE3', vac: 'VAC', denuvo: 'Denuvo Anti-Cheat' };
-const baseBlocks = new Map();
-for (const e of entries) if (e.appid != null && e.tier === 'unsupported' && !baseBlocks.has(e.appid)) baseBlocks.set(e.appid, AC_NAMES[e.antiCheat] ?? null);
+const siteBlocks = new Map(); // appid -> cause text or null
+const addSiteBlock = (appid, cause) => {
+  if (appid == null) return;
+  if (!siteBlocks.has(appid) || (siteBlocks.get(appid) == null && cause != null)) siteBlocks.set(appid, cause ?? null);
+};
+for (const g of curated) if (g.tier === 'unsupported') addSiteBlock(g.appid, g.unsupported_reason ?? g.blocker?.status ?? null);
+for (const [appid, reason] of legacyReasons) addSiteBlock(appid, reason);
+for (const [id, info] of Object.entries(readJSON('scripts/awacy.json', {})))
+  if (['Broken', 'Denied'].includes(info.status)) addSiteBlock(Number(id), (info.anticheats || []).filter(Boolean).join(' + ') || 'kernel-level anti-cheat');
+for (const e of entries) if (e.tier === 'unsupported') addSiteBlock(e.appid, AC_NAMES[e.antiCheat] ?? null);
 const hasText = r => typeof r === 'string' && r.trim() !== '';
-const assess = g => {
+// `curatedCause` carries a curated blocker for a game without an AppID (Fortnite, Valorant).
+const assess = (g, curatedCause) => {
   const visible = assessments.get(g.appid);
-  const own = g.unsupported_reason ?? legacyReasons.get(g.appid) ?? null; // curated blocker, served list
-  const siteBlocked = baseBlocks.has(g.appid);
-  const siteCause = baseBlocks.get(g.appid) ?? null;
-  const row = withCompatibility({ ...g, ...assessmentFields(visible ?? { ...g, unsupported_reason: own ?? (siteBlocked ? siteCause ?? UNEXPLAINED_BLOCK : null) }) });
+  const siteBlocked = siteBlocks.has(g.appid) || curatedCause !== undefined;
+  const siteCause = siteBlocks.get(g.appid) ?? curatedCause ?? null;
+  const blockReason = siteBlocked ? siteCause ?? UNEXPLAINED_BLOCK : null;
+  // The site's own block holds unless a visible production row gives a label of its own.
+  const visibleRow = visible && withCompatibility(visible);
+  const source = visibleRow && (visibleRow.label !== 'untested' || !siteBlocked) ? visible : { ...g, ...(visible ?? {}), unsupported_reason: blockReason };
+  const row = withCompatibility({ ...g, ...assessmentFields(source) });
   if (row.label !== 'blocked') return row;
   // Reason text: production's (visible, then hidden), then the site's own, then the placeholder.
-  const text = [visible?.unsupported_reason, hiddenReasons.get(g.appid), own, siteCause].find(r => hasText(r) && !isMachineReason(r));
+  const text = [visible?.unsupported_reason, hiddenReasons.get(g.appid), siteCause].find(r => hasText(r) && !isMachineReason(r));
   return { ...row, unsupported_reason: text ?? UNEXPLAINED_BLOCK };
 };
 // Duplicate URLs that public/_redirects sends to the game's main page are not built.
@@ -125,7 +138,7 @@ for (const [id, info] of Object.entries(awacy)) {
 
 // Native-Mac overrides remain editorial, independently of compatibility.
 const resolvedCurated = curated.map((g) => {
-  const out = assess({ ...g, unsupported_reason: g.unsupported_reason ?? (g.tier === 'unsupported' ? g.blocker?.status ?? null : null) });
+  const out = assess(g, g.tier === 'unsupported' ? g.unsupported_reason ?? g.blocker?.status ?? null : undefined);
   if (isNativeMac(g.appid) && g.nativeMacVerdict !== 'ours-is-better') out.nativeMac = true;
   return out;
 });
