@@ -211,6 +211,19 @@
    "label": "blocked"
   },
   {
+   "appid": 1245620,
+   "slug": "elden-ring",
+   "name": "Elden Ring",
+   "tier": null,
+   "verified_by": null,
+   "unsupported_reason": null,
+   "verified_on": null,
+   "verified_conditions": null,
+   "reason": "",
+   "popularity": 35981540,
+   "label": "untested"
+  },
+  {
    "appid": 431960,
    "slug": "wallpaper-engine",
    "name": "Wallpaper Engine",
@@ -354,6 +367,19 @@
    "label": "untested"
   },
   {
+   "appid": 230410,
+   "slug": "warframe",
+   "name": "Warframe",
+   "tier": null,
+   "verified_by": null,
+   "unsupported_reason": null,
+   "verified_on": null,
+   "verified_conditions": null,
+   "reason": "",
+   "popularity": 35545393,
+   "label": "untested"
+  },
+  {
    "appid": 1085660,
    "slug": "destiny-2",
    "name": "Destiny 2",
@@ -443,6 +469,19 @@
    "reason": "Binary rejects ARM64 ('Arm64 is not supported') plus EAC not enabled for the Mac/Wine path; all M-series attempts unplayable.",
    "popularity": 35181623,
    "label": "blocked"
+  },
+  {
+   "appid": 901583,
+   "slug": "grand-theft-auto-iv",
+   "name": "Grand Theft Auto IV",
+   "tier": null,
+   "verified_by": null,
+   "unsupported_reason": null,
+   "verified_on": null,
+   "verified_conditions": null,
+   "reason": "",
+   "popularity": 35144570,
+   "label": "untested"
   },
   {
    "appid": 2246340,
@@ -1132,6 +1171,19 @@
    "reason": "BattlEye anti-cheat with no publisher (Valofe) Wine/Proton opt-in; no working Linux/Wine reports in 5+ years and no native Mac port.",
    "popularity": 15062042,
    "label": "blocked"
+  },
+  {
+   "appid": 1665460,
+   "slug": "efootball",
+   "name": "eFootball™",
+   "tier": null,
+   "verified_by": null,
+   "unsupported_reason": null,
+   "verified_on": null,
+   "verified_conditions": null,
+   "reason": "",
+   "popularity": 15044067,
+   "label": "untested"
   },
   {
    "appid": 532210,
@@ -2265,6 +2317,19 @@
    "label": "untested"
   },
   {
+   "appid": 365670,
+   "slug": "blender",
+   "name": "Blender",
+   "tier": null,
+   "verified_by": null,
+   "unsupported_reason": null,
+   "verified_on": null,
+   "verified_conditions": null,
+   "reason": "",
+   "popularity": 7570186,
+   "label": "untested"
+  },
+  {
    "appid": 863550,
    "slug": "hitman-2",
    "name": "HITMAN 2",
@@ -2340,6 +2405,19 @@
    "verified_conditions": null,
    "reason": "",
    "popularity": 7564439,
+   "label": "untested"
+  },
+  {
+   "appid": 582660,
+   "slug": "black-desert",
+   "name": "Black Desert",
+   "tier": null,
+   "verified_by": null,
+   "unsupported_reason": null,
+   "verified_on": null,
+   "verified_conditions": null,
+   "reason": "",
+   "popularity": 7564416,
    "label": "untested"
   },
   {
@@ -4082,6 +4160,19 @@
    "verified_conditions": null,
    "reason": "",
    "popularity": 3559105,
+   "label": "untested"
+  },
+  {
+   "appid": 201270,
+   "slug": "total-war-shogun-2",
+   "name": "Total War: SHOGUN 2",
+   "tier": null,
+   "verified_by": null,
+   "unsupported_reason": null,
+   "verified_on": null,
+   "verified_conditions": null,
+   "reason": "",
+   "popularity": 3558839,
    "label": "untested"
   },
   {
@@ -14758,6 +14849,19 @@
    "label": "untested"
   },
   {
+   "appid": 1667090,
+   "slug": "woodrow-the-old-piano",
+   "name": "Woodrow the Old Piano",
+   "tier": null,
+   "verified_by": null,
+   "unsupported_reason": null,
+   "verified_on": null,
+   "verified_conditions": null,
+   "reason": "",
+   "popularity": 10003,
+   "label": "untested"
+  },
+  {
    "appid": 1594560,
    "slug": "chrome-switcher",
    "name": "Chrome Switcher",
@@ -14836,6 +14940,19 @@
    "label": "untested"
   },
   {
+   "appid": 66000,
+   "slug": "the-bureau-xcom-declassified",
+   "name": "The Bureau: XCOM Declassified",
+   "tier": null,
+   "verified_by": null,
+   "unsupported_reason": null,
+   "verified_on": null,
+   "verified_conditions": null,
+   "reason": "",
+   "popularity": 0,
+   "label": "untested"
+  },
+  {
    "appid": 200240,
    "slug": "batman-arkham-city",
    "name": "Batman: Arkham City",
@@ -14866,6 +14983,19 @@
    "slug": "empire-earth-gold-edition",
    "name": "Empire Earth Gold Edition",
    "tier": "candidate",
+   "verified_by": null,
+   "unsupported_reason": null,
+   "verified_on": null,
+   "verified_conditions": null,
+   "reason": "",
+   "popularity": 0,
+   "label": "untested"
+  },
+  {
+   "appid": 352000,
+   "slug": "resident-evil-5",
+   "name": "Resident Evil 5",
+   "tier": null,
    "verified_by": null,
    "unsupported_reason": null,
    "verified_on": null,
@@ -15477,6 +15607,19 @@
    "slug": "police-stories-the-academy",
    "name": "Police Stories: The Academy",
    "tier": "candidate",
+   "verified_by": null,
+   "unsupported_reason": null,
+   "verified_on": null,
+   "verified_conditions": null,
+   "reason": "",
+   "popularity": 0,
+   "label": "untested"
+  },
+  {
+   "appid": 2015160,
+   "slug": "postal-brain-damaged",
+   "name": "Postal: Brain Damaged",
+   "tier": null,
    "verified_by": null,
    "unsupported_reason": null,
    "verified_on": null,
@@ -17163,6 +17306,19 @@
    "label": "blocked"
   },
   {
+   "appid": 3768390,
+   "slug": "postal-brain-damaged",
+   "name": "Postal: Brain Damaged",
+   "tier": null,
+   "verified_by": null,
+   "unsupported_reason": null,
+   "verified_on": null,
+   "verified_conditions": null,
+   "reason": "",
+   "popularity": 0,
+   "label": "untested"
+  },
+  {
    "appid": 3768760,
    "slug": "007-first-light",
    "name": "007 First Light",
@@ -17700,6 +17856,19 @@
    "slug": "mimic-party",
    "name": "Mimic Party",
    "tier": "candidate",
+   "verified_by": null,
+   "unsupported_reason": null,
+   "verified_on": null,
+   "verified_conditions": null,
+   "reason": "",
+   "popularity": 0,
+   "label": "untested"
+  },
+  {
+   "appid": 3932890,
+   "slug": "escape-from-tarkov",
+   "name": "Escape from Tarkov",
+   "tier": null,
    "verified_by": null,
    "unsupported_reason": null,
    "verified_on": null,

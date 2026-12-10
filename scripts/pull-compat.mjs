@@ -116,16 +116,15 @@ async function main() {
     }
     const g = detail.game;
     if (!g?.name) continue;
-    // Hidden membership is not a public game, even when the unlock or blocker list names it.
-    if (isHidden(g)) continue;
 
     // STRICT WHITELIST — nothing else from the API response is persisted.
     games.push({
       appid: g.appid,
       slug: slugify(g.name),
       name: g.name,
-      ...assessmentFields(g),
-      reason: publicBlockReason(g.unsupported_reason),
+      // A hidden row keeps its page but contributes no label, reason or evidence.
+      ...assessmentFields(isHidden(g) ? {} : g),
+      reason: isHidden(g) ? '' : publicBlockReason(g.unsupported_reason),
       popularity: g.popularity ?? 0,
     });
     process.stdout.write('.');

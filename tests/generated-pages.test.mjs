@@ -103,15 +103,10 @@ test('catalogue hubs use current labels and snapshot counts', () => {
   assert.doesNotMatch(verified, /more games carry|playable, needs attention/);
 });
 
-test('hidden membership has no page, grid entry or /mac/ row, and old URLs redirect', () => {
-  const read = path => JSON.parse(readFileSync(new URL(`../${path}`, import.meta.url)));
-  const hidden = read('scripts/catalogue-assessments.json').games.filter(g => ['catalogued', 'hidden'].includes(g.tier));
-  assert.ok(hidden.some(g => g.appid === 352000 && g.unsupported_reason), 'the seed carries a hidden row with a reason');
-  const ids = new Set(hidden.map(g => g.appid));
-  assert.deepEqual(read('public/catalogue-grid.json').filter(g => ids.has(g.appid)), []);
-  assert.deepEqual(read('src/data/catalogue.json').filter(g => ids.has(g.appid)), []);
-  assert.deepEqual(read('src/data/games.resolved.json').filter(g => ids.has(g.appid)), []);
-  assert.deepEqual(read('src/data/compat.json').games.filter(g => ids.has(g.appid)), []);
-  assert.equal(existsSync(new URL('../dist/games/tw-shogun-2/index.html', import.meta.url)), false);
-  assert.match(readFileSync(new URL('../dist/_redirects', import.meta.url), 'utf8'), /^\/games\/tw-shogun-2\/ \S+ 301$/m);
+test('a hidden production row leaves the built pages without its reason', () => {
+  // Resident Evil 5 (352000) is catalogued in production with "Not a standalone game (dlc)".
+  assert.equal(existsSync(new URL('../dist/games/resident-evil-5-352000/index.html', import.meta.url)), false);
+  const mac = text(html('mac/resident-evil-5-352000'));
+  assert.doesNotMatch(mac, /Not a standalone game/);
+  assert.ok(existsSync(new URL('../dist/games/tw-shogun-2/index.html', import.meta.url)), 'existing pages stay');
 });
