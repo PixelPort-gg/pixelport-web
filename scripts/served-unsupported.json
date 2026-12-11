@@ -6,6 +6,8 @@
     { "appid": 555570, "reason": "Blocked by Fredaikis Anti-Cheat" },
     { "appid": 755790, "reason": "Blocked by TenProtect" },
     { "appid": 1692070, "reason": "Blocked by XIGNCODE3" },
-    { "appid": 45500, "reason": "Blocked by VAC" }
+    { "appid": 45500, "reason": "Blocked by VAC" },
+    { "appid": 365670, "reason": "Not a game - Steam software (tool/application)" },
+    { "appid": 1667090, "reason": "Not a game - Steam software (tool/application)" }
   ]
 }

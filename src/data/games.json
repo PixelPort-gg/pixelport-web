@@ -369,15 +369,8 @@
   "slug": "marvel-rivals",
   "title": "Marvel Rivals",
   "appid": 2767030,
-  "tier": "unsupported",
-  "genre": "Hero shooter",
-  "summary": "Marvel Rivals cannot run on Mac through Pixel Port yet, and the blocker is its anti-cheat.",
-  "blocker": {
-   "antiCheat": "Kernel-level anti-cheat",
-   "whoDecides": "NetEase",
-   "status": "Marvel Rivals ships anti-cheat that does not run on macOS. This is up to NetEase. If they enable Mac support, we will test it the same day.",
-   "alternatives": []
-  }
+  "tier": "candidate",
+  "genre": "Hero shooter"
  },
  {
   "slug": "the-finals",

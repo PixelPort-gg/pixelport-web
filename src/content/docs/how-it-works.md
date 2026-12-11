@@ -30,15 +30,20 @@ is a single click rather than an afternoon of configuration.
 
 Pixel Port gets more reliable the more people use it. Every install and launch
 produces a signal about what worked and what did not. The Distributed Validation
-Network aggregates those signals across the whole community, so when one Mac proves
-a game runs, that knowledge benefits everyone. A game's status is earned from real
-launches on real hardware, not a guess.
+Network aggregates those signals across the whole community to find and fix
+failures. PixelPort verified always needs PixelPort's own gameplay checks. Player-tested
+can rest on players' reports, and a game's page says when it rests on launch reports only.
 
-## Honest tiers
+## Reading compatibility information
 
-We grade every game honestly:
+The website uses five compatibility labels:
 
-- **Verified**: a human confirmed it end to end on a real Mac.
-- **Playable**: auto-tested or community-confirmed, not yet human-verified.
-- **Needs attention**: runs with caveats or a known workaround.
-- **Unsupported**: a hard blocker, such as kernel-level anti-cheat.
+| Label | Meaning |
+| --- | --- |
+| Untested | No substantiated gameplay claim for this game. |
+| Player-tested | An accepted first-hand report confirms gameplay through PixelPort, with conditions and date. |
+| PixelPort verified | PixelPort's gameplay qualification checks passed on a recorded configuration. |
+| Issues reported | An accepted relevant problem, with the affected configuration or mode. Earlier test history is kept. |
+| Blocked | An established limitation prevents the stated use. |
+
+Availability is separate. An unlocked Untested game is available to try; an unlock, recipe, template match, launch or menu result does not establish gameplay compatibility. Read the game's notes and test conditions. Anti-cheat is named as a cause only when established.
