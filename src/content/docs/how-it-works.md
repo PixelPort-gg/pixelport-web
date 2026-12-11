@@ -22,16 +22,21 @@ app does not mean every runtime or game configuration has changed.
 
 These choices describe different parts of a launch:
 
-- **Runtime:** **Legacy Prism (Recommended)** is the normal starting point.
-  **Apple D3DMetal (Experimental)** is an optional route for compatible games.
-  **Prism Next (Upcoming)** cannot be selected or downloaded.
+- **Runtime:** **Automatic**, the default, follows the game's recipe. **Prism**
+  always uses Prism and its Windows Steam route. **Apple D3DMetal
+  (Experimental)** is an optional route for compatible games. **Prism Next**
+  cannot be selected yet.
 - **Graphics backend:** controls graphics translation. DXMT and D3DMetal are
   different choices; selecting a runtime does not make every graphics backend
   available for every game.
 - **Installed copy:** identifies which installation Pixel Port starts. A Steam,
   Depot, or native Mac copy can have different files, saves, and launch requirements.
 
-Use a game's **Launch settings** for the choices it offers. Follow the app's
+Each game has one **Launch settings** sheet for Runtime, Graphics backend,
+Start file, Launch Options, Display, Frame rate limit, and Performance overlay.
+Open it with the **Launch settings** button in the play bar or **Launch
+Settings…** in the **…** menu. Changes apply the next time the game launches.
+Follow the app's
 readiness messages rather than copying another game's settings. Optional
 [D3DMetal setup](/docs/getting-started/#optional-apple-d3dmetal-setup) checks the
 runtime; **Ready** does not guarantee that a particular game works.
@@ -45,8 +50,7 @@ and follow that prompt.
 
 Native Mac Steam games and the experimental D3DMetal hosting route use your
 own Mac Steam app instead. Leave it available for those routes. D3DMetal
-hosting still has game-specific limits: for Grim Dawn, use **Legacy Prism
-with DXMT**, as described in the [0.5.0 release notes](https://github.com/PixelPort-gg/pixelport-dist/releases/tag/v0.5.0).
+hosting has game-specific limits.
 
 Under **Settings → Prism Runtime → Labs**, you can opt in to launching
 installed native Mac Steam games and discovering supported Mac games already

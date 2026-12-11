@@ -19,15 +19,18 @@ Pixel Port does not include paid games or bypass Steam download rights.
 
 ## Should I leave my Mac Steam app open?
 
-It depends on the route. Legacy Prism uses a Windows Steam client and may
+It depends on the route. Prism uses a Windows Steam client and may
 need Mac Steam closed. Native Mac Steam games and Apple D3DMetal hosting use
 your own Mac Steam app. Follow Pixel Port's prompt for that game, and start
 the game from Pixel Port so its launch configuration is applied.
 
 ## What do the compatibility labels mean for my Mac?
 
-The website displays **Verified**, **Playable**, **Needs attention**, and
-**Unsupported**. Read the game's notes as well as its label. Results depend
+The app and the website use five labels: **Untested**, **Player-tested**,
+**PixelPort verified**, **Issues reported**, and **Blocked**. A game can show
+Player-tested from players' launch reports alone; its page then says that
+nobody has reported gameplay yet. A Blocked game cannot be installed or started
+from Pixel Port. Read the game's notes as well as its label. Results depend
 on the Mac, macOS version, game version, runtime, and mode. Being available
 to install or reaching a menu is not proof of playable gameplay.
 See [compatibility information](/docs/how-it-works/#reading-compatibility-information).
@@ -52,7 +55,7 @@ or resetting a Windows setup.
 D3DMetal is an optional experimental route with its own setup and game-specific
 limits. Runtime, graphics backend, and installed copy are separate choices.
 **Ready** means setup checks passed, not that every game works. **Prism Next**
-remains **Upcoming**. Use the [runtime guide](/docs/how-it-works/) to choose a route.
+cannot be selected yet. Use the [runtime guide](/docs/how-it-works/) to choose a route.
 
 ## Will my controller work?
 
@@ -68,18 +71,17 @@ do not receive replies. For answers, choose **Help** in
 [Discord](https://discord.gg/2eQah8DjK6). Use **Game reports** for a first-hand
 gameplay result, and **Game requests** for a game you want to try. Include the
 game and your versions and conditions. See
-[reporting and support](/docs/support/) for the steps and how to check an
+[help and reporting](/docs/support/) for the steps and how to check an
 in-app send succeeded.
 
 ## Does a report or request guarantee that a game will work?
 
-No. A game's **Request** action records interest without promising support,
-a date, or a personal notification. Unlocking lets you try a game; it does
-not prove gameplay compatibility. Gameplay reports are reviewed as evidence
-for the conditions you tested in Pixel Port. Accepted results can change a
-game's compatibility label, and corrections or withdrawn reports can change
-it again. Posting one does not guarantee a label change. See
+No. A game's **Request this game** action records interest without promising
+support, a date, or a personal notification. Unlocking lets you try a game; it
+does not prove gameplay compatibility. A post in **Game reports** or **Game
+requests** gets no automatic reply and does not by itself change a game's label
+or availability. See
 [what to include in a gameplay report](/docs/support/#share-a-gameplay-report).
 
-A diagnostic preview, when offered, is a separate choice to send technical
-information. Diagnostic uploads also do not receive replies.
+A crash report, when Pixel Port offers one, is a separate choice to send
+technical information. Crash reports also do not receive replies.

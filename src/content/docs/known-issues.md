@@ -15,7 +15,8 @@ window. Dependency setup or a game download may still be running. Wait for that
 operation to finish before retrying. Start the game from Pixel Port rather
 than from inside the Steam window.
 
-If the game is stuck, use its **Force stop** action before trying again. If
+If the game is stuck, choose **Force stop** in the **…** menu next to the
+Play button before trying again. If
 that does not clear the problem, save work in any other running games, then
 open your account menu → **Settings → Prism Runtime** and use **Stop all
 Windows software, including Steam**. This closes Pixel Port's Windows Steam
@@ -27,7 +28,7 @@ before proceeding. Do not manually delete runtime or Windows setup folders.
 
 ## Steam is stuck connecting or says it is already running
 
-Follow the prompt for the selected route. Legacy Prism uses a separate Windows
+Follow the prompt for the selected route. Prism uses a separate Windows
 Steam connection and may ask you to close Mac Steam. Native Mac games and
 Apple D3DMetal hosting need Mac Steam instead; do not close it as a universal fix.
 
@@ -125,10 +126,8 @@ report where the failure occurs. Updating does not guarantee a fix for every
 cutscene or audio problem.
 
 **South Park: The Stick of Truth** has an unresolved report of a black screen
-with audio followed by a crash. Its investigation is deferred to **0.5.2**;
-no remedy has been qualified for 0.5.1. Windowed mode is not a
-confirmed remedy, and the deferral does not promise a fix in 0.5.2. If you
-encounter it, include Steam App ID **213670** and your launch conditions in
+with audio followed by a crash. No remedy has been confirmed for it, and
+windowed mode is not a confirmed remedy. If you encounter it, include Steam App ID **213670** and your launch conditions in
 the [report](/docs/support/).
 
 ## My controller is not detected
@@ -152,5 +151,5 @@ game, selected audio device, runtime, and macOS version.
 
 ## Still stuck?
 
-Use [reporting and support](/docs/support/) for the in-app report, diagnostic
-preview, and Discord help routes. Include what you tried and its result.
+Use [help and reporting](/docs/support/) for the in-app report, crash
+reports, and the Discord Help forum. Include what you tried and its result.

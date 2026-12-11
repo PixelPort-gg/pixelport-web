@@ -4,7 +4,7 @@ description: "Install the app, prepare Prism, choose a game, and set up optional
 order: 1
 ---
 
-These instructions cover Pixel Port **0.5.1**, the public app release.
+These instructions describe Pixel Port **0.5.1**.
 Pixel Port requires an **Apple Silicon Mac (M1 or newer)** with **macOS 14.0
 or later**. Individual games can require a newer macOS version. The optional
 Apple D3DMetal route requires **macOS 15 or later and Rosetta 2**.
@@ -19,7 +19,8 @@ Apple D3DMetal route requires **macOS 15 or later and Rosetta 2**.
 3. Follow the runtime setup prompts before installing or playing a Windows
    game. Browsing the catalogue does not mean runtime setup is complete.
 
-If Pixel Port is already installed, choose **Pixel Port → Check for Updates**.
+If Pixel Port is already installed, open the **Pixel Port** menu in the macOS
+menu bar and choose **Check for Updates…**.
 Update it in place to keep existing games, libraries, and saves. The public
 app and disk image are signed and notarized. If macOS refuses to open a fresh
 download, record the exact warning and [ask for help](/docs/support/).
@@ -46,8 +47,8 @@ Successful runtime setup does not establish that a particular game or controller
    instruction about closing or opening your Mac Steam app for that route.
 3. Choose the installation location and use the game's install action. Keep
    external drives connected while downloading or playing games stored there.
-4. Let downloading and preparation finish. Start the game with **Play** in
-   Pixel Port so its per-game configuration is applied.
+4. Let downloading and preparation finish. Start the game from Pixel Port, for
+   example with **Play via Steam**, so its launch settings are applied.
 
 Keep **runtime files on your Mac**, even when game libraries use external
 drives. If setup, installation, or launch fails, use the
@@ -55,14 +56,14 @@ drives. If setup, installation, or launch fails, use the
 
 ## Optional Apple D3DMetal setup
 
-D3DMetal is experimental and is not required for every game. Start with
-**Legacy Prism (Recommended)** unless a game's instructions call for another
-route. **Prism Next (Upcoming)** is not available to select or download.
+D3DMetal is experimental and is not required for every game. A game's runtime
+stays on **Automatic**, which follows the game's recipe, unless you change it.
+**Prism Next** cannot be selected yet.
 
 On macOS 15 or later with Rosetta 2 installed:
 
-1. Choose **Set up D3DMetal** on the welcome screen, or open your account
-   menu at the bottom left → **Settings → Prism Runtime**.
+1. Open your account menu at the bottom left → **Settings → Prism Runtime**
+   and find **Apple D3DMetal (your download)**.
 2. If offered, choose **Set up engine**. Pixel Port downloads and verifies
    its compatible engine.
 3. Choose **Get from Apple**. Sign in to
@@ -72,13 +73,12 @@ On macOS 15 or later with Rosetta 2 installed:
 4. Return to Pixel Port and choose **I already downloaded it**, or use the
    detected file from Downloads. Select Apple's **.dmg** directly. Pixel Port
    imports it and checks Direct3D 11 and 12 before showing **Ready**.
-5. For a compatible game, open **Launch settings**, choose **Apple D3DMetal
-   (Experimental)** as the runtime, and choose **D3DMetal** as the graphics
-   backend where offered.
+5. For a compatible game, open its **Launch settings** from the play bar or
+   the **…** menu and choose **Apple D3DMetal (Experimental)** under
+   **Runtime**. **Graphics backend** lists what that runtime offers for the game.
 
 You obtain Apple's files under Apple's terms and import them locally. An
-existing setup marked **Ready** can be reused. To postpone setup, choose
-**Continue** or **Maybe later** where offered. If setup fails, follow the
+existing setup marked **Ready** can be reused. If setup fails, follow the
 [D3DMetal recovery steps](/docs/known-issues/#d3dmetal-setup-does-not-reach-ready).
 
 Read [how runtime, graphics, and installed copies differ](/docs/how-it-works/)
