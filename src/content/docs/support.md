@@ -5,7 +5,7 @@ order: 5
 ---
 
 Use a game's **Report a problem** action to send evidence about a problem in
-Pixel Port 0.5.1. **In-app reports do not receive replies.** For answers, ask
+Pixel Port 0.5.1 and 0.5.2. **In-app reports do not receive replies.** For answers, ask
 in the **Help** forum on the [Pixel Port Discord](https://discord.gg/2eQah8DjK6).
 No automatic reply is sent, in the app or in Discord. Start with the [recovery guide](/docs/known-issues/) if you need help identifying
 the failed step.

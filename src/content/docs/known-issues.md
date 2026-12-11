@@ -4,7 +4,7 @@ description: "Choose recovery steps for the failed game, Steam connection, or ru
 order: 3
 ---
 
-These steps cover Pixel Port 0.5.1. Start with the message shown in the app.
+These steps cover Pixel Port 0.5.1 and 0.5.2. Start with the message shown in the app.
 Keep the game name, app and runtime versions, and the exact error for a
 [support report](/docs/support/). There is no single fix for every failed launch.
 
@@ -93,6 +93,12 @@ delete runtime files or terminate unfamiliar processes to bypass it.
 Check the [D3DMetal prerequisites and import steps](/docs/getting-started/#optional-apple-d3dmetal-setup).
 Use Apple's **Game Porting Toolkit 3.0** disk image, and let Pixel Port finish
 its engine and graphics checks. Keep runtime files on the Mac.
+
+If Pixel Port 0.5.1 shows "Some D3DMetal files are missing or changed", update
+to 0.5.2 first: open the **Pixel Port** menu in the macOS menu bar and choose
+**Check for Updates…**. Opening the D3DMetal folders in Finder leaves a hidden
+file there; 0.5.1 counted that file as a change and could not repair the setup,
+even with a fresh Apple download. 0.5.2 ignores that file.
 
 Open **Settings → Prism Runtime** and follow the setup or repair action shown
 for D3DMetal. Close games using D3DMetal before replacing or repairing its
