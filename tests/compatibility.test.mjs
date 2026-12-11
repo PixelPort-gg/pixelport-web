@@ -119,4 +119,13 @@ test('a hidden production row changes no page and no label, only a Blocked page\
   assert.equal(finals.label, 'blocked');
   assert.match(finals.unsupported_reason, /Easy Anti-Cheat/);
   assert.equal(plain.pages.get('/mac/the-finals-2073850/').label, 'blocked', 'its /mac/ page agrees');
+
+  // Fortnite and Valorant have curated blockers and no Steam AppID, so only the curated-cause
+  // branch of assess() keeps them Blocked.
+  for (const [slug, cause] of [['fortnite', /Epic has chosen not to enable/], ['valorant', /Vanguard/]]) {
+    const page = plain.pages.get(`/games/${slug}/`);
+    assert.equal(page.appid, null, `${slug} has no AppID`);
+    assert.equal(page.label, 'blocked', `${slug} stays Blocked`);
+    assert.match(page.unsupported_reason, cause, `${slug} keeps its curated reason`);
+  }
 });
