@@ -428,7 +428,7 @@ const jsonLd = {
                       <tr>
                         <th scope="row">{o.name}</th>
                         <td>{o.cost}</td>
-                        <td>{o.name.toLowerCase().includes('pixel') ? 'Install the Steam copy you own, subject to beta access and runtime requirements.' : o.how}</td>
+                        <td>{o.name.toLowerCase().includes('pixel') ? (isBlocked ? 'Cannot be installed or started from Pixel Port.' : 'Install the Steam copy you own, subject to beta access and runtime requirements.') : o.how}</td>
                         <td>{o.name.toLowerCase().includes('pixel') ? `${meta.label}. ${meta.description}` : o.verdict}</td>
                       </tr>
                     ))}

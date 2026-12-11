@@ -115,4 +115,7 @@ test('hidden rows: duplicates redirect, a page built anyway keeps its block', ()
   const elden = html('games/elden-ring');
   assert.match(elden, /class="game-tier-badge[^>]*>[\s\S]*?Blocked/);
   assert.ok(text(elden).includes('Kernel EAC does not load on macOS'));
+  // A Blocked game cannot be installed or started from Pixel Port; its guide table must not offer it.
+  assert.ok(!text(elden).includes('Install the Steam copy you own'));
+  assert.ok(text(elden).includes('Cannot be installed or started from Pixel Port.'));
 });
