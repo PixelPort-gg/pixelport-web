@@ -1,11 +1,17 @@
 ---
+import { liveTiers } from '../data/support.js';
+
 const path = Astro.url.pathname;
+// Listed only once a tier has a checkout link; see src/data/support.js. The
+// label says "us" so nobody reads it as the way to get help, which is Docs.
+const supportOpen = liveTiers().length > 0;
 const nav = [
   { href: '/games', label: 'Games' },
   { href: '/docs', label: 'Docs' },
   { href: '/stats', label: 'Stats' },
   { href: '/blog', label: 'Blog' },
   { href: '/press', label: 'Press' },
+  ...(supportOpen ? [{ href: '/support', label: 'Support us' }] : []),
 ];
 const isActive = (href: string) => path === href || path.startsWith(href + '/');
 const currentState = (href: string) =>

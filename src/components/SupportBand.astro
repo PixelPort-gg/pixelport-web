@@ -1,0 +1,105 @@
+---
+import { liveTiers } from '../data/support.js';
+
+// A quiet pointer to /support. It renders only once a tier has a checkout link
+// (see src/data/support.js), and the lowest price comes from the same data, so
+// it cannot promise a tier that is not open.
+const tiers = liveTiers();
+const open = tiers.length > 0;
+const fromUsd = open ? Math.min(...tiers.map((tier) => tier.monthlyUsd)) : 0;
+---
+
+{
+  open && (
+    <section class="support-band" aria-labelledby="support-band-title">
+      <div class="wrap support-band-inner">
+        <div class="support-band-copy">
+          <h2 id="support-band-title">Free during the beta. Backed by players.</h2>
+          <p>
+            If Pixel Port has earned a place on your Mac, you can chip in from ${fromUsd} a month.
+            Supporting is optional and does not change what the app can do.
+          </p>
+        </div>
+        <a class="support-band-link" href="/support">
+          <span>See the supporter tiers</span>
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .support-band {
+    padding-block: clamp(3rem, 6vw, 5rem) 0;
+  }
+
+  .support-band-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem 3rem;
+    padding-block: clamp(1.75rem, 4vw, 2.5rem);
+    border-block: 1px solid var(--color-line);
+  }
+
+  .support-band-copy {
+    max-width: 40rem;
+  }
+
+  .support-band h2 {
+    margin: 0;
+    color: var(--color-fg);
+    font-size: clamp(1.25rem, 2.4vw, 1.6rem);
+    font-weight: 620;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+
+  .support-band p {
+    margin: 0.6rem 0 0;
+    color: var(--color-muted);
+    font-size: 1rem;
+    line-height: 1.6;
+    text-wrap: pretty;
+  }
+
+  /* Outline, not a teal fill: Download stays the one primary action on the page. */
+  .support-band-link {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 3rem;
+    padding: 0.78rem 1.35rem;
+    border: 1px solid color-mix(in srgb, var(--color-accent-2) 55%, transparent);
+    border-radius: 999px;
+    color: var(--color-accent-2);
+    font-size: 0.9375rem;
+    font-weight: 650;
+    text-decoration: none;
+    transition:
+      background-color 160ms ease,
+      border-color 160ms ease;
+  }
+
+  .support-band-link:hover,
+  .support-band-link:focus-visible {
+    border-color: var(--color-accent-2);
+    background: color-mix(in srgb, var(--color-accent-2) 12%, transparent);
+  }
+
+  @media (max-width: 52rem) {
+    .support-band-inner {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .support-band-link {
+      transition: none;
+    }
+  }
+</style>
