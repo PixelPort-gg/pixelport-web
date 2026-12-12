@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-11",
+ "fetched_at": "2026-12-12",
  "source": "https://mgp-api.macgameport.workers.dev (public catalogue API)",
  "games": [
   {
@@ -7975,14 +7975,14 @@
    "appid": 9350,
    "slug": "supreme-commander",
    "name": "Supreme Commander",
-   "tier": "candidate",
-   "verified_by": null,
+   "tier": "playable",
+   "verified_by": "community",
    "unsupported_reason": null,
-   "verified_on": null,
-   "verified_conditions": null,
+   "verified_on": "2026-12-11",
+   "verified_conditions": "launch reports only: the game started on players' Macs, and nobody has reported gameplay yet",
    "reason": "",
    "popularity": 1502615,
-   "label": "untested"
+   "label": "player_tested"
   },
   {
    "appid": 6920,
