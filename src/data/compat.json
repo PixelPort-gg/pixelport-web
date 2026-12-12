@@ -1826,14 +1826,14 @@
    "appid": 534380,
    "slug": "dying-light-2-stay-human-reloaded-edition",
    "name": "Dying Light 2 Stay Human: Reloaded Edition",
-   "tier": "candidate",
-   "verified_by": null,
+   "tier": "playable",
+   "verified_by": "community",
    "unsupported_reason": null,
-   "verified_on": null,
-   "verified_conditions": null,
+   "verified_on": "2026-12-12",
+   "verified_conditions": "launch reports only: the game started on players' Macs, and nobody has reported gameplay yet",
    "reason": "",
    "popularity": 7654122,
-   "label": "untested"
+   "label": "player_tested"
   },
   {
    "appid": 812140,
@@ -3152,14 +3152,14 @@
    "appid": 244850,
    "slug": "space-engineers",
    "name": "Space Engineers",
-   "tier": "candidate",
-   "verified_by": null,
+   "tier": "playable",
+   "verified_by": "community",
    "unsupported_reason": null,
-   "verified_on": null,
-   "verified_conditions": null,
+   "verified_on": "2026-12-12",
+   "verified_conditions": "launch reports only: the game started on players' Macs, and nobody has reported gameplay yet",
    "reason": "",
    "popularity": 3617204,
-   "label": "untested"
+   "label": "player_tested"
   },
   {
    "appid": 674940,
@@ -3399,14 +3399,14 @@
    "appid": 1259420,
    "slug": "days-gone",
    "name": "Days Gone",
-   "tier": "candidate",
-   "verified_by": null,
+   "tier": "playable",
+   "verified_by": "community",
    "unsupported_reason": null,
-   "verified_on": null,
-   "verified_conditions": null,
+   "verified_on": "2026-12-12",
+   "verified_conditions": "launch reports only: the game started on players' Macs, and nobody has reported gameplay yet",
    "reason": "",
    "popularity": 3595697,
-   "label": "untested"
+   "label": "player_tested"
   },
   {
    "appid": 546560,
@@ -6220,14 +6220,14 @@
    "appid": 2322010,
    "slug": "god-of-war-ragnar-k",
    "name": "God of War Ragnarök",
-   "tier": "candidate",
-   "verified_by": null,
+   "tier": "playable",
+   "verified_by": "community",
    "unsupported_reason": null,
-   "verified_on": null,
-   "verified_conditions": null,
+   "verified_on": "2026-12-12",
+   "verified_conditions": "launch reports only: the game started on players' Macs, and nobody has reported gameplay yet",
    "reason": "",
    "popularity": 1527127,
-   "label": "untested"
+   "label": "player_tested"
   },
   {
    "appid": 582500,
@@ -7039,14 +7039,14 @@
    "appid": 242700,
    "slug": "injustice-gods-among-us-ultimate-edition",
    "name": "Injustice: Gods Among Us Ultimate Edition",
-   "tier": "candidate",
-   "verified_by": null,
+   "tier": "playable",
+   "verified_by": "community",
    "unsupported_reason": null,
-   "verified_on": null,
-   "verified_conditions": null,
+   "verified_on": "2026-12-12",
+   "verified_conditions": "launch reports only: the game started on players' Macs, and nobody has reported gameplay yet",
    "reason": "",
    "popularity": 1516534,
-   "label": "untested"
+   "label": "player_tested"
   },
   {
    "appid": 329050,
@@ -7572,14 +7572,14 @@
    "appid": 226840,
    "slug": "age-of-wonders-iii",
    "name": "Age of Wonders III",
-   "tier": "playable",
-   "verified_by": "community",
+   "tier": "candidate",
+   "verified_by": null,
    "unsupported_reason": null,
-   "verified_on": "2026-12-10",
-   "verified_conditions": "launch reports only: the game started on players' Macs, and nobody has reported gameplay yet",
+   "verified_on": null,
+   "verified_conditions": null,
    "reason": "",
    "popularity": 1510093,
-   "label": "player_tested"
+   "label": "untested"
   },
   {
    "appid": 208200,
@@ -8820,14 +8820,14 @@
    "appid": 498240,
    "slug": "batman-the-telltale-series",
    "name": "Batman - The Telltale Series",
-   "tier": "candidate",
-   "verified_by": null,
+   "tier": "playable",
+   "verified_by": "community",
    "unsupported_reason": null,
-   "verified_on": null,
-   "verified_conditions": null,
+   "verified_on": "2026-12-12",
+   "verified_conditions": "launch reports only: the game started on players' Macs, and nobody has reported gameplay yet",
    "reason": "",
    "popularity": 763757,
-   "label": "untested"
+   "label": "player_tested"
   },
   {
    "appid": 388090,
@@ -8976,14 +8976,14 @@
    "appid": 6020,
    "slug": "star-wars-jedi-knight-jedi-academy",
    "name": "Star Wars: Jedi Knight - Jedi Academy",
-   "tier": "candidate",
-   "verified_by": null,
+   "tier": "playable",
+   "verified_by": "community",
    "unsupported_reason": null,
-   "verified_on": null,
-   "verified_conditions": null,
+   "verified_on": "2026-12-12",
+   "verified_conditions": "launch reports only: the game started on players' Macs, and nobody has reported gameplay yet",
    "reason": "",
    "popularity": 762746,
-   "label": "untested"
+   "label": "player_tested"
   },
   {
    "appid": 3244220,
@@ -9054,14 +9054,14 @@
    "appid": 1063660,
    "slug": "bendy-and-the-dark-revival",
    "name": "Bendy and the Dark Revival",
-   "tier": "candidate",
-   "verified_by": null,
+   "tier": "playable",
+   "verified_by": "community",
    "unsupported_reason": null,
-   "verified_on": null,
-   "verified_conditions": null,
+   "verified_on": "2026-12-12",
+   "verified_conditions": "launch reports only: the game started on players' Macs, and nobody has reported gameplay yet",
    "reason": "",
    "popularity": 762068,
-   "label": "untested"
+   "label": "player_tested"
   },
   {
    "appid": 332310,
@@ -9912,14 +9912,14 @@
    "appid": 442120,
    "slug": "pinball-fx3",
    "name": "Pinball FX3",
-   "tier": "candidate",
-   "verified_by": null,
+   "tier": "playable",
+   "verified_by": "community",
    "unsupported_reason": null,
-   "verified_on": null,
-   "verified_conditions": null,
+   "verified_on": "2026-12-12",
+   "verified_conditions": "launch reports only: the game started on players' Macs, and nobody has reported gameplay yet",
    "reason": "",
    "popularity": 754553,
-   "label": "untested"
+   "label": "player_tested"
   },
   {
    "appid": 1243830,
@@ -12122,14 +12122,14 @@
    "appid": 1396240,
    "slug": "contraband-police-prologue",
    "name": "Contraband Police: Prologue",
-   "tier": "candidate",
-   "verified_by": null,
+   "tier": "playable",
+   "verified_by": "community",
    "unsupported_reason": null,
-   "verified_on": null,
-   "verified_conditions": null,
+   "verified_on": "2026-12-12",
+   "verified_conditions": "launch reports only: the game started on players' Macs, and nobody has reported gameplay yet",
    "reason": "",
    "popularity": 156434,
-   "label": "untested"
+   "label": "player_tested"
   },
   {
    "appid": 1147860,
@@ -13526,14 +13526,14 @@
    "appid": 1242980,
    "slug": "keywe",
    "name": "KeyWe",
-   "tier": "candidate",
-   "verified_by": null,
+   "tier": "playable",
+   "verified_by": "community",
    "unsupported_reason": null,
-   "verified_on": null,
-   "verified_conditions": null,
+   "verified_on": "2026-12-12",
+   "verified_conditions": "launch reports only: the game started on players' Macs, and nobody has reported gameplay yet",
    "reason": "",
    "popularity": 36686,
-   "label": "untested"
+   "label": "player_tested"
   },
   {
    "appid": 1726190,
