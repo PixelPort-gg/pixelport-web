@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-13",
+ "fetched_at": "2026-12-14",
  "source": "https://mgp-api.macgameport.workers.dev (public catalogue API)",
  "games": [
   {
@@ -1901,6 +1901,19 @@
    "label": "untested"
   },
   {
+   "appid": 244210,
+   "slug": "assetto-corsa",
+   "name": "Assetto Corsa",
+   "tier": "candidate",
+   "verified_by": null,
+   "unsupported_reason": null,
+   "verified_on": null,
+   "verified_conditions": null,
+   "reason": "",
+   "popularity": 7640238,
+   "label": "untested"
+  },
+  {
    "appid": 1782210,
    "slug": "crab-game",
    "name": "Crab Game",
@@ -3594,14 +3607,14 @@
    "appid": 349040,
    "slug": "naruto-shippuden-ultimate-ninja-storm-4",
    "name": "NARUTO SHIPPUDEN: Ultimate Ninja STORM 4",
-   "tier": "playable",
-   "verified_by": "community",
+   "tier": "candidate",
+   "verified_by": null,
    "unsupported_reason": null,
-   "verified_on": "2026-12-10",
-   "verified_conditions": "launch reports only: the game started on players' Macs, and nobody has reported gameplay yet",
+   "verified_on": null,
+   "verified_conditions": null,
    "reason": "",
    "popularity": 3580515,
-   "label": "player_tested"
+   "label": "untested"
   },
   {
    "appid": 205100,
@@ -4631,6 +4644,19 @@
    "label": "untested"
   },
   {
+   "appid": 22370,
+   "slug": "fallout-3",
+   "name": "Fallout 3",
+   "tier": "candidate",
+   "verified_by": null,
+   "unsupported_reason": null,
+   "verified_on": null,
+   "verified_conditions": null,
+   "reason": "",
+   "popularity": 3541078,
+   "label": "untested"
+  },
+  {
    "appid": 202970,
    "slug": "call-of-duty-black-ops-ii",
    "name": "Call of Duty: Black Ops II",
@@ -5583,14 +5609,14 @@
    "appid": 1290000,
    "slug": "powerwash-simulator",
    "name": "PowerWash Simulator",
-   "tier": "candidate",
-   "verified_by": null,
+   "tier": "playable",
+   "verified_by": "community",
    "unsupported_reason": null,
-   "verified_on": null,
-   "verified_conditions": null,
+   "verified_on": "2026-12-14",
+   "verified_conditions": "launch reports only: the game started on players' Macs, and nobody has reported gameplay yet",
    "reason": "",
    "popularity": 1550767,
-   "label": "untested"
+   "label": "player_tested"
   },
   {
    "appid": 414700,
@@ -6441,14 +6467,14 @@
    "appid": 960990,
    "slug": "beyond-two-souls",
    "name": "Beyond: Two Souls",
-   "tier": "playable",
-   "verified_by": "community",
+   "tier": "candidate",
+   "verified_by": null,
    "unsupported_reason": null,
-   "verified_on": "2026-12-10",
-   "verified_conditions": "launch reports only: the game started on players' Macs, and nobody has reported gameplay yet",
+   "verified_on": null,
+   "verified_conditions": null,
    "reason": "",
    "popularity": 1524755,
-   "label": "player_tested"
+   "label": "untested"
   },
   {
    "appid": 304240,
