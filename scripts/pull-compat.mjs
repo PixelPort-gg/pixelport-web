@@ -13,9 +13,10 @@
 // so a recipe's min_app_version cannot refuse the site with 426.
 // Production's database refuses queries around each UTC quarter hour, so no
 // request starts in that window, and a failed request is retried after a pause.
-// A game whose lookup still fails keeps its entry from the previous snapshot;
-// a game the catalogue does not return is dropped. If a failed game has no
-// previous entry, the script exits non-zero before writing anything.
+// A game whose lookup still fails keeps its entry from the previous snapshot.
+// A failed game without one had no page and stays out, named in a warning.
+// A game the catalogue does not return is dropped. Only a failed or unusable
+// /v1/featured answer stops the script, before anything is written.
 //
 // The daily sync (.github/workflows/sync.yml) runs this through `npm run sync`.
 // Run it manually with `npm run refresh:compat`, review the diff, and commit it.
@@ -175,12 +176,12 @@ function snapshotRow(g) {
 
 // Reads production and returns the new snapshot. `previous` is the game list of
 // the last snapshot. Throws, so that nothing is written, when /v1/featured
-// cannot be read or when a failed lookup has no previous entry to keep.
+// cannot be read or gives no unlocked appids.
 export async function pullCompat({ client, previous = [], log = console.log, warn = console.warn }) {
   const featured = await client.featured();
   // An empty or missing list would unpublish every page: refuse it.
-  if (!Array.isArray(featured?.unlocked) || !featured.unlocked.every(Number.isInteger)) {
-    throw new Error('/v1/featured: answer has no list of unlocked appids');
+  if (!Array.isArray(featured?.unlocked) || !featured.unlocked.length || !featured.unlocked.every(Number.isInteger)) {
+    throw new Error('/v1/featured: answer has no list of unlocked appids, or an empty one');
   }
   const unlocked = featured.unlocked;
   // Partner placements ride along on /v1/featured as {id, appid, surface, slot,
@@ -210,7 +211,7 @@ export async function pullCompat({ client, previous = [], log = console.log, war
   const before = new Map(previous.map((g) => [g.appid, g]));
   const games = [];
   const kept = []; // lookup failed, previous entry kept
-  const lost = []; // lookup failed, no previous entry
+  const missing = []; // lookup failed, no previous entry: it had no page, and still has none
   const absent = []; // not in the catalogue: dropped, as a 404 always was
   for (let i = 0; i < appids.length; i += BATCH_SIZE) {
     const chunk = appids.slice(i, i + BATCH_SIZE);
@@ -224,7 +225,7 @@ export async function pullCompat({ client, previous = [], log = console.log, war
         if (old) {
           games.push(old);
           kept.push(appid);
-        } else lost.push(appid);
+        } else missing.push(appid);
       }
       continue;
     }
@@ -239,20 +240,19 @@ export async function pullCompat({ client, previous = [], log = console.log, war
     }
   }
   if (absent.length) log(`  not in the catalogue, dropped: ${absent.join(', ')}`);
+  // GitHub Actions annotations, so the run summary shows them.
   if (kept.length) {
-    // A GitHub Actions annotation, so the run summary shows it.
     warn(`::warning::${kept.length} of ${appids.length} lookups failed; their entries were kept from the previous snapshot.`);
   }
-  if (lost.length) {
-    throw new Error(
-      `${lost.length} of ${appids.length} lookups failed and have no previous entry to keep ` +
-        `(${kept.length} more were kept). Stopping before anything is written or deployed. ` +
-        `Failed without an entry: ${lost.join(', ')}`,
+  if (missing.length) {
+    warn(
+      `::warning::${missing.length} of ${appids.length} lookups failed for games without an entry in the previous ` +
+        `snapshot; they stay without a page until a later sync reads them: ${missing.join(', ')}`,
     );
   }
 
   games.sort((a, b) => (b.popularity ?? 0) - (a.popularity ?? 0));
-  return { unlocked, placements, games, kept, absent };
+  return { unlocked, placements, games, kept, missing, absent };
 }
 
 const here = dirname(fileURLToPath(import.meta.url));

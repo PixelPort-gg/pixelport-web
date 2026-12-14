@@ -50,13 +50,17 @@ test('busyWait keeps requests out of the 31 s before and the 90 s after each UTC
   assert.equal(busyWait(q + QUARTER - 1), 90_001);
 });
 
-test('a sync during a burst of refusals keeps every unlocked game\'s page', async () => {
+test('a sync during a burst of refusals keeps every published page and still succeeds', async () => {
   // 1,200 unlocked games plus the curated blockers make three batches of up to 500.
   const unlocked = Array.from({ length: 1200 }, (_, i) => 10_000 + i);
-  const notInCatalogue = new Set([10_001, 10_700, 11_150]); // one per batch
+  const notInCatalogue = new Set([10_001, 10_003, 10_700]);
   const catalogue = new Set(unlocked.filter((a) => !notInCatalogue.has(a)));
-  // The last sync published every game it asks for, including the three the catalogue lost since.
-  const previous = [...unlocked, ...BLOCKER_APPIDS].map(previousEntry);
+  // Like production's snapshot, the last one lacks entries for some unlocked games: games the
+  // catalogue does not have (10_001, 10_700), a game whose /mac/ URL is redirected and so was
+  // filtered out by build-catalogue (10_600), and a game unlocked since (11_100). 10_003 had an
+  // entry but has left the catalogue since.
+  const noEntry = new Set([10_001, 10_700, 10_600, 11_100]);
+  const previous = [...unlocked, ...BLOCKER_APPIDS].filter((a) => !noEntry.has(a)).map(previousEntry);
 
   // Start 20 s before a quarter hour, when production refuses queries.
   const clock = fakeClock(Date.UTC(2026, 11, 14, 10, 15) - 20_000);
@@ -67,35 +71,44 @@ test('a sync during a burst of refusals keeps every unlocked game\'s page', asyn
     throw new TypeError('fetch failed'); // third batch: network errors only
   });
   const client = apiClient({ fetch: api.fetch, now: clock.now, sleep: clock.sleep, log() {} });
-  const result = await pullCompat({ client, previous, ...QUIET });
+  const warnings = [];
+  const result = await pullCompat({ client, previous, log() {}, warn: (m) => warnings.push(m) });
 
-  // Every unlocked game the catalogue still has keeps its /mac/<slug>-<appid>/ page.
+  // Every page of the previous snapshot stays, except the one whose game the catalogue was seen
+  // not to return. In the failed batches each previous entry is kept unchanged.
   const pages = new Map(result.games.map((g) => [`/mac/${g.slug}-${g.appid}/`, g]));
-  for (const appid of catalogue) {
-    const old = previousEntry(appid);
-    assert.ok(pages.has(`/mac/${old.slug}-${appid}/`), `page of ${appid} was lost`);
+  const failed = new Set([...unlocked.slice(500), ...BLOCKER_APPIDS]);
+  for (const old of previous) {
+    const route = `/mac/${old.slug}-${old.appid}/`;
+    if (old.appid === 10_003) assert.equal(pages.has(route), false, 'a game that left the catalogue is dropped');
+    else if (failed.has(old.appid)) assert.deepEqual(pages.get(route), old, `${route} was not kept`);
+    else assert.ok(pages.has(route), `${route} was lost`);
   }
-  // Only the game the catalogue was seen not to return is gone: 10_700 and 11_150 are in
-  // failed batches, so nobody learned that they left the catalogue, and they keep their entry.
-  assert.equal(result.games.filter((g) => unlocked.includes(g.appid)).length, unlocked.length - 1);
+  assert.deepEqual(result.absent, [10_001, 10_003]);
 
-  // The first batch recovered on its third attempt and carries fresh data.
+  // The failed batches leave out only the games without a previous entry, and say so.
+  assert.deepEqual(result.missing, [10_600, 10_700, 11_100]);
+  assert.equal(result.kept.length, failed.size - result.missing.length);
+  assert.equal(result.games.length, previous.length - 1);
+  const asked = unlocked.length + BLOCKER_APPIDS.length;
+  assert.ok(warnings.includes(`::warning::${result.kept.length} of ${asked} lookups failed; their entries were kept from the previous snapshot.`));
+  assert.ok(warnings.some((m) => m.startsWith(`::warning::3 of ${asked} lookups failed for games without an entry`) && m.endsWith(': 10600, 10700, 11100')));
+
+  // The first batch recovered on its third attempt and carries fresh data, including the
+  // redirected game, which build-catalogue filters out again.
   assert.equal(api.attempts.get(`batch:${unlocked[0]}`), 3);
   assert.equal(pages.get('/mac/game-10000-10000/').tier, 'playable');
   assert.equal('recipe_hash' in pages.get('/mac/game-10000-10000/'), false);
-  // A game the catalogue no longer returns is dropped, as a 404 always dropped it.
-  assert.equal(pages.has('/mac/game-10001-10001/'), false);
-  assert.deepEqual(result.absent, [10_001]);
+  assert.ok(pages.has('/mac/game-10002-10002/'));
 
-  // The other two batches failed on every attempt, and their games kept the previous entry.
-  for (const first of [unlocked[500], unlocked[1000]]) {
-    assert.equal(api.attempts.get(`batch:${first}`), RETRY_PAUSES_MS.length + 1);
+  // Retries wait the configured pause: a failed batch is tried again 15 s, 45 s and 90 s later.
+  for (const first of [unlocked[0], unlocked[500], unlocked[1000]]) {
+    const at = api.calls.filter((c) => c.chunk?.[0] === first).map((c) => c.at);
+    assert.equal(at.length, first === unlocked[0] ? 3 : RETRY_PAUSES_MS.length + 1);
+    for (let n = 1; n < at.length; n++) {
+      assert.ok(at[n] - at[n - 1] >= RETRY_PAUSES_MS[n - 1], `batch ${first}, attempt ${n + 1} came ${at[n] - at[n - 1]} ms after the last`);
+    }
   }
-  for (const appid of [10_500, 10_700, 11_000, 11_150, 11_199]) {
-    assert.deepEqual(pages.get(`/mac/game-${appid}-${appid}/`), previousEntry(appid));
-  }
-  // The third batch holds the last 200 unlocked games and the curated blockers.
-  assert.equal(result.kept.length, 500 + 200 + BLOCKER_APPIDS.length);
 
   // No request started in the busy window, and only the two public read routes were used.
   assert.ok(api.calls.length > 0);
@@ -107,23 +120,6 @@ test('a sync during a burst of refusals keeps every unlocked game\'s page', asyn
       `${c.method} ${c.path}`,
     );
   }
-});
-
-test('a failed lookup without a previous entry stops the sync with the count', async () => {
-  const unlocked = [1, 2, 3];
-  const clock = fakeClock(Date.UTC(2026, 11, 14, 10, 20));
-  const api = fakeApi(clock, (kind) => (kind === 'featured' ? json({ unlocked }) : json({ error: 'internal' }, 500)));
-  const client = apiClient({ fetch: api.fetch, now: clock.now, sleep: clock.sleep, log() {} });
-  // Only game 1 was published before; 2, 3 and the curated blockers were not.
-  const asked = unlocked.length + BLOCKER_APPIDS.length;
-  await assert.rejects(
-    pullCompat({ client, previous: [previousEntry(1)], ...QUIET }),
-    (e) => {
-      assert.ok(e.message.startsWith(`${asked - 1} of ${asked} lookups failed and have no previous entry to keep (1 more were kept)`), e.message);
-      assert.match(e.message, /Stopping before anything is written or deployed/);
-      return true;
-    },
-  );
 });
 
 test('a refusal that will not change is not retried, and the previous entry is kept', async () => {
@@ -138,7 +134,7 @@ test('a refusal that will not change is not retried, and the previous entry is k
   assert.deepEqual(result.games.find((g) => g.appid === 1), previousEntry(1));
 });
 
-test('/v1/featured is retried when stale, and an answer without unlocked games is refused', async () => {
+test('/v1/featured is retried when stale, and an answer with no unlocked games is refused', async () => {
   const clock = fakeClock(Date.UTC(2026, 11, 14, 10, 20));
   let api = fakeApi(clock, (kind, chunk, attempt) => {
     if (kind === 'batch') return batchAnswer(new Set(chunk), chunk);
@@ -149,7 +145,10 @@ test('/v1/featured is retried when stale, and an answer without unlocked games i
   assert.equal(api.attempts.get('/v1/featured'), 2);
   assert.ok(result.games.some((g) => g.appid === 7));
 
-  api = fakeApi(clock, () => json({ placements: [] }));
-  client = apiClient({ fetch: api.fetch, now: clock.now, sleep: clock.sleep, log() {} });
-  await assert.rejects(pullCompat({ client, ...QUIET }), /no list of unlocked appids/);
+  // A missing or empty list would unpublish every page.
+  for (const answer of [{ placements: [] }, { unlocked: [], placements: [] }]) {
+    api = fakeApi(clock, () => json(answer));
+    client = apiClient({ fetch: api.fetch, now: clock.now, sleep: clock.sleep, log() {} });
+    await assert.rejects(pullCompat({ client, ...QUIET }), /no list of unlocked appids/, JSON.stringify(answer));
+  }
 });
