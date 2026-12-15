@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-14",
+ "fetched_at": "2026-12-15",
  "source": "https://mgp-api.macgameport.workers.dev (public catalogue API)",
  "games": [
   {
@@ -2177,14 +2177,14 @@
    "appid": 231430,
    "slug": "company-of-heroes-2",
    "name": "Company of Heroes 2",
-   "tier": "candidate",
-   "verified_by": null,
+   "tier": "playable",
+   "verified_by": "community",
    "unsupported_reason": null,
-   "verified_on": null,
-   "verified_conditions": null,
+   "verified_on": "2026-12-14",
+   "verified_conditions": "launch reports only: the game started on players' Macs, and nobody has reported gameplay yet",
    "reason": "",
    "popularity": 7586713,
-   "label": "untested"
+   "label": "player_tested"
   },
   {
    "appid": 301520,
@@ -3607,14 +3607,14 @@
    "appid": 349040,
    "slug": "naruto-shippuden-ultimate-ninja-storm-4",
    "name": "NARUTO SHIPPUDEN: Ultimate Ninja STORM 4",
-   "tier": "candidate",
-   "verified_by": null,
+   "tier": "playable",
+   "verified_by": "community",
    "unsupported_reason": null,
-   "verified_on": null,
-   "verified_conditions": null,
+   "verified_on": "2026-12-14",
+   "verified_conditions": "launch reports only: the game started on players' Macs, and nobody has reported gameplay yet",
    "reason": "",
    "popularity": 3580515,
-   "label": "untested"
+   "label": "player_tested"
   },
   {
    "appid": 205100,
@@ -3763,14 +3763,14 @@
    "appid": 962130,
    "slug": "grounded",
    "name": "Grounded",
-   "tier": "candidate",
-   "verified_by": null,
+   "tier": "playable",
+   "verified_by": "community",
    "unsupported_reason": null,
-   "verified_on": null,
-   "verified_conditions": null,
+   "verified_on": "2026-12-14",
+   "verified_conditions": "launch reports only: the game started on players' Macs, and nobody has reported gameplay yet",
    "reason": "",
    "popularity": 3575482,
-   "label": "untested"
+   "label": "player_tested"
   },
   {
    "appid": 881100,
@@ -5219,14 +5219,14 @@
    "appid": 6860,
    "slug": "hitman-blood-money",
    "name": "Hitman: Blood Money",
-   "tier": "candidate",
-   "verified_by": null,
+   "tier": "playable",
+   "verified_by": "community",
    "unsupported_reason": null,
-   "verified_on": null,
-   "verified_conditions": null,
+   "verified_on": "2026-12-14",
+   "verified_conditions": "launch reports only: the game started on players' Macs, and nobody has reported gameplay yet",
    "reason": "",
    "popularity": 3513213,
-   "label": "untested"
+   "label": "player_tested"
   },
   {
    "appid": 12100,
@@ -6090,14 +6090,14 @@
    "appid": 2679460,
    "slug": "metaphor-refantazio",
    "name": "Metaphor: ReFantazio",
-   "tier": "candidate",
-   "verified_by": null,
+   "tier": "playable",
+   "verified_by": "community",
    "unsupported_reason": null,
-   "verified_on": null,
-   "verified_conditions": null,
+   "verified_on": "2026-12-14",
+   "verified_conditions": "launch reports only: the game started on players' Macs, and nobody has reported gameplay yet",
    "reason": "",
    "popularity": 1531641,
-   "label": "untested"
+   "label": "player_tested"
   },
   {
    "appid": 704850,
@@ -8365,14 +8365,14 @@
    "appid": 2208920,
    "slug": "assassins-creed-valhalla",
    "name": "Assassin's Creed Valhalla",
-   "tier": "candidate",
-   "verified_by": null,
+   "tier": "playable",
+   "verified_by": "community",
    "unsupported_reason": null,
-   "verified_on": null,
-   "verified_conditions": null,
+   "verified_on": "2026-12-14",
+   "verified_conditions": "launch reports only: the game started on players' Macs, and nobody has reported gameplay yet",
    "reason": "",
    "popularity": 771554,
-   "label": "untested"
+   "label": "player_tested"
   },
   {
    "appid": 412830,
