@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-15",
+ "fetched_at": "2026-12-16",
  "source": "https://mgp-api.macgameport.workers.dev (public catalogue API)",
  "games": [
   {
@@ -97,14 +97,14 @@
    "appid": 304930,
    "slug": "unturned",
    "name": "Unturned",
-   "tier": "candidate",
-   "verified_by": null,
+   "tier": "playable",
+   "verified_by": "community",
    "unsupported_reason": null,
-   "verified_on": null,
-   "verified_conditions": null,
+   "verified_on": "2026-12-15",
+   "verified_conditions": "launch reports only: the game started on players' Macs, and nobody has reported gameplay yet",
    "reason": "",
    "popularity": 75506516,
-   "label": "untested"
+   "label": "player_tested"
   },
   {
    "appid": 1938090,
@@ -7598,14 +7598,14 @@
    "appid": 226840,
    "slug": "age-of-wonders-iii",
    "name": "Age of Wonders III",
-   "tier": "candidate",
-   "verified_by": null,
+   "tier": "playable",
+   "verified_by": "community",
    "unsupported_reason": null,
-   "verified_on": null,
-   "verified_conditions": null,
+   "verified_on": "2026-12-16",
+   "verified_conditions": "launch reports only: the game started on players' Macs, and nobody has reported gameplay yet",
    "reason": "",
    "popularity": 1510093,
-   "label": "untested"
+   "label": "player_tested"
   },
   {
    "appid": 208200,
@@ -8690,14 +8690,14 @@
    "appid": 1577120,
    "slug": "the-quarry",
    "name": "The Quarry",
-   "tier": "playable",
-   "verified_by": "community",
+   "tier": "candidate",
+   "verified_by": null,
    "unsupported_reason": null,
-   "verified_on": "2026-12-10",
-   "verified_conditions": "launch reports only: the game started on players' Macs, and nobody has reported gameplay yet",
+   "verified_on": null,
+   "verified_conditions": null,
    "reason": "",
    "popularity": 765732,
-   "label": "player_tested"
+   "label": "untested"
   },
   {
    "appid": 2909400,
@@ -9652,14 +9652,14 @@
    "appid": 9050,
    "slug": "doom-3",
    "name": "DOOM 3",
-   "tier": "candidate",
-   "verified_by": null,
+   "tier": "playable",
+   "verified_by": "community",
    "unsupported_reason": null,
-   "verified_on": null,
-   "verified_conditions": null,
+   "verified_on": "2026-12-15",
+   "verified_conditions": "launch reports only: the game started on players' Macs, and nobody has reported gameplay yet",
    "reason": "",
    "popularity": 756980,
-   "label": "untested"
+   "label": "player_tested"
   },
   {
    "appid": 78000,
@@ -10302,27 +10302,27 @@
    "appid": 3107330,
    "slug": "nodebuster",
    "name": "Nodebuster",
+   "tier": "playable",
+   "verified_by": "community",
+   "unsupported_reason": null,
+   "verified_on": "2026-12-15",
+   "verified_conditions": "launch reports only: the game started on players' Macs, and nobody has reported gameplay yet",
+   "reason": "",
+   "popularity": 361345,
+   "label": "player_tested"
+  },
+  {
+   "appid": 2291760,
+   "slug": "papas-freezeria-deluxe",
+   "name": "Papa's Freezeria Deluxe",
    "tier": "candidate",
    "verified_by": null,
    "unsupported_reason": null,
    "verified_on": null,
    "verified_conditions": null,
    "reason": "",
-   "popularity": 361345,
-   "label": "untested"
-  },
-  {
-   "appid": 2291760,
-   "slug": "papas-freezeria-deluxe",
-   "name": "Papa's Freezeria Deluxe",
-   "tier": "playable",
-   "verified_by": "community",
-   "unsupported_reason": null,
-   "verified_on": "2026-12-13",
-   "verified_conditions": "launch reports only: the game started on players' Macs, and nobody has reported gameplay yet",
-   "reason": "",
    "popularity": 361230,
-   "label": "player_tested"
+   "label": "untested"
   },
   {
    "appid": 1372110,
@@ -11758,14 +11758,14 @@
    "appid": 17440,
    "slug": "spore",
    "name": "Spore",
-   "tier": "candidate",
-   "verified_by": null,
+   "tier": "playable",
+   "verified_by": "community",
    "unsupported_reason": null,
-   "verified_on": null,
-   "verified_conditions": null,
+   "verified_on": "2026-12-16",
+   "verified_conditions": "launch reports only: the game started on players' Macs, and nobody has reported gameplay yet",
    "reason": "",
    "popularity": 351809,
-   "label": "untested"
+   "label": "player_tested"
   },
   {
    "appid": 1092700,
@@ -16321,14 +16321,14 @@
    "appid": 2863680,
    "slug": "zero-parades-for-dead-spies",
    "name": "ZERO PARADES: For Dead Spies",
-   "tier": "candidate",
-   "verified_by": null,
+   "tier": "playable",
+   "verified_by": "community",
    "unsupported_reason": null,
-   "verified_on": null,
-   "verified_conditions": null,
+   "verified_on": "2026-12-15",
+   "verified_conditions": "launch reports only: the game started on players' Macs, and nobody has reported gameplay yet",
    "reason": "",
    "popularity": 0,
-   "label": "untested"
+   "label": "player_tested"
   },
   {
    "appid": 2870340,
@@ -16373,14 +16373,14 @@
    "appid": 2947440,
    "slug": "silent-hill-f",
    "name": "SILENT HILL f",
-   "tier": "playable",
-   "verified_by": "community",
+   "tier": "candidate",
+   "verified_by": null,
    "unsupported_reason": null,
-   "verified_on": "2026-12-10",
-   "verified_conditions": "launch reports only: the game started on players' Macs, and nobody has reported gameplay yet",
+   "verified_on": null,
+   "verified_conditions": null,
    "reason": "",
    "popularity": 0,
-   "label": "player_tested"
+   "label": "untested"
   },
   {
    "appid": 2951690,
