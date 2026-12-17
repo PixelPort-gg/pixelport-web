@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-16",
+ "fetched_at": "2026-12-17",
  "source": "https://mgp-api.macgameport.workers.dev (public catalogue API)",
  "games": [
   {
@@ -4348,14 +4348,14 @@
    "appid": 1260320,
    "slug": "party-animals",
    "name": "Party Animals",
-   "tier": "candidate",
-   "verified_by": null,
+   "tier": "playable",
+   "verified_by": "community",
    "unsupported_reason": null,
-   "verified_on": null,
-   "verified_conditions": null,
+   "verified_on": "2026-12-17",
+   "verified_conditions": "launch reports only: the game started on players' Macs, and nobody has reported gameplay yet",
    "reason": "",
    "popularity": 3550198,
-   "label": "untested"
+   "label": "player_tested"
   },
   {
    "appid": 204100,
@@ -7130,14 +7130,14 @@
    "appid": 2680010,
    "slug": "the-first-berserker-khazan",
    "name": "The First Berserker: Khazan",
-   "tier": "playable",
-   "verified_by": "community",
+   "tier": "candidate",
+   "verified_by": null,
    "unsupported_reason": null,
-   "verified_on": "2026-12-11",
-   "verified_conditions": "launch reports only: the game started on players' Macs, and nobody has reported gameplay yet",
+   "verified_on": null,
+   "verified_conditions": null,
    "reason": "",
    "popularity": 1515733,
-   "label": "player_tested"
+   "label": "untested"
   },
   {
    "appid": 311560,
@@ -7533,14 +7533,14 @@
    "appid": 339340,
    "slug": "resident-evil-zero-hd-remaster",
    "name": "Resident Evil Zero HD Remaster",
-   "tier": "playable",
-   "verified_by": "community",
+   "tier": "candidate",
+   "verified_by": null,
    "unsupported_reason": null,
-   "verified_on": "2026-12-10",
-   "verified_conditions": "launch reports only: the game started on players' Macs, and nobody has reported gameplay yet",
+   "verified_on": null,
+   "verified_conditions": null,
    "reason": "",
    "popularity": 1511048,
-   "label": "player_tested"
+   "label": "untested"
   },
   {
    "appid": 218680,
@@ -9548,14 +9548,14 @@
    "appid": 32510,
    "slug": "lego-star-wars-iii-the-clone-wars",
    "name": "Lego Star Wars III: The Clone Wars",
-   "tier": "candidate",
-   "verified_by": null,
+   "tier": "playable",
+   "verified_by": "community",
    "unsupported_reason": null,
-   "verified_on": null,
-   "verified_conditions": null,
+   "verified_on": "2026-12-16",
+   "verified_conditions": "launch reports only: the game started on players' Macs, and nobody has reported gameplay yet",
    "reason": "",
    "popularity": 758031,
-   "label": "untested"
+   "label": "player_tested"
   },
   {
    "appid": 647830,
@@ -17257,14 +17257,14 @@
    "appid": 3768760,
    "slug": "007-first-light",
    "name": "007 First Light",
-   "tier": "candidate",
-   "verified_by": null,
+   "tier": "playable",
+   "verified_by": "community",
    "unsupported_reason": null,
-   "verified_on": null,
-   "verified_conditions": null,
+   "verified_on": "2026-12-17",
+   "verified_conditions": "launch reports only: the game started on players' Macs, and nobody has reported gameplay yet",
    "reason": "",
    "popularity": 0,
-   "label": "untested"
+   "label": "player_tested"
   },
   {
    "appid": 3817090,
