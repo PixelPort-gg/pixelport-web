@@ -15,53 +15,87 @@ const supporterGroups = listedSupporters();
 const description = open
   ? 'Chip in each month to help keep Pixel Port going. Supporting is optional and does not change what the app can do.'
   : 'Monthly support for Pixel Port is not open yet.';
-const intro = open
-  ? 'Pixel Port is free during the beta. If it has earned a place on your Mac, you can chip in each month to help keep the work going.'
-  : 'Monthly support is not open yet. Thank you for wanting to help.';
 ---
 
 <Base title="Support Pixel Port" description={description}>
   {!open && <meta slot="head" name="robots" content="noindex" />}
 
-  <PageIntro title="Support Pixel Port" description={intro}>
-    {
-      open && (
-        <p slot="meta" class="support-meta">
-          Supporting is optional. It does not change what the app can do.
-        </p>
-      )
-    }
-  </PageIntro>
-
   {
     open ? (
       <>
-        <section class="support-section" aria-labelledby="tiers-title">
-          <h2 id="tiers-title">Choose a monthly tier</h2>
-          <ul class="tier-list" style={`--tier-count: ${tiers.length}`}>
-            {tiers.map((tier) => (
-              <li class="tier">
-                <h3>{tier.name}</h3>
-                <p class="tier-price">
-                  <span class="tier-amount">${tier.monthlyUsd}</span>
-                  <span class="tier-period">a month</span>
-                </p>
-                <ul class="tier-rewards">
-                  {tier.rewards.map((reward) => (
-                    <li>{reward}</li>
-                  ))}
-                </ul>
-                <a
-                  class="tier-join"
-                  href={`/support/join/${tier.id}`}
-                  rel="nofollow"
-                  aria-label={`Join for $${tier.monthlyUsd} a month, ${tier.name} tier`}
-                >
-                  Join for ${tier.monthlyUsd} a month
-                </a>
-              </li>
-            ))}
-          </ul>
+        <section class="support-section support-intro" aria-labelledby="support-title">
+          <div class="intro-copy">
+            <h1 id="support-title">Support Pixel Port</h1>
+            <p>
+              If Pixel Port has earned a place on your Mac, you can chip in each month.
+              The beta is free, and supporting won’t change what you can play.
+            </p>
+            {canManage && (
+              <a href="/support/manage" rel="nofollow">
+                Manage or cancel support
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></svg>
+              </a>
+            )}
+            <img src="/art/support-desk.png" alt="" width="150" height="76" />
+          </div>
+
+          <div class="picker">
+            <fieldset>
+              <legend>Monthly support <span>USD</span></legend>
+              <div class="tier-list" style={`--tier-count: ${tiers.length}`}>
+                {tiers.map((tier, index) => (
+                  <>
+                    <input
+                      class="sr-only"
+                      type="radio"
+                      name="tier"
+                      id={`amount-${tier.id}`}
+                      aria-controls={`rewards-${tier.id}`}
+                      checked={index === 0}
+                    />
+                    <label for={`amount-${tier.id}`}>
+                      ${tier.monthlyUsd}<span class="sr-only"> a month, {tier.name}</span>
+                    </label>
+                    <div class="tier" id={`rewards-${tier.id}`}>
+                      <h2>{tier.name}</h2>
+                      <ul class="tier-rewards">
+                        {tier.rewards.map((reward) => <li>{reward}</li>)}
+                      </ul>
+                      {tier.id === 'insider' && (
+                        <p>The vote sets the testing order. It doesn’t guarantee a game will work.</p>
+                      )}
+                      {tier.id === 'founding-partner' && (
+                        <p>You keep the role after the beta or if you cancel. The vote sets testing order, not compatibility.</p>
+                      )}
+                      <a
+                        class="tier-join"
+                        href={`/support/join/${tier.id}`}
+                        rel="nofollow"
+                        aria-label={`Join for $${tier.monthlyUsd} a month, ${tier.name} tier`}
+                      >
+                        Join for ${tier.monthlyUsd} a month
+                        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7" /></svg>
+                      </a>
+                    </div>
+                  </>
+                ))}
+              </div>
+            </fieldset>
+            <p class="billing">{support.provider} bills you monthly until you cancel.</p>
+            {tiers.length > 1 && (
+              <details class="compare">
+                <summary>Compare all rewards</summary>
+                {tiers.map((tier) => (
+                  <div>
+                    <h3>{tier.name} · ${tier.monthlyUsd} a month</h3>
+                    <ul class="tier-rewards">
+                      {tier.rewards.map((reward) => <li>{reward}</li>)}
+                    </ul>
+                  </div>
+                ))}
+              </details>
+            )}
+          </div>
         </section>
 
         {supporterGroups.length > 0 && (
@@ -85,206 +119,318 @@ const intro = open
 
         <section class="support-section support-notes" aria-labelledby="notes-title">
           <h2 id="notes-title">Before you join</h2>
-          <dl>
-            <div>
-              <dt>What supporting changes</dt>
-              <dd>
-                Nothing in the app. Pixel Port is free during the beta, and every tier is a way to
-                back the work, not a way to unlock it.
-              </dd>
-            </div>
-            <div>
-              <dt>How payment works</dt>
-              <dd>
-                Checkout is handled by {support.provider}, and prices are in US dollars. Pixel Port
-                never sees your full card number.
-              </dd>
-            </div>
-            <div>
-              <dt>Discord roles</dt>
-              <dd>
-                Checkout has an optional Discord username field. Fill it in so we can grant the
-                role for your tier. We grant roles by hand, within two days.
-              </dd>
-            </div>
-            <div>
-              <dt>The monthly vote</dt>
-              <dd>
-                Insiders and Founding Partners vote each month on which games we test next. The
-                vote sets the order of our testing. It does not promise that a game will work.
-              </dd>
-            </div>
-            <div>
-              <dt>Your name</dt>
-              <dd>
-                We list a name only when its owner asks us to. Ask in the supporters channel, and
-                ask again at any time to have it removed.
-              </dd>
-            </div>
-            <div>
-              <dt>Founding Partner</dt>
-              <dd>
-                This tier is open only during the beta. The Founding Partner role stays with you
-                after the beta ends, and if you later cancel.
-              </dd>
-            </div>
+          <div>
+            <details>
+              <summary>Does supporting change the app?</summary>
+              <p>No. Pixel Port is free during the beta. Supporting doesn’t unlock games or features.</p>
+            </details>
             {canManage && (
-              <div>
-                <dt>Changing or cancelling</dt>
-                <dd>
+              <details>
+                <summary>How do I change tiers or cancel?</summary>
+                <p>
                   <a href="/support/manage" rel="nofollow">Manage your support</a> to switch tier,
                   update your card, see invoices or cancel. Cancelling takes effect at the end of
                   the month you have paid for.
-                </dd>
-              </div>
+                </p>
+              </details>
             )}
-          </dl>
+            <details>
+              <summary>Who handles payments?</summary>
+              <p>
+                Checkout is handled by {support.provider}, and prices are in US dollars. Pixel Port
+                never sees your full card number.
+              </p>
+            </details>
+            <details>
+              <summary>How do I get my Discord role?</summary>
+              <p>
+                Checkout has an optional Discord username field. Fill it in so we can grant the
+                role for your tier. We grant roles by hand, within two days.
+              </p>
+            </details>
+            <details>
+              <summary>How does the game vote work?</summary>
+              <p>
+                Insiders and Founding Partners vote each month on which games we test next.
+                Each Founding Partner can add one game to the ballot. The vote sets the testing
+                order. It doesn’t guarantee a game will work.
+              </p>
+            </details>
+            <details>
+              <summary>Will my name be public?</summary>
+              <p>
+                Only if you ask. Insiders and Founding Partners can be listed on pixelport.gg.
+                Founding Partners can also appear in the app credits. Ask in the supporters
+                channel to add or remove your name at any time.
+              </p>
+            </details>
+            <details>
+              <summary>What happens to my Founding Partner role?</summary>
+              <p>
+                This tier is open only during the beta. The Founding Partner role stays with you
+                after the beta ends, and if you later cancel.
+              </p>
+            </details>
+          </div>
+          <p class="help">Looking for help with a game? <a href="/docs/support/">Get technical help</a></p>
         </section>
       </>
     ) : (
-      <section class="support-section support-closed">
-        <p>
-          Pixel Port is free during the beta. The best way to help right now is to play, tell us
-          what works on your Mac, and say hello in the{' '}
-          <a href="https://discord.gg/2eQah8DjK6" target="_blank" rel="noopener">Discord</a>.
-        </p>
-      </section>
+      <>
+        <PageIntro
+          title="Support Pixel Port"
+          description="Monthly support is not open yet. Thank you for wanting to help."
+        />
+        <section class="support-section support-closed">
+          <p>
+            Pixel Port is free during the beta. The best way to help right now is to play, tell us
+            what works on your Mac, and say hello in the{' '}
+            <a href="https://discord.gg/2eQah8DjK6" target="_blank" rel="noopener">Discord</a>.
+          </p>
+        </section>
+      </>
     )
   }
 
   <style>
-    .support-meta {
-      max-width: 42rem;
-      margin: 1.15rem 0 0;
-      color: var(--color-muted);
-      font-size: 0.875rem;
-      line-height: 1.45;
-    }
-
     .support-section {
+      --rule: #3e3759;
+      --lilac: #c5adff;
       width: min(68rem, calc(100% - 3rem));
       margin-inline: auto;
-      padding-block: clamp(4rem, 8vw, 6.5rem) 0;
+      padding-top: clamp(2rem, 4.6vw, 4.75rem);
+      overflow-wrap: anywhere;
     }
 
+    .support-intro,
+    .support-notes {
+      display: grid;
+      grid-template-columns: 1fr 1.08fr;
+      align-items: start;
+      gap: 2rem clamp(2rem, 6.6vw, 6rem);
+    }
+
+    .intro-copy h1,
     .support-section h2 {
-      margin: 0 0 clamp(1.75rem, 4vw, 2.75rem);
-      color: var(--color-fg);
-      font-size: clamp(1.7rem, 4vw, 2.7rem);
-      font-weight: 620;
+      font-size: clamp(1.75rem, 3vw, 2.45rem);
+      font-weight: 650;
       letter-spacing: -0.03em;
       line-height: 1.05;
       text-wrap: balance;
     }
 
-    /* One row of equal columns, however many tiers are open. The cap keeps a
-       lone tier from stretching across the page. */
-    .tier-list {
-      display: grid;
-      grid-template-columns: repeat(var(--tier-count, 3), minmax(0, 1fr));
-      gap: 1.25rem;
-      max-width: calc(var(--tier-count, 3) * 23rem);
-      margin: 0;
-      padding: 0;
-      list-style: none;
+    .intro-copy h1 {
+      max-width: 11.5ch;
+      margin-top: 0.95rem;
+      font-size: clamp(3rem, 5.4vw, 5.2rem);
+      line-height: 1;
+      letter-spacing: -0.038em;
     }
 
-    .tier {
-      display: flex;
-      flex-direction: column;
-      padding: 1.5rem;
-      border: 1px solid var(--color-line);
+    .intro-copy p {
+      max-width: 40ch;
+      margin-top: 1.25rem;
+      color: #c5c2d8;
+      font-size: clamp(1rem, 1.32vw, 1.18rem);
+      text-wrap: pretty;
+    }
+
+    .intro-copy a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      min-height: 2.75rem;
+      margin-top: 1rem;
+      color: var(--color-accent-2);
+      font-size: 0.94rem;
+      font-weight: 520;
+    }
+
+    .intro-copy a:hover {
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+
+    .support-intro svg {
+      width: 1.15em;
+      height: 1.15em;
+      flex: none;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .intro-copy img {
+      width: min(87%, 25rem);
+      margin: 1.2rem 0 0 -0.8rem;
+      image-rendering: pixelated;
+    }
+
+    .picker {
+      min-width: 0;
+      padding: clamp(1.25rem, 2.75vw, 2.4rem);
+      border: 1px solid var(--rule);
       border-radius: 16px;
       background: var(--color-surface);
     }
 
-    .tier h3 {
-      margin: 0;
-      color: var(--color-fg);
-      font-size: 1rem;
+    fieldset {
+      min-width: 0;
+    }
+
+    legend {
+      width: 100%;
+      font-size: clamp(1.16rem, 2.5vw, 1.45rem);
       font-weight: 650;
+      letter-spacing: -0.03em;
       line-height: 1.2;
     }
 
-    .tier-price {
-      display: flex;
-      align-items: baseline;
-      gap: 0.5rem;
-      margin: 1.1rem 0 0;
-    }
-
-    .tier-amount {
-      color: var(--color-fg);
-      font-size: clamp(2.5rem, 5vw, 3.25rem);
-      font-weight: 650;
-      letter-spacing: -0.03em;
-      line-height: 1;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .tier-period {
+    legend span {
+      float: right;
       color: var(--color-muted);
-      font-size: 0.875rem;
-      font-weight: 550;
+      font-size: 0.9rem;
+      font-weight: 400;
+      letter-spacing: normal;
+      line-height: 1.7;
     }
 
-    .tier-rewards {
+    /* Keep each radio next to its own rewards and checkout, even without JS. */
+    .tier-list {
       display: grid;
-      gap: 0.7rem;
-      margin: 1.5rem 0 1.75rem;
-      padding: 1.5rem 0 0;
-      border-top: 1px solid var(--color-line);
-      list-style: none;
+      grid-template-columns: repeat(var(--tier-count), minmax(0, 1fr));
+      gap: 1.7rem 0.65rem;
+      margin-top: 1.35rem;
     }
 
-    .tier-rewards li {
+    .tier-list label {
       position: relative;
-      padding-left: 1.6rem;
-      color: var(--color-fg);
-      font-size: 0.9375rem;
-      line-height: 1.45;
+      grid-row: 1;
+      display: grid;
+      place-items: center;
+      min-height: 3.6rem;
+      border: 1px solid #817599;
+      border-radius: 12px;
+      font-size: clamp(1.25rem, 3vw, 1.55rem);
+      font-weight: 590;
+      line-height: 1.2;
+      cursor: pointer;
     }
 
-    /* A drawn tick: amethyst marks structure here, teal is kept for the action. */
-    .tier-rewards li::before {
+    .tier-list label:hover {
+      border-color: var(--lilac);
+    }
+
+    input:focus-visible + label {
+      outline: 3px solid var(--lilac);
+      outline-offset: 4px;
+    }
+
+    input:checked + label {
+      border: 2px solid var(--color-accent-2);
+      color: #7becdf;
+      background: #173038;
+    }
+
+    input:checked + label::after {
       position: absolute;
-      top: 0.32em;
-      left: 0.2rem;
-      width: 0.42rem;
-      height: 0.72rem;
-      border: solid var(--color-accent);
+      bottom: -8px;
+      width: 14px;
+      height: 14px;
+      border: inherit;
       border-width: 0 2px 2px 0;
+      background: inherit;
       content: '';
       transform: rotate(45deg);
     }
 
+    input:not(:checked) + label + .tier {
+      display: none;
+    }
+
+    .tier {
+      grid-column: 1 / -1;
+    }
+
+    .tier h2 {
+      font-size: 1.6rem;
+    }
+
+    .tier-rewards {
+      display: grid;
+      gap: 0.65rem;
+      margin-top: 1rem;
+      padding-left: 1.2rem;
+      list-style: square;
+      font-size: 0.975rem;
+      line-height: 1.48;
+    }
+
+    .tier-rewards li::marker {
+      color: var(--lilac);
+    }
+
+    .picker p {
+      margin-top: 0.9rem;
+      color: #b2aec8;
+      font-size: 0.9rem;
+      line-height: 1.55;
+    }
+
     .tier-join {
-      display: inline-flex;
+      display: flex;
       align-items: center;
       justify-content: center;
-      min-height: 3rem;
-      margin-top: auto;
-      padding: 0.78rem 1.35rem;
-      border-radius: 999px;
+      gap: 0.7rem;
+      min-height: 3.25rem;
+      margin-top: 1.65rem;
+      padding: 0.85rem;
+      border-radius: 12px;
       background: var(--color-accent-2);
       color: var(--color-ink);
-      font-size: 0.9375rem;
-      font-weight: 700;
+      font-weight: 680;
+      line-height: 1.35;
       text-align: center;
-      text-decoration: none;
-      transition:
-        filter 160ms ease,
-        transform 160ms ease;
     }
 
     .tier-join:hover {
-      filter: brightness(1.08);
-      transform: translateY(-1px);
+      background: #78e8df;
     }
 
-    .tier-join:active {
-      filter: none;
-      transform: none;
+    .billing {
+      text-align: center;
+    }
+
+    summary {
+      display: flex;
+      align-items: center;
+      min-height: 2.75rem;
+      cursor: pointer;
+      font-weight: 535;
+      line-height: 1.4;
+      list-style: none;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .compare summary {
+      justify-content: center;
+      margin: 0.65rem auto -0.6rem;
+      color: var(--lilac);
+      font-size: 0.94rem;
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+
+    .compare h3 {
+      margin-top: 1.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--rule);
+      font-weight: 600;
     }
 
     .support-names h2 {
@@ -337,35 +483,46 @@ const intro = open
       overflow-wrap: anywhere;
     }
 
-    .support-notes dl {
-      display: grid;
-      max-width: 46rem;
-      margin: 0;
-      border-top: 1px solid var(--color-line);
+    .support-notes {
+      grid-template-columns: 0.84fr 1.46fr;
+      margin-top: clamp(2.5rem, 5vw, 5rem);
+      border-top: 1px solid var(--rule);
     }
 
-    .support-notes dl > div {
-      display: grid;
-      grid-template-columns: 14rem minmax(0, 1fr);
-      gap: 2rem;
-      padding-block: 1.35rem;
-      border-bottom: 1px solid var(--color-line);
+    .support-notes details {
+      border-bottom: 1px solid var(--rule);
     }
 
-    .support-notes dt {
-      color: var(--color-fg);
-      font-size: 0.9375rem;
-      font-weight: 650;
-      line-height: 1.45;
+    .support-notes summary {
+      justify-content: space-between;
+      gap: 1rem;
+      padding-block: 1rem;
     }
 
-    .support-notes dd,
+    .support-notes details:first-child summary {
+      padding-top: 0;
+    }
+
+    .support-notes summary::after {
+      content: '+' / '';
+      color: var(--lilac);
+      font-size: 1.25rem;
+      line-height: 1;
+    }
+
+    .support-notes details[open] summary::after {
+      content: '−' / '';
+    }
+
+    .support-notes p,
     .support-closed p {
-      margin: 0;
-      color: var(--color-muted);
-      font-size: 1rem;
-      line-height: 1.65;
+      padding-bottom: 1.25rem;
+      color: #c5c2d8;
       text-wrap: pretty;
+    }
+
+    .help {
+      grid-column: 1 / -1;
     }
 
     .support-closed p {
@@ -379,35 +536,40 @@ const intro = open
       text-underline-offset: 0.18em;
     }
 
-    @media (max-width: 52rem) {
-      .tier-list {
-        grid-template-columns: 1fr;
-        max-width: 28rem;
-      }
-    }
-
-    @media (max-width: 40rem) {
+    @media (max-width: 46rem) {
       .support-section {
-        width: min(100% - 2rem, 68rem);
-      }
-
-      .tier-list {
-        max-width: none;
-      }
-
-      .support-notes dl > div {
+        width: min(100% - 2rem, 36rem);
         grid-template-columns: 1fr;
-        gap: 0.4rem;
+        gap: 1.4rem;
       }
-    }
 
-    @media (prefers-reduced-motion: reduce) {
+      .intro-copy {
+        display: grid;
+        grid-template-columns: 65% 35%;
+        align-items: center;
+      }
+
+      .intro-copy h1 {
+        margin: 0;
+        font-size: clamp(2rem, 9vw, 3.4rem);
+      }
+
+      .intro-copy img {
+        grid-area: 1 / 2;
+        width: 100%;
+        margin: 0;
+      }
+
+      .intro-copy p,
+      .intro-copy a {
+        grid-column: 1 / -1;
+        max-width: none;
+        margin-top: 0.75rem;
+      }
+
       .tier-join {
-        transition: none;
-      }
-
-      .tier-join:hover {
-        transform: none;
+        margin-top: 1.25rem;
+        font-size: 0.94rem;
       }
     }
   </style>

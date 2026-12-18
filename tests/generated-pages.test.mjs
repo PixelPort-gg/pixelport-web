@@ -1,9 +1,20 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
+import { liveTiers, manageUrlFor } from '../src/data/support.js';
 
 const html = path => readFileSync(new URL(`../dist/${path}/index.html`, import.meta.url), 'utf8');
 const text = source => source.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '').replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+test('support pairs each open monthly amount with its own checkout', () => {
+  const source = html('support');
+  const tiers = liveTiers();
+  const links = [...source.matchAll(/href="\/support\/join\/([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)];
+  assert.deepEqual(links.map(([, id, label]) => [id, text(label).trim()]),
+    tiers.map(tier => [tier.id, `Join for $${tier.monthlyUsd} a month`]));
+  assert.equal(source.includes('href="/support/manage"'), tiers.length > 0 && !!manageUrlFor());
+  assert.equal(source.includes('Compare all rewards'), tiers.length > 1);
+});
+
 const cases = [
   ['palworld', 'palworld-1623730', 'PixelPort verified'],
   ['dishonored', 'dishonored-205100', 'Player-tested'],
