@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-17",
+ "fetched_at": "2026-12-18",
  "source": "https://mgp-api.macgameport.workers.dev (public catalogue API)",
  "games": [
   {
@@ -3139,14 +3139,14 @@
    "appid": 361420,
    "slug": "astroneer",
    "name": "Astroneer",
-   "tier": "candidate",
-   "verified_by": null,
+   "tier": "playable",
+   "verified_by": "community",
    "unsupported_reason": null,
-   "verified_on": null,
-   "verified_conditions": null,
+   "verified_on": "2026-12-18",
+   "verified_conditions": "launch reports only: the game started on players' Macs, and nobody has reported gameplay yet",
    "reason": "",
    "popularity": 3618817,
-   "label": "untested"
+   "label": "player_tested"
   },
   {
    "appid": 504230,
@@ -3763,14 +3763,14 @@
    "appid": 962130,
    "slug": "grounded",
    "name": "Grounded",
-   "tier": "playable",
-   "verified_by": "community",
+   "tier": "candidate",
+   "verified_by": null,
    "unsupported_reason": null,
-   "verified_on": "2026-12-14",
-   "verified_conditions": "launch reports only: the game started on players' Macs, and nobody has reported gameplay yet",
+   "verified_on": null,
+   "verified_conditions": null,
    "reason": "",
    "popularity": 3575482,
-   "label": "player_tested"
+   "label": "untested"
   },
   {
    "appid": 881100,
@@ -5924,7 +5924,7 @@
    "tier": "playable",
    "verified_by": "community",
    "unsupported_reason": null,
-   "verified_on": "2026-12-10",
+   "verified_on": "2026-12-18",
    "verified_conditions": "launch reports only: the game started on players' Macs, and nobody has reported gameplay yet",
    "reason": "",
    "popularity": 1536035,
@@ -7104,14 +7104,14 @@
    "appid": 1012880,
    "slug": "60-seconds-reatomized",
    "name": "60 Seconds! Reatomized",
-   "tier": "candidate",
-   "verified_by": null,
+   "tier": "playable",
+   "verified_by": "community",
    "unsupported_reason": null,
-   "verified_on": null,
-   "verified_conditions": null,
+   "verified_on": "2026-12-17",
+   "verified_conditions": "launch reports only: the game started on players' Macs, and nobody has reported gameplay yet",
    "reason": "",
    "popularity": 1515967,
-   "label": "untested"
+   "label": "player_tested"
   },
   {
    "appid": 631510,
@@ -7221,14 +7221,14 @@
    "appid": 1382330,
    "slug": "persona-5-strikers",
    "name": "Persona 5 Strikers",
-   "tier": "playable",
-   "verified_by": "community",
+   "tier": "candidate",
+   "verified_by": null,
    "unsupported_reason": null,
-   "verified_on": "2026-12-10",
-   "verified_conditions": "launch reports only: the game started on players' Macs, and nobody has reported gameplay yet",
+   "verified_on": null,
+   "verified_conditions": null,
    "reason": "",
    "popularity": 1514384,
-   "label": "player_tested"
+   "label": "untested"
   },
   {
    "appid": 1954200,
@@ -7237,7 +7237,7 @@
    "tier": "playable",
    "verified_by": "community",
    "unsupported_reason": null,
-   "verified_on": "2026-12-10",
+   "verified_on": "2026-12-18",
    "verified_conditions": "launch reports only: the game started on players' Macs, and nobody has reported gameplay yet",
    "reason": "",
    "popularity": 1514031,
@@ -13383,14 +13383,14 @@
    "appid": 33770,
    "slug": "drakensang-the-river-of-time",
    "name": "Drakensang: The River of Time",
-   "tier": "playable",
-   "verified_by": "community",
+   "tier": "candidate",
+   "verified_by": null,
    "unsupported_reason": null,
-   "verified_on": "2026-12-10",
-   "verified_conditions": "launch reports only: the game started on players' Macs, and nobody has reported gameplay yet",
+   "verified_on": null,
+   "verified_conditions": null,
    "reason": "",
    "popularity": 75308,
-   "label": "player_tested"
+   "label": "untested"
   },
   {
    "appid": 1903910,
@@ -16373,14 +16373,14 @@
    "appid": 2947440,
    "slug": "silent-hill-f",
    "name": "SILENT HILL f",
-   "tier": "candidate",
-   "verified_by": null,
+   "tier": "playable",
+   "verified_by": "community",
    "unsupported_reason": null,
-   "verified_on": null,
-   "verified_conditions": null,
+   "verified_on": "2026-12-18",
+   "verified_conditions": "launch reports only: the game started on players' Macs, and nobody has reported gameplay yet",
    "reason": "",
    "popularity": 0,
-   "label": "untested"
+   "label": "player_tested"
   },
   {
    "appid": 2951690,
@@ -17218,14 +17218,14 @@
    "appid": 3722330,
    "slug": "shift-at-midnight",
    "name": "Shift At Midnight",
-   "tier": "candidate",
-   "verified_by": null,
+   "tier": "playable",
+   "verified_by": "community",
    "unsupported_reason": null,
-   "verified_on": null,
-   "verified_conditions": null,
+   "verified_on": "2026-12-17",
+   "verified_conditions": "launch reports only: the game started on players' Macs, and nobody has reported gameplay yet",
    "reason": "",
    "popularity": 0,
-   "label": "untested"
+   "label": "player_tested"
   },
   {
    "appid": 3764200,
@@ -17257,14 +17257,14 @@
    "appid": 3768760,
    "slug": "007-first-light",
    "name": "007 First Light",
-   "tier": "playable",
-   "verified_by": "community",
+   "tier": "candidate",
+   "verified_by": null,
    "unsupported_reason": null,
-   "verified_on": "2026-12-17",
-   "verified_conditions": "launch reports only: the game started on players' Macs, and nobody has reported gameplay yet",
+   "verified_on": null,
+   "verified_conditions": null,
    "reason": "",
    "popularity": 0,
-   "label": "player_tested"
+   "label": "untested"
   },
   {
    "appid": 3817090,
