@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-20",
+ "fetched_at": "2026-12-21",
  "source": "https://mgp-api.macgameport.workers.dev (public catalogue API)",
  "games": [
   {
@@ -1800,14 +1800,14 @@
    "appid": 48700,
    "slug": "mount-blade-warband",
    "name": "Mount & Blade: Warband",
-   "tier": "candidate",
-   "verified_by": null,
+   "tier": "playable",
+   "verified_by": "community",
    "unsupported_reason": null,
-   "verified_on": null,
-   "verified_conditions": null,
+   "verified_on": "2026-12-21",
+   "verified_conditions": "launch reports only: the game started on players' Macs, and nobody has reported gameplay yet",
    "reason": "",
    "popularity": 7662632,
-   "label": "untested"
+   "label": "player_tested"
   },
   {
    "appid": 518790,
@@ -4244,14 +4244,14 @@
    "appid": 200510,
    "slug": "xcom-enemy-unknown",
    "name": "XCOM: Enemy Unknown",
-   "tier": "candidate",
-   "verified_by": null,
+   "tier": "playable",
+   "verified_by": "community",
    "unsupported_reason": null,
-   "verified_on": null,
-   "verified_conditions": null,
+   "verified_on": "2026-12-21",
+   "verified_conditions": "launch reports only: the game started on players' Macs, and nobody has reported gameplay yet",
    "reason": "",
    "popularity": 3552717,
-   "label": "untested"
+   "label": "player_tested"
   },
   {
    "appid": 493520,
@@ -7117,14 +7117,14 @@
    "appid": 631510,
    "slug": "devil-may-cry-hd-collection",
    "name": "Devil May Cry HD Collection",
-   "tier": "candidate",
-   "verified_by": null,
+   "tier": "playable",
+   "verified_by": "community",
    "unsupported_reason": null,
-   "verified_on": null,
-   "verified_conditions": null,
+   "verified_on": "2026-12-21",
+   "verified_conditions": "launch reports only: the game started on players' Macs, and nobody has reported gameplay yet",
    "reason": "",
    "popularity": 1515904,
-   "label": "untested"
+   "label": "player_tested"
   },
   {
    "appid": 2680010,
@@ -8651,14 +8651,14 @@
    "appid": 385800,
    "slug": "nekopara-vol-0",
    "name": "NEKOPARA Vol. 0",
-   "tier": "candidate",
-   "verified_by": null,
+   "tier": "playable",
+   "verified_by": "community",
    "unsupported_reason": null,
-   "verified_on": null,
-   "verified_conditions": null,
+   "verified_on": "2026-12-21",
+   "verified_conditions": "launch reports only: the game started on players' Macs, and nobody has reported gameplay yet",
    "reason": "",
    "popularity": 766447,
-   "label": "untested"
+   "label": "player_tested"
   },
   {
    "appid": 521890,
@@ -9899,14 +9899,14 @@
    "appid": 3330,
    "slug": "zuma-deluxe",
    "name": "Zuma Deluxe",
-   "tier": "candidate",
-   "verified_by": null,
+   "tier": "playable",
+   "verified_by": "community",
    "unsupported_reason": null,
-   "verified_on": null,
-   "verified_conditions": null,
+   "verified_on": "2026-12-21",
+   "verified_conditions": "launch reports only: the game started on players' Macs, and nobody has reported gameplay yet",
    "reason": "",
    "popularity": 755144,
-   "label": "untested"
+   "label": "player_tested"
   },
   {
    "appid": 40960,
@@ -9964,14 +9964,14 @@
    "appid": 24800,
    "slug": "command-amp-conquer-red-alert-3-uprising",
    "name": "Command &amp; Conquer: Red Alert 3 - Uprising",
-   "tier": "candidate",
-   "verified_by": null,
+   "tier": "playable",
+   "verified_by": "community",
    "unsupported_reason": null,
-   "verified_on": null,
-   "verified_conditions": null,
+   "verified_on": "2026-12-20",
+   "verified_conditions": "launch reports only: the game started on players' Macs, and nobody has reported gameplay yet",
    "reason": "",
    "popularity": 754450,
-   "label": "untested"
+   "label": "player_tested"
   },
   {
    "appid": 8800,
@@ -10315,14 +10315,14 @@
    "appid": 2291760,
    "slug": "papas-freezeria-deluxe",
    "name": "Papa's Freezeria Deluxe",
-   "tier": "candidate",
-   "verified_by": null,
+   "tier": "playable",
+   "verified_by": "community",
    "unsupported_reason": null,
-   "verified_on": null,
-   "verified_conditions": null,
+   "verified_on": "2026-12-20",
+   "verified_conditions": "launch reports only: the game started on players' Macs, and nobody has reported gameplay yet",
    "reason": "",
    "popularity": 361230,
-   "label": "untested"
+   "label": "player_tested"
   },
   {
    "appid": 1372110,
@@ -11446,14 +11446,14 @@
    "appid": 13500,
    "slug": "prince-of-persia-warrior-within",
    "name": "Prince of Persia: Warrior Within",
-   "tier": "candidate",
-   "verified_by": null,
+   "tier": "playable",
+   "verified_by": "community",
    "unsupported_reason": null,
-   "verified_on": null,
-   "verified_conditions": null,
+   "verified_on": "2026-12-21",
+   "verified_conditions": "launch reports only: the game started on players' Macs, and nobody has reported gameplay yet",
    "reason": "",
    "popularity": 352952,
-   "label": "untested"
+   "label": "player_tested"
   },
   {
    "appid": 1874170,
@@ -16828,14 +16828,14 @@
    "appid": 3419520,
    "slug": "quarantine-zone-the-last-check",
    "name": "Quarantine Zone: The Last Check",
-   "tier": "candidate",
-   "verified_by": null,
+   "tier": "playable",
+   "verified_by": "community",
    "unsupported_reason": null,
-   "verified_on": null,
-   "verified_conditions": null,
+   "verified_on": "2026-12-20",
+   "verified_conditions": "launch reports only: the game started on players' Macs, and nobody has reported gameplay yet",
    "reason": "",
    "popularity": 0,
-   "label": "untested"
+   "label": "player_tested"
   },
   {
    "appid": 3438850,
