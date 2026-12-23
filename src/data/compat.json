@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-22",
+ "fetched_at": "2026-12-23",
  "source": "https://mgp-api.macgameport.workers.dev (public catalogue API)",
  "games": [
   {
@@ -6496,7 +6496,7 @@
    "tier": "playable",
    "verified_by": "community",
    "unsupported_reason": null,
-   "verified_on": "2026-12-10",
+   "verified_on": "2026-12-23",
    "verified_conditions": "launch reports only: the game started on players' Macs, and nobody has reported gameplay yet",
    "reason": "",
    "popularity": 1524599,
@@ -11316,14 +11316,14 @@
    "appid": 1602010,
    "slug": "persona-4-arena-ultimax",
    "name": "Persona 4 Arena Ultimax",
-   "tier": "playable",
-   "verified_by": "community",
+   "tier": "candidate",
+   "verified_by": null,
    "unsupported_reason": null,
-   "verified_on": "2026-12-10",
-   "verified_conditions": "launch reports only: the game started on players' Macs, and nobody has reported gameplay yet",
+   "verified_on": null,
+   "verified_conditions": null,
    "reason": "",
    "popularity": 353461,
-   "label": "player_tested"
+   "label": "untested"
   },
   {
    "appid": 32330,
@@ -17491,14 +17491,14 @@
    "appid": 4069520,
    "slug": "super-battle-golf",
    "name": "Super Battle Golf",
-   "tier": "candidate",
-   "verified_by": null,
+   "tier": "playable",
+   "verified_by": "community",
    "unsupported_reason": null,
-   "verified_on": null,
-   "verified_conditions": null,
+   "verified_on": "2026-12-23",
+   "verified_conditions": "launch reports only: the game started on players' Macs, and nobody has reported gameplay yet",
    "reason": "",
    "popularity": 0,
-   "label": "untested"
+   "label": "player_tested"
   },
   {
    "appid": 4075620,
