@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-23",
+ "fetched_at": "2026-12-24",
  "source": "https://mgp-api.macgameport.workers.dev (public catalogue API)",
  "games": [
   {
@@ -916,14 +916,14 @@
    "appid": 3164500,
    "slug": "schedule-i",
    "name": "Schedule I",
-   "tier": "candidate",
-   "verified_by": null,
+   "tier": "playable",
+   "verified_by": "community",
    "unsupported_reason": null,
-   "verified_on": null,
-   "verified_conditions": null,
+   "verified_on": "2026-12-24",
+   "verified_conditions": "launch reports only: the game started on players' Macs, and nobody has reported gameplay yet",
    "reason": "",
    "popularity": 15200803,
-   "label": "untested"
+   "label": "player_tested"
   },
   {
    "appid": 8930,
@@ -1800,14 +1800,14 @@
    "appid": 48700,
    "slug": "mount-blade-warband",
    "name": "Mount & Blade: Warband",
-   "tier": "playable",
-   "verified_by": "community",
+   "tier": "candidate",
+   "verified_by": null,
    "unsupported_reason": null,
-   "verified_on": "2026-12-21",
-   "verified_conditions": "launch reports only: the game started on players' Macs, and nobody has reported gameplay yet",
+   "verified_on": null,
+   "verified_conditions": null,
    "reason": "",
    "popularity": 7662632,
-   "label": "player_tested"
+   "label": "untested"
   },
   {
    "appid": 518790,
@@ -3412,14 +3412,14 @@
    "appid": 1259420,
    "slug": "days-gone",
    "name": "Days Gone",
-   "tier": "playable",
-   "verified_by": "community",
+   "tier": "candidate",
+   "verified_by": null,
    "unsupported_reason": null,
-   "verified_on": "2026-12-12",
-   "verified_conditions": "launch reports only: the game started on players' Macs, and nobody has reported gameplay yet",
+   "verified_on": null,
+   "verified_conditions": null,
    "reason": "",
    "popularity": 3595697,
-   "label": "player_tested"
+   "label": "untested"
   },
   {
    "appid": 546560,
@@ -11277,14 +11277,14 @@
    "appid": 595690,
    "slug": "one-hour-one-life",
    "name": "One Hour One Life",
-   "tier": "playable",
-   "verified_by": "community",
+   "tier": "candidate",
+   "verified_by": null,
    "unsupported_reason": null,
-   "verified_on": "2026-12-10",
-   "verified_conditions": "launch reports only: the game started on players' Macs, and nobody has reported gameplay yet",
+   "verified_on": null,
+   "verified_conditions": null,
    "reason": "",
    "popularity": 353555,
-   "label": "player_tested"
+   "label": "untested"
   },
   {
    "appid": 2059170,
