@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-25",
+ "fetched_at": "2026-12-26",
  "source": "https://mgp-api.macgameport.workers.dev (public catalogue API)",
  "games": [
   {
@@ -6805,14 +6805,14 @@
    "appid": 627270,
    "slug": "injustice-2",
    "name": "Injustice 2",
-   "tier": "playable",
-   "verified_by": "community",
+   "tier": "candidate",
+   "verified_by": null,
    "unsupported_reason": null,
-   "verified_on": "2026-12-10",
-   "verified_conditions": "launch reports only: the game started on players' Macs, and nobody has reported gameplay yet",
+   "verified_on": null,
+   "verified_conditions": null,
    "reason": "",
    "popularity": 1519320,
-   "label": "player_tested"
+   "label": "untested"
   },
   {
    "appid": 996580,
@@ -13240,14 +13240,14 @@
    "appid": 2719940,
    "slug": "the-bonerooms",
    "name": "The Bonerooms",
-   "tier": "playable",
-   "verified_by": "community",
+   "tier": "candidate",
+   "verified_by": null,
    "unsupported_reason": null,
-   "verified_on": "2026-12-10",
-   "verified_conditions": "launch reports only: the game started on players' Macs, and nobody has reported gameplay yet",
+   "verified_on": null,
+   "verified_conditions": null,
    "reason": "",
    "popularity": 75566,
-   "label": "player_tested"
+   "label": "untested"
   },
   {
    "appid": 450500,
@@ -15671,14 +15671,14 @@
    "appid": 2213700,
    "slug": "sintopia",
    "name": "Sintopia",
-   "tier": "candidate",
-   "verified_by": null,
+   "tier": "playable",
+   "verified_by": "community",
    "unsupported_reason": null,
-   "verified_on": null,
-   "verified_conditions": null,
+   "verified_on": "2026-12-25",
+   "verified_conditions": "launch reports only: the game started on players' Macs, and nobody has reported gameplay yet",
    "reason": "",
    "popularity": 0,
-   "label": "untested"
+   "label": "player_tested"
   },
   {
    "appid": 2215200,
@@ -15752,7 +15752,7 @@
    "tier": "playable",
    "verified_by": "community",
    "unsupported_reason": null,
-   "verified_on": "2026-12-10",
+   "verified_on": "2026-12-26",
    "verified_conditions": "launch reports only: the game started on players' Macs, and nobody has reported gameplay yet",
    "reason": "",
    "popularity": 0,
@@ -16438,14 +16438,14 @@
    "appid": 3014320,
    "slug": "octopath-traveler-0",
    "name": "OCTOPATH TRAVELER 0",
-   "tier": "candidate",
-   "verified_by": null,
+   "tier": "playable",
+   "verified_by": "community",
    "unsupported_reason": null,
-   "verified_on": null,
-   "verified_conditions": null,
+   "verified_on": "2026-12-26",
+   "verified_conditions": "launch reports only: the game started on players' Macs, and nobody has reported gameplay yet",
    "reason": "",
    "popularity": 0,
-   "label": "untested"
+   "label": "player_tested"
   },
   {
    "appid": 3024040,
