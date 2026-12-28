@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-27",
+ "fetched_at": "2026-12-28",
  "source": "https://mgp-api.macgameport.workers.dev (public catalogue API)",
  "games": [
   {
@@ -4819,7 +4819,7 @@
    "tier": "playable",
    "verified_by": "community",
    "unsupported_reason": null,
-   "verified_on": "2026-12-10",
+   "verified_on": "2026-12-27",
    "verified_conditions": "launch reports only: the game started on players' Macs, and nobody has reported gameplay yet",
    "reason": "",
    "popularity": 3532983,
@@ -10887,14 +10887,14 @@
    "appid": 2166060,
    "slug": "amanda-the-adventurer",
    "name": "Amanda the Adventurer",
-   "tier": "candidate",
-   "verified_by": null,
+   "tier": "playable",
+   "verified_by": "community",
    "unsupported_reason": null,
-   "verified_on": null,
-   "verified_conditions": null,
+   "verified_on": "2026-12-28",
+   "verified_conditions": "launch reports only: the game started on players' Macs, and nobody has reported gameplay yet",
    "reason": "",
    "popularity": 355993,
-   "label": "untested"
+   "label": "player_tested"
   },
   {
    "appid": 2217000,
@@ -13097,14 +13097,14 @@
    "appid": 2674590,
    "slug": "beltmatic",
    "name": "Beltmatic",
-   "tier": "candidate",
-   "verified_by": null,
+   "tier": "playable",
+   "verified_by": "community",
    "unsupported_reason": null,
-   "verified_on": null,
-   "verified_conditions": null,
+   "verified_on": "2026-12-28",
+   "verified_conditions": "launch reports only: the game started on players' Macs, and nobody has reported gameplay yet",
    "reason": "",
    "popularity": 76354,
-   "label": "untested"
+   "label": "player_tested"
   },
   {
    "appid": 3463050,
@@ -16009,14 +16009,14 @@
    "appid": 2507950,
    "slug": "delta-force",
    "name": "Delta Force",
-   "tier": "candidate",
-   "verified_by": null,
+   "tier": "playable",
+   "verified_by": "community",
    "unsupported_reason": null,
-   "verified_on": null,
-   "verified_conditions": null,
+   "verified_on": "2026-12-28",
+   "verified_conditions": "launch reports only: the game started on players' Macs, and nobody has reported gameplay yet",
    "reason": "",
    "popularity": 0,
-   "label": "untested"
+   "label": "player_tested"
   },
   {
    "appid": 2524890,
@@ -16373,14 +16373,14 @@
    "appid": 2947440,
    "slug": "silent-hill-f",
    "name": "SILENT HILL f",
-   "tier": "playable",
-   "verified_by": "community",
+   "tier": "candidate",
+   "verified_by": null,
    "unsupported_reason": null,
-   "verified_on": "2026-12-18",
-   "verified_conditions": "launch reports only: the game started on players' Macs, and nobody has reported gameplay yet",
+   "verified_on": null,
+   "verified_conditions": null,
    "reason": "",
    "popularity": 0,
-   "label": "player_tested"
+   "label": "untested"
   },
   {
    "appid": 2951690,
@@ -17829,14 +17829,14 @@
    "appid": 5053820,
    "slug": "mimic-party",
    "name": "Mimic Party",
-   "tier": "candidate",
-   "verified_by": null,
+   "tier": "playable",
+   "verified_by": "community",
    "unsupported_reason": null,
-   "verified_on": null,
-   "verified_conditions": null,
+   "verified_on": "2026-12-27",
+   "verified_conditions": "launch reports only: the game started on players' Macs, and nobody has reported gameplay yet",
    "reason": "",
    "popularity": 0,
-   "label": "untested"
+   "label": "player_tested"
   },
   {
    "appid": 3932890,
