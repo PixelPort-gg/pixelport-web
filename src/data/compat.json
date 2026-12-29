@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-28",
+ "fetched_at": "2026-12-29",
  "source": "https://mgp-api.macgameport.workers.dev (public catalogue API)",
  "games": [
   {
@@ -3139,14 +3139,14 @@
    "appid": 361420,
    "slug": "astroneer",
    "name": "Astroneer",
-   "tier": "candidate",
-   "verified_by": null,
+   "tier": "playable",
+   "verified_by": "community",
    "unsupported_reason": null,
-   "verified_on": null,
-   "verified_conditions": null,
+   "verified_on": "2026-12-29",
+   "verified_conditions": "launch reports only: the game started on players' Macs, and nobody has reported gameplay yet",
    "reason": "",
    "popularity": 3618817,
-   "label": "untested"
+   "label": "player_tested"
   },
   {
    "appid": 504230,
@@ -6844,14 +6844,14 @@
    "appid": 332950,
    "slug": "dark-deception",
    "name": "Dark Deception",
-   "tier": "candidate",
-   "verified_by": null,
+   "tier": "playable",
+   "verified_by": "community",
    "unsupported_reason": null,
-   "verified_on": null,
-   "verified_conditions": null,
+   "verified_on": "2026-12-29",
+   "verified_conditions": "launch reports only: the game started on players' Macs, and nobody has reported gameplay yet",
    "reason": "",
    "popularity": 1518879,
-   "label": "untested"
+   "label": "player_tested"
   },
   {
    "appid": 1686940,
@@ -8924,14 +8924,14 @@
    "appid": 2600,
    "slug": "vampire-the-masquerade-bloodlines",
    "name": "Vampire: The Masquerade - Bloodlines",
-   "tier": "playable",
-   "verified_by": "community",
+   "tier": "candidate",
+   "verified_by": null,
    "unsupported_reason": null,
-   "verified_on": "2026-12-10",
-   "verified_conditions": "launch reports only: the game started on players' Macs, and nobody has reported gameplay yet",
+   "verified_on": null,
+   "verified_conditions": null,
    "reason": "",
    "popularity": 763141,
-   "label": "player_tested"
+   "label": "untested"
   },
   {
    "appid": 921570,
@@ -10978,14 +10978,14 @@
    "appid": 1265920,
    "slug": "life-is-strange-remastered",
    "name": "Life Is Strange Remastered",
-   "tier": "candidate",
-   "verified_by": null,
+   "tier": "playable",
+   "verified_by": "community",
    "unsupported_reason": null,
-   "verified_on": null,
-   "verified_conditions": null,
+   "verified_on": "2026-12-29",
+   "verified_conditions": "launch reports only: the game started on players' Macs, and nobody has reported gameplay yet",
    "reason": "",
    "popularity": 355345,
-   "label": "untested"
+   "label": "player_tested"
   },
   {
    "appid": 962400,
@@ -13760,14 +13760,14 @@
    "appid": 2950340,
    "slug": "lego-harry-potter-collection",
    "name": "LEGO Harry Potter Collection",
-   "tier": "playable",
-   "verified_by": "community",
+   "tier": "candidate",
+   "verified_by": null,
    "unsupported_reason": null,
-   "verified_on": "2026-12-10",
-   "verified_conditions": "launch reports only: the game started on players' Macs, and nobody has reported gameplay yet",
+   "verified_on": null,
+   "verified_conditions": null,
    "reason": "",
    "popularity": 35548,
-   "label": "player_tested"
+   "label": "untested"
   },
   {
    "appid": 1810820,
@@ -16061,14 +16061,14 @@
    "appid": 2536520,
    "slug": "diablo-ii-resurrected-infernal-edition",
    "name": "Diablo II: Resurrected – Infernal Edition",
-   "tier": "candidate",
-   "verified_by": null,
+   "tier": "playable",
+   "verified_by": "community",
    "unsupported_reason": null,
-   "verified_on": null,
-   "verified_conditions": null,
+   "verified_on": "2026-12-29",
+   "verified_conditions": "launch reports only: the game started on players' Macs, and nobody has reported gameplay yet",
    "reason": "",
    "popularity": 0,
-   "label": "untested"
+   "label": "player_tested"
   },
   {
    "appid": 2592160,
@@ -16607,14 +16607,14 @@
    "appid": 3199170,
    "slug": "blood-strike",
    "name": "Blood Strike",
-   "tier": "candidate",
-   "verified_by": null,
+   "tier": "playable",
+   "verified_by": "community",
    "unsupported_reason": null,
-   "verified_on": null,
-   "verified_conditions": null,
+   "verified_on": "2026-12-29",
+   "verified_conditions": "launch reports only: the game started on players' Macs, and nobody has reported gameplay yet",
    "reason": "",
    "popularity": 0,
-   "label": "untested"
+   "label": "player_tested"
   },
   {
    "appid": 3200060,
