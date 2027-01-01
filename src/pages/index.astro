@@ -7,6 +7,7 @@ import PortalHero from '../components/cinematic/PortalHero.astro';
 import ProofRail from '../components/cinematic/ProofRail.astro';
 import LaunchSequence from '../components/cinematic/LaunchSequence.astro';
 import TierSpectrum from '../components/cinematic/TierSpectrum.astro';
+import SupportBand from '../components/SupportBand.astro';
 import games from '../data/games.resolved.json';
 import placementsFile from '../data/placements.json';
 
@@ -93,6 +94,7 @@ const proofPicks = forSurface('site_home_proof')
   <ProofRail placements={proofPicks} />
   <LaunchSequence game={launchGame} placement={launchPick?.placement} />
   <TierSpectrum />
+  <SupportBand />
 </Base>
 
 <style is:global>
